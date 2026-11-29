@@ -197,9 +197,6 @@ const publicAppMachine = new fly.apps.v1.Machine(
                             // `publicAppSecrets` app-level secrets.
                             envVar: "MY_SECRET",
                         },
-                        {
-                            envVar: "TIGRIS_STORAGE_SECRET_KEY",
-                        },
                     ],
                 },
             ],
