@@ -1,12 +1,12 @@
-import { defaultInternalFlyAppUrl } from "./private-app.js";
+import { defaultInternalFlyAppUrl } from "./privateApp.js";
 
 import {
-  defaultReverseProxyFlyAppUrl,
-  reverseProxyCertVerification,
+    defaultReverseProxyFlyAppUrl,
+    reverseProxyCertVerification,
 } from "./reverseProxy.js";
 
 export const flyAppDetails = {
-  defaultPocketbaseFlyAppUrl: defaultInternalFlyAppUrl,
-  defaultReverseProxyFlyAppUrl,
-  reverseProxyCertVerification,
+    defaultPocketbaseFlyAppUrl: defaultInternalFlyAppUrl,
+    defaultReverseProxyFlyAppUrl,
+    reverseProxyCertVerification,
 };

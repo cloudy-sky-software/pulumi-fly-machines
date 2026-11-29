@@ -6,7 +6,7 @@ import { readFileSync } from "fs";
 import path from "path";
 import { cwd } from "process";
 
-import { defaultInternalFlyAppUrl, internalAppMachine } from "./private-app.js";
+import { defaultInternalFlyAppUrl, internalAppMachine } from "./privateApp.js";
 import { FlyApp } from "./flyApp.js";
 import {
     crowdSecMachine,
