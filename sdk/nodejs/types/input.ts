@@ -1793,7 +1793,7 @@ export namespace apps {
              */
             region?: string;
             /**
-             * comma separated list of states to filter (created, started, stopped, suspended)
+             * Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
              */
             state?: string;
             /**
@@ -1835,7 +1835,7 @@ export namespace apps {
              */
             region?: pulumi.Input<string | undefined>;
             /**
-             * comma separated list of states to filter (created, started, stopped, suspended)
+             * Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
              */
             state?: pulumi.Input<string | undefined>;
             /**
@@ -2854,7 +2854,7 @@ export namespace orgs {
              */
             region?: string;
             /**
-             * Comma separated list of states to filter (created, started, stopped, suspended)
+             * Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
              */
             state?: string;
             /**
@@ -2892,7 +2892,7 @@ export namespace orgs {
              */
             region?: pulumi.Input<string | undefined>;
             /**
-             * Comma separated list of states to filter (created, started, stopped, suspended)
+             * Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
              */
             state?: pulumi.Input<string | undefined>;
             /**
@@ -3723,6 +3723,7 @@ export namespace tokens {
             machine?: pulumi.Input<string | undefined>;
             machineFeature?: pulumi.Input<string | undefined>;
             mutation?: pulumi.Input<string | undefined>;
+            networkName?: pulumi.Input<string | undefined>;
             orgid?: pulumi.Input<number | undefined>;
             sourceApp?: pulumi.Input<string | undefined>;
             sourceMachine?: pulumi.Input<string | undefined>;

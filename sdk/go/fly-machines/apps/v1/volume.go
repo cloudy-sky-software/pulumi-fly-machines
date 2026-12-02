@@ -61,6 +61,11 @@ type Volume struct {
 	HostStatus HostStatusPtrOutput `pulumi:"hostStatus"`
 	// Name of the volume. Several volumes of an app can share a name.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
+	// Prefer eligible hosts reporting all these features for this create only.
+	// If any feature is not enabled for the organization, the preference is ignored.
+	PreferHostFeatures pulumi.StringArrayOutput `pulumi:"preferHostFeatures"`
+	// Set on create when an authorized host preference was evaluated.
+	PreferredHostFeaturesMatched pulumi.BoolPtrOutput `pulumi:"preferredHostFeaturesMatched"`
 	// Query params to send with the API requests for this resource.
 	QueryParams VolumeQueryParamsPtrOutput `pulumi:"queryParams"`
 	// Code of the region the volume is in.
@@ -160,6 +165,9 @@ type volumeArgs struct {
 	Fstype *Fstype `pulumi:"fstype"`
 	// Name of the volume: at most 30 lowercase letters, digits, and underscores. Required.
 	Name *string `pulumi:"name"`
+	// Prefer eligible hosts reporting all these features for this create only.
+	// If any feature is not enabled for the organization, the preference is ignored.
+	PreferHostFeatures []string `pulumi:"preferHostFeatures"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *VolumeQueryParams `pulumi:"queryParams"`
 	// Region to create the volume in. Accepts the same values as the `region` of Create
@@ -206,6 +214,9 @@ type VolumeArgs struct {
 	Fstype FstypePtrInput
 	// Name of the volume: at most 30 lowercase letters, digits, and underscores. Required.
 	Name pulumi.StringPtrInput
+	// Prefer eligible hosts reporting all these features for this create only.
+	// If any feature is not enabled for the organization, the preference is ignored.
+	PreferHostFeatures pulumi.StringArrayInput
 	// Query params to send with the API requests for this resource.
 	QueryParams VolumeQueryParamsPtrInput
 	// Region to create the volume in. Accepts the same values as the `region` of Create
@@ -366,6 +377,17 @@ func (o VolumeOutput) HostStatus() HostStatusPtrOutput {
 // Name of the volume. Several volumes of an app can share a name.
 func (o VolumeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Volume) pulumi.StringPtrOutput { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Prefer eligible hosts reporting all these features for this create only.
+// If any feature is not enabled for the organization, the preference is ignored.
+func (o VolumeOutput) PreferHostFeatures() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Volume) pulumi.StringArrayOutput { return v.PreferHostFeatures }).(pulumi.StringArrayOutput)
+}
+
+// Set on create when an authorized host preference was evaluated.
+func (o VolumeOutput) PreferredHostFeaturesMatched() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Volume) pulumi.BoolPtrOutput { return v.PreferredHostFeaturesMatched }).(pulumi.BoolPtrOutput)
 }
 
 // Query params to send with the API requests for this resource.

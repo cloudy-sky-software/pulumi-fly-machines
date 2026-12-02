@@ -90,6 +90,10 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1.Outputs
         /// </summary>
         public readonly string? Name;
         /// <summary>
+        /// Set on create when an authorized host preference was evaluated.
+        /// </summary>
+        public readonly bool? PreferredHostFeaturesMatched;
+        /// <summary>
         /// Code of the region the volume is in.
         /// </summary>
         public readonly string? Region;
@@ -157,6 +161,8 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1.Outputs
 
             string? name,
 
+            bool? preferredHostFeaturesMatched,
+
             string? region,
 
             ImmutableArray<string> requiredHostFeatures,
@@ -187,6 +193,7 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1.Outputs
             HostStatus = hostStatus;
             Id = id;
             Name = name;
+            PreferredHostFeaturesMatched = preferredHostFeaturesMatched;
             Region = region;
             RequiredHostFeatures = requiredHostFeatures;
             SizeGb = sizeGb;

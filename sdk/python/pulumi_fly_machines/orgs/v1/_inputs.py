@@ -48,7 +48,7 @@ class ListMachinesOrgQueryParamsDict(TypedDict):
     """
     state: NotRequired[_builtins.str]
     """
-    Comma separated list of states to filter (created, started, stopped, suspended)
+    Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
     """
     summary: NotRequired[_builtins.bool]
     """
@@ -78,7 +78,7 @@ class ListMachinesOrgQueryParams:
         :param _builtins.bool include_deleted: Include deleted machines
         :param _builtins.int limit: The number of machines to fetch (max of 1000). This limit is advisory. Responses may be shorter, or even empty, even when more machines remain. If omitted, the maximum is used
         :param _builtins.str region: Region filter
-        :param _builtins.str state: Comma separated list of states to filter (created, started, stopped, suspended)
+        :param _builtins.str state: Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
         :param _builtins.bool summary: Omit config from responses
         :param _builtins.str updated_after: Only return machines updated after this time. Timestamp must be in the RFC 3339 format
         """
@@ -163,7 +163,7 @@ class ListMachinesOrgQueryParams:
     @pulumi.getter
     def state(self) -> Optional[_builtins.str]:
         """
-        Comma separated list of states to filter (created, started, stopped, suspended)
+        Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
         """
         return pulumi.get(self, "state")
 

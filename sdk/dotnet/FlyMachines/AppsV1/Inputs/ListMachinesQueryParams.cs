@@ -65,7 +65,7 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1.Inputs
         public string? Region { get; set; }
 
         /// <summary>
-        /// comma separated list of states to filter (created, started, stopped, suspended)
+        /// Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
         /// </summary>
         [Input("state")]
         public string? State { get; set; }

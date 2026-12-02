@@ -6734,7 +6734,7 @@ class ListMachinesQueryParamsDict(TypedDict):
     """
     state: NotRequired[_builtins.str]
     """
-    comma separated list of states to filter (created, started, stopped, suspended)
+    Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
     """
     summary: NotRequired[_builtins.bool]
     """
@@ -6763,7 +6763,7 @@ class ListMachinesQueryParams:
         :param _builtins.int limit: The number of machines to fetch (must be between 1 and 1000). Providing a limit enables pagination. This limit is advisory; responses may be shorter, or even empty, even when more machines remain.
         :param _builtins.str metadatakey: Filter by a machine metadata key and exact value. Replace {key} with the metadata key, for example metadata.foo=bar. Specify multiple metadata filters to require all matches.
         :param _builtins.str region: Region filter
-        :param _builtins.str state: comma separated list of states to filter (created, started, stopped, suspended)
+        :param _builtins.str state: Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
         :param _builtins.bool summary: Only return summary info about machines (omit config, checks, events, host_status, nonce, etc.)
         """
         if additional_params is not None:
@@ -6873,7 +6873,7 @@ class ListMachinesQueryParams:
     @pulumi.getter
     def state(self) -> Optional[_builtins.str]:
         """
-        comma separated list of states to filter (created, started, stopped, suspended)
+        Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
         """
         return pulumi.get(self, "state")
 

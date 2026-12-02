@@ -532,7 +532,7 @@ paths:
             type: string
         - name: state
           in: query
-          description: comma separated list of states to filter (created, started, stopped, suspended)
+          description: Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
           schema:
             type: string
         - name: summary
@@ -2633,7 +2633,7 @@ paths:
             type: string
         - name: state
           in: query
-          description: Comma separated list of states to filter (created, started, stopped, suspended)
+          description: Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
           schema:
             type: string
         - name: summary
@@ -4850,6 +4850,13 @@ components:
         name:
           type: string
           description: "Name of the volume: at most 30 lowercase letters, digits, and underscores. Required."
+        prefer_host_features:
+          type: array
+          description: |-
+            Prefer eligible hosts reporting all these features for this create only.
+            If any feature is not enabled for the organization, the preference is ignored.
+          items:
+            type: string
         region:
           type: string
           description: |-
@@ -5621,6 +5628,9 @@ components:
         name:
           type: string
           description: Name of the volume. Several volumes of an app can share a name.
+        preferred_host_features_matched:
+          type: boolean
+          description: Set on create when an authorized host preference was evaluated.
         region:
           type: string
           description: Code of the region the volume is in.
@@ -6498,6 +6508,9 @@ components:
         name:
           type: string
           description: Name of the volume. Several volumes of an app can share a name.
+        preferred_host_features_matched:
+          type: boolean
+          description: Set on create when an authorized host preference was evaluated.
         region:
           type: string
           description: Code of the region the volume is in.
@@ -7867,6 +7880,8 @@ components:
         machine_feature:
           type: string
         mutation:
+          type: string
+        network_name:
           type: string
         orgid:
           type: integer

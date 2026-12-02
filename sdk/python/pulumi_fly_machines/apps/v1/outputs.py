@@ -10498,6 +10498,7 @@ class Volume(dict):
                  host_status: Optional['VolumeHostStatus'] = None,
                  id: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None,
+                 preferred_host_features_matched: Optional[_builtins.bool] = None,
                  region: Optional[_builtins.str] = None,
                  required_host_features: Optional[Sequence[_builtins.str]] = None,
                  size_gb: Optional[_builtins.int] = None,
@@ -10533,6 +10534,7 @@ class Volume(dict):
                `unknown` if it could not, in which case host-reported fields are missing.
         :param _builtins.str id: Unique ID of the volume, such as `vol_1234567890abcdef`.
         :param _builtins.str name: Name of the volume. Several volumes of an app can share a name.
+        :param _builtins.bool preferred_host_features_matched: Set on create when an authorized host preference was evaluated.
         :param _builtins.str region: Code of the region the volume is in.
         :param Sequence[_builtins.str] required_host_features: Host features the volume's host was required to have; see `compute.required_host_features`
                in the create request.
@@ -10578,6 +10580,8 @@ class Volume(dict):
             pulumi.set(__self__, "id", id)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if preferred_host_features_matched is not None:
+            pulumi.set(__self__, "preferred_host_features_matched", preferred_host_features_matched)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if required_host_features is not None:
@@ -10731,6 +10735,14 @@ class Volume(dict):
         Name of the volume. Several volumes of an app can share a name.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="preferredHostFeaturesMatched")
+    def preferred_host_features_matched(self) -> Optional[_builtins.bool]:
+        """
+        Set on create when an authorized host preference was evaluated.
+        """
+        return pulumi.get(self, "preferred_host_features_matched")
 
     @_builtins.property
     @pulumi.getter
@@ -11326,6 +11338,8 @@ class VolumesExtendVolume(dict):
             suggest = "host_features"
         elif key == "hostStatus":
             suggest = "host_status"
+        elif key == "preferredHostFeaturesMatched":
+            suggest = "preferred_host_features_matched"
         elif key == "requiredHostFeatures":
             suggest = "required_host_features"
         elif key == "sizeGb":
@@ -11361,6 +11375,7 @@ class VolumesExtendVolume(dict):
                  host_status: Optional['VolumeHostStatus'] = None,
                  id: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None,
+                 preferred_host_features_matched: Optional[_builtins.bool] = None,
                  region: Optional[_builtins.str] = None,
                  required_host_features: Optional[Sequence[_builtins.str]] = None,
                  size_gb: Optional[_builtins.int] = None,
@@ -11398,6 +11413,7 @@ class VolumesExtendVolume(dict):
                `unknown` if it could not, in which case host-reported fields are missing.
         :param _builtins.str id: Unique ID of the volume, such as `vol_1234567890abcdef`.
         :param _builtins.str name: Name of the volume. Several volumes of an app can share a name.
+        :param _builtins.bool preferred_host_features_matched: Set on create when an authorized host preference was evaluated.
         :param _builtins.str region: Code of the region the volume is in.
         :param Sequence[_builtins.str] required_host_features: Host features the volume's host was required to have; see `compute.required_host_features`
                in the create request.
@@ -11443,6 +11459,8 @@ class VolumesExtendVolume(dict):
             pulumi.set(__self__, "id", id)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if preferred_host_features_matched is not None:
+            pulumi.set(__self__, "preferred_host_features_matched", preferred_host_features_matched)
         if region is not None:
             pulumi.set(__self__, "region", region)
         if required_host_features is not None:
@@ -11596,6 +11614,14 @@ class VolumesExtendVolume(dict):
         Name of the volume. Several volumes of an app can share a name.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="preferredHostFeaturesMatched")
+    def preferred_host_features_matched(self) -> Optional[_builtins.bool]:
+        """
+        Set on create when an authorized host preference was evaluated.
+        """
+        return pulumi.get(self, "preferred_host_features_matched")
 
     @_builtins.property
     @pulumi.getter

@@ -129,6 +129,19 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         public Output<string?> Name { get; private set; } = null!;
 
         /// <summary>
+        /// Prefer eligible hosts reporting all these features for this create only.
+        /// If any feature is not enabled for the organization, the preference is ignored.
+        /// </summary>
+        [Output("preferHostFeatures")]
+        public Output<ImmutableArray<string>> PreferHostFeatures { get; private set; } = null!;
+
+        /// <summary>
+        /// Set on create when an authorized host preference was evaluated.
+        /// </summary>
+        [Output("preferredHostFeaturesMatched")]
+        public Output<bool?> PreferredHostFeaturesMatched { get; private set; } = null!;
+
+        /// <summary>
         /// Query params to send with the API requests for this resource.
         /// </summary>
         [Output("queryParams")]
@@ -300,6 +313,19 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        [Input("preferHostFeatures")]
+        private InputList<string>? _preferHostFeatures;
+
+        /// <summary>
+        /// Prefer eligible hosts reporting all these features for this create only.
+        /// If any feature is not enabled for the organization, the preference is ignored.
+        /// </summary>
+        public InputList<string> PreferHostFeatures
+        {
+            get => _preferHostFeatures ?? (_preferHostFeatures = new InputList<string>());
+            set => _preferHostFeatures = value;
+        }
 
         /// <summary>
         /// Query params to send with the API requests for this resource.

@@ -26,6 +26,7 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.TokensV1.Outputs
         public readonly string? Machine;
         public readonly string? MachineFeature;
         public readonly string? Mutation;
+        public readonly string? NetworkName;
         public readonly int? Orgid;
         public readonly string? SourceApp;
         public readonly string? SourceMachine;
@@ -53,6 +54,8 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.TokensV1.Outputs
 
             string? mutation,
 
+            string? networkName,
+
             int? orgid,
 
             string? sourceApp,
@@ -74,6 +77,7 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.TokensV1.Outputs
             Machine = machine;
             MachineFeature = machineFeature;
             Mutation = mutation;
+            NetworkName = networkName;
             Orgid = orgid;
             SourceApp = sourceApp;
             SourceMachine = sourceMachine;
