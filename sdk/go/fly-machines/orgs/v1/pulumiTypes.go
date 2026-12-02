@@ -25,7 +25,7 @@ type ListMachinesOrgQueryParams struct {
 	Limit *int `pulumi:"limit"`
 	// Region filter
 	Region *string `pulumi:"region"`
-	// Comma separated list of states to filter (created, started, stopped, suspended)
+	// Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
 	State *string `pulumi:"state"`
 	// Omit config from responses
 	Summary *bool `pulumi:"summary"`
@@ -56,7 +56,7 @@ type ListMachinesOrgQueryParamsArgs struct {
 	Limit pulumi.IntPtrInput `pulumi:"limit"`
 	// Region filter
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	// Comma separated list of states to filter (created, started, stopped, suspended)
+	// Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
 	State pulumi.StringPtrInput `pulumi:"state"`
 	// Omit config from responses
 	Summary pulumi.BoolPtrInput `pulumi:"summary"`
@@ -167,7 +167,7 @@ func (o ListMachinesOrgQueryParamsOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ListMachinesOrgQueryParams) *string { return v.Region }).(pulumi.StringPtrOutput)
 }
 
-// Comma separated list of states to filter (created, started, stopped, suspended)
+// Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
 func (o ListMachinesOrgQueryParamsOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ListMachinesOrgQueryParams) *string { return v.State }).(pulumi.StringPtrOutput)
 }
@@ -256,7 +256,7 @@ func (o ListMachinesOrgQueryParamsPtrOutput) Region() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Comma separated list of states to filter (created, started, stopped, suspended)
+// Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
 func (o ListMachinesOrgQueryParamsPtrOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ListMachinesOrgQueryParams) *string {
 		if v == nil {
@@ -1060,6 +1060,8 @@ type OrgVolume struct {
 	Id *string `pulumi:"id"`
 	// Name of the volume. Several volumes of an app can share a name.
 	Name *string `pulumi:"name"`
+	// Set on create when an authorized host preference was evaluated.
+	PreferredHostFeaturesMatched *bool `pulumi:"preferredHostFeaturesMatched"`
 	// Code of the region the volume is in.
 	Region *string `pulumi:"region"`
 	// Host features the volume's host was required to have; see `compute.required_host_features`
@@ -1191,6 +1193,11 @@ func (o OrgVolumeOutput) Id() pulumi.StringPtrOutput {
 // Name of the volume. Several volumes of an app can share a name.
 func (o OrgVolumeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrgVolume) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Set on create when an authorized host preference was evaluated.
+func (o OrgVolumeOutput) PreferredHostFeaturesMatched() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v OrgVolume) *bool { return v.PreferredHostFeaturesMatched }).(pulumi.BoolPtrOutput)
 }
 
 // Code of the region the volume is in.

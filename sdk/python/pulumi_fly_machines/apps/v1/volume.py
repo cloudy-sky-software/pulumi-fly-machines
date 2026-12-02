@@ -29,6 +29,7 @@ class VolumeArgs:
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
                  fstype: pulumi.Input[Optional['Fstype']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 prefer_host_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  query_params: pulumi.Input[Optional['VolumeQueryParamsArgs']] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  require_unique_zone: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -50,6 +51,8 @@ class VolumeArgs:
                is used.
         :param pulumi.Input['Fstype'] fstype: Filesystem to format the volume with: `ext4`, or `raw` for an unformatted block device.
         :param pulumi.Input[_builtins.str] name: Name of the volume: at most 30 lowercase letters, digits, and underscores. Required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prefer_host_features: Prefer eligible hosts reporting all these features for this create only.
+               If any feature is not enabled for the organization, the preference is ignored.
         :param pulumi.Input['VolumeQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] region: Region to create the volume in. Accepts the same values as the `region` of Create
                Machine. When forking, defaults to the source volume's region; otherwise defaults to the
@@ -82,6 +85,8 @@ class VolumeArgs:
             pulumi.set(__self__, "fstype", fstype)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if prefer_host_features is not None:
+            pulumi.set(__self__, "prefer_host_features", prefer_host_features)
         if query_params is not None:
             pulumi.set(__self__, "query_params", query_params)
         if region is not None:
@@ -185,6 +190,19 @@ class VolumeArgs:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="preferHostFeatures")
+    def prefer_host_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Prefer eligible hosts reporting all these features for this create only.
+        If any feature is not enabled for the organization, the preference is ignored.
+        """
+        return pulumi.get(self, "prefer_host_features")
+
+    @prefer_host_features.setter
+    def prefer_host_features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "prefer_host_features", value)
 
     @_builtins.property
     @pulumi.getter(name="queryParams")
@@ -305,6 +323,7 @@ class Volume(pulumi.CustomResource):
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
                  fstype: pulumi.Input[Optional['Fstype']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 prefer_host_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  query_params: pulumi.Input[Optional[Union['VolumeQueryParamsArgs', 'VolumeQueryParamsArgsDict', 'outputs.VolumeQueryParams']]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  require_unique_zone: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -329,6 +348,8 @@ class Volume(pulumi.CustomResource):
                is used.
         :param pulumi.Input['Fstype'] fstype: Filesystem to format the volume with: `ext4`, or `raw` for an unformatted block device.
         :param pulumi.Input[_builtins.str] name: Name of the volume: at most 30 lowercase letters, digits, and underscores. Required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] prefer_host_features: Prefer eligible hosts reporting all these features for this create only.
+               If any feature is not enabled for the organization, the preference is ignored.
         :param pulumi.Input[Union['VolumeQueryParamsArgs', 'VolumeQueryParamsArgsDict', 'outputs.VolumeQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] region: Region to create the volume in. Accepts the same values as the `region` of Create
                Machine. When forking, defaults to the source volume's region; otherwise defaults to the
@@ -378,6 +399,7 @@ class Volume(pulumi.CustomResource):
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
                  fstype: pulumi.Input[Optional['Fstype']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 prefer_host_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  query_params: pulumi.Input[Optional[Union['VolumeQueryParamsArgs', 'VolumeQueryParamsArgsDict', 'outputs.VolumeQueryParams']]] = None,
                  region: pulumi.Input[Optional[_builtins.str]] = None,
                  require_unique_zone: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -402,6 +424,7 @@ class Volume(pulumi.CustomResource):
             __props__.__dict__["encrypted"] = encrypted
             __props__.__dict__["fstype"] = fstype
             __props__.__dict__["name"] = name
+            __props__.__dict__["prefer_host_features"] = prefer_host_features
             __props__.__dict__["query_params"] = query_params
             __props__.__dict__["region"] = region
             __props__.__dict__["require_unique_zone"] = require_unique_zone
@@ -421,6 +444,7 @@ class Volume(pulumi.CustomResource):
             __props__.__dict__["created_at"] = None
             __props__.__dict__["host_features"] = None
             __props__.__dict__["host_status"] = None
+            __props__.__dict__["preferred_host_features_matched"] = None
             __props__.__dict__["required_host_features"] = None
             __props__.__dict__["state"] = None
             __props__.__dict__["type"] = None
@@ -464,6 +488,8 @@ class Volume(pulumi.CustomResource):
         __props__.__dict__["host_features"] = None
         __props__.__dict__["host_status"] = None
         __props__.__dict__["name"] = None
+        __props__.__dict__["prefer_host_features"] = None
+        __props__.__dict__["preferred_host_features_matched"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["region"] = None
         __props__.__dict__["require_unique_zone"] = None
@@ -632,6 +658,23 @@ class Volume(pulumi.CustomResource):
         Name of the volume. Several volumes of an app can share a name.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="preferHostFeatures")
+    def prefer_host_features(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        Prefer eligible hosts reporting all these features for this create only.
+        If any feature is not enabled for the organization, the preference is ignored.
+        """
+        return pulumi.get(self, "prefer_host_features")
+
+    @_builtins.property
+    @pulumi.getter(name="preferredHostFeaturesMatched")
+    def preferred_host_features_matched(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Set on create when an authorized host preference was evaluated.
+        """
+        return pulumi.get(self, "preferred_host_features_matched")
 
     @_builtins.property
     @pulumi.getter(name="queryParams")

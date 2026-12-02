@@ -24,6 +24,7 @@ type Access struct {
 	Machine            *string            `pulumi:"machine"`
 	MachineFeature     *string            `pulumi:"machineFeature"`
 	Mutation           *string            `pulumi:"mutation"`
+	NetworkName        *string            `pulumi:"networkName"`
 	Orgid              *int               `pulumi:"orgid"`
 	SourceApp          *string            `pulumi:"sourceApp"`
 	SourceMachine      *string            `pulumi:"sourceMachine"`
@@ -54,6 +55,7 @@ type AccessArgs struct {
 	Machine            pulumi.StringPtrInput     `pulumi:"machine"`
 	MachineFeature     pulumi.StringPtrInput     `pulumi:"machineFeature"`
 	Mutation           pulumi.StringPtrInput     `pulumi:"mutation"`
+	NetworkName        pulumi.StringPtrInput     `pulumi:"networkName"`
 	Orgid              pulumi.IntPtrInput        `pulumi:"orgid"`
 	SourceApp          pulumi.StringPtrInput     `pulumi:"sourceApp"`
 	SourceMachine      pulumi.StringPtrInput     `pulumi:"sourceMachine"`
@@ -174,6 +176,10 @@ func (o AccessOutput) MachineFeature() pulumi.StringPtrOutput {
 
 func (o AccessOutput) Mutation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Access) *string { return v.Mutation }).(pulumi.StringPtrOutput)
+}
+
+func (o AccessOutput) NetworkName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Access) *string { return v.NetworkName }).(pulumi.StringPtrOutput)
 }
 
 func (o AccessOutput) Orgid() pulumi.IntPtrOutput {
@@ -302,6 +308,15 @@ func (o AccessPtrOutput) Mutation() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Mutation
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o AccessPtrOutput) NetworkName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Access) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NetworkName
 	}).(pulumi.StringPtrOutput)
 }
 

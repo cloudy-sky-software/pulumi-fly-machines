@@ -517,6 +517,13 @@ components:
                 name:
                     description: 'Name of the volume: at most 30 lowercase letters, digits, and underscores. Required.'
                     type: string
+                prefer_host_features:
+                    description: |-
+                        Prefer eligible hosts reporting all these features for this create only.
+                        If any feature is not enabled for the organization, the preference is ignored.
+                    items:
+                        type: string
+                    type: array
                 region:
                     description: |-
                         Region to create the volume in. Accepts the same values as the `region` of Create
@@ -1270,6 +1277,9 @@ components:
                 name:
                     description: Name of the volume. Several volumes of an app can share a name.
                     type: string
+                preferred_host_features_matched:
+                    description: Set on create when an authorized host preference was evaluated.
+                    type: boolean
                 region:
                     description: Code of the region the volume is in.
                     type: string
@@ -2135,6 +2145,9 @@ components:
                 name:
                     description: Name of the volume. Several volumes of an app can share a name.
                     type: string
+                preferred_host_features_matched:
+                    description: Set on create when an authorized host preference was evaluated.
+                    type: boolean
                 region:
                     description: Code of the region the volume is in.
                     type: string
@@ -3488,6 +3501,8 @@ components:
                     type: string
                 mutation:
                     type: string
+                network_name:
+                    type: string
                 orgid:
                     type: integer
                 sourceApp:
@@ -4565,7 +4580,7 @@ paths:
                   name: region
                   schema:
                     type: string
-                - description: comma separated list of states to filter (created, started, stopped, suspended)
+                - description: Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
                   in: query
                   name: state
                   schema:
@@ -6727,7 +6742,7 @@ paths:
                   name: region
                   schema:
                     type: string
-                - description: Comma separated list of states to filter (created, started, stopped, suspended)
+                - description: Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
                   in: query
                   name: state
                   schema:

@@ -74,6 +74,8 @@ type LookupVolumeResult struct {
 	Id *string `pulumi:"id"`
 	// Name of the volume. Several volumes of an app can share a name.
 	Name *string `pulumi:"name"`
+	// Set on create when an authorized host preference was evaluated.
+	PreferredHostFeaturesMatched *bool `pulumi:"preferredHostFeaturesMatched"`
 	// Code of the region the volume is in.
 	Region *string `pulumi:"region"`
 	// Host features the volume's host was required to have; see `compute.required_host_features`
@@ -216,6 +218,11 @@ func (o LookupVolumeResultOutput) Id() pulumi.StringPtrOutput {
 // Name of the volume. Several volumes of an app can share a name.
 func (o LookupVolumeResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupVolumeResult) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Set on create when an authorized host preference was evaluated.
+func (o LookupVolumeResultOutput) PreferredHostFeaturesMatched() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LookupVolumeResult) *bool { return v.PreferredHostFeaturesMatched }).(pulumi.BoolPtrOutput)
 }
 
 // Code of the region the volume is in.

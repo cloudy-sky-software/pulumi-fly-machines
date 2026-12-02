@@ -3004,7 +3004,7 @@
                 },
                 "state": {
                     "type": "string",
-                    "description": "comma separated list of states to filter (created, started, stopped, suspended)"
+                    "description": "Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted."
                 },
                 "summary": {
                     "type": "boolean",
@@ -4874,6 +4874,10 @@
                     "type": "string",
                     "description": "Name of the volume. Several volumes of an app can share a name."
                 },
+                "preferredHostFeaturesMatched": {
+                    "type": "boolean",
+                    "description": "Set on create when an authorized host preference was evaluated."
+                },
                 "region": {
                     "type": "string",
                     "description": "Code of the region the volume is in."
@@ -5180,6 +5184,10 @@
                     "type": "string",
                     "description": "Name of the volume. Several volumes of an app can share a name."
                 },
+                "preferredHostFeaturesMatched": {
+                    "type": "boolean",
+                    "description": "Set on create when an authorized host preference was evaluated."
+                },
                 "region": {
                     "type": "string",
                     "description": "Code of the region the volume is in."
@@ -5281,7 +5289,7 @@
                 },
                 "state": {
                     "type": "string",
-                    "description": "Comma separated list of states to filter (created, started, stopped, suspended)"
+                    "description": "Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted."
                 },
                 "summary": {
                     "type": "boolean",
@@ -5556,6 +5564,10 @@
                 "name": {
                     "type": "string",
                     "description": "Name of the volume. Several volumes of an app can share a name."
+                },
+                "preferredHostFeaturesMatched": {
+                    "type": "boolean",
+                    "description": "Set on create when an authorized host preference was evaluated."
                 },
                 "region": {
                     "type": "string",
@@ -7478,6 +7490,9 @@
                 "mutation": {
                     "type": "string"
                 },
+                "networkName": {
+                    "type": "string"
+                },
                 "orgid": {
                     "type": "integer"
                 },
@@ -9315,6 +9330,17 @@
                     "type": "string",
                     "description": "Name of the volume. Several volumes of an app can share a name."
                 },
+                "preferHostFeatures": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Prefer eligible hosts reporting all these features for this create only.\nIf any feature is not enabled for the organization, the preference is ignored."
+                },
+                "preferredHostFeaturesMatched": {
+                    "type": "boolean",
+                    "description": "Set on create when an authorized host preference was evaluated."
+                },
                 "queryParams": {
                     "$ref": "#/types/fly-machines:apps/v1:VolumeQueryParams",
                     "description": "Query params to send with the API requests for this resource."
@@ -9396,6 +9422,13 @@
                 "name": {
                     "type": "string",
                     "description": "Name of the volume: at most 30 lowercase letters, digits, and underscores. Required."
+                },
+                "preferHostFeatures": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Prefer eligible hosts reporting all these features for this create only.\nIf any feature is not enabled for the organization, the preference is ignored."
                 },
                 "queryParams": {
                     "$ref": "#/types/fly-machines:apps/v1:VolumeQueryParams",

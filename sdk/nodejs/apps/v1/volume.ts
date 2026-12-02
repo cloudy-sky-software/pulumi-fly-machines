@@ -126,6 +126,15 @@ export class Volume extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string | undefined>;
     /**
+     * Prefer eligible hosts reporting all these features for this create only.
+     * If any feature is not enabled for the organization, the preference is ignored.
+     */
+    declare public readonly preferHostFeatures: pulumi.Output<string[] | undefined>;
+    /**
+     * Set on create when an authorized host preference was evaluated.
+     */
+    declare public /*out*/ readonly preferredHostFeaturesMatched: pulumi.Output<boolean | undefined>;
+    /**
      * Query params to send with the API requests for this resource.
      */
     declare public readonly queryParams: pulumi.Output<outputs.apps.v1.VolumeQueryParams | undefined>;
@@ -202,6 +211,7 @@ export class Volume extends pulumi.CustomResource {
             resourceInputs["encrypted"] = args?.encrypted;
             resourceInputs["fstype"] = args?.fstype;
             resourceInputs["name"] = args?.name;
+            resourceInputs["preferHostFeatures"] = args?.preferHostFeatures;
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["region"] = args?.region;
             resourceInputs["requireUniqueZone"] = args?.requireUniqueZone;
@@ -221,6 +231,7 @@ export class Volume extends pulumi.CustomResource {
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["hostFeatures"] = undefined /*out*/;
             resourceInputs["hostStatus"] = undefined /*out*/;
+            resourceInputs["preferredHostFeaturesMatched"] = undefined /*out*/;
             resourceInputs["requiredHostFeatures"] = undefined /*out*/;
             resourceInputs["state"] = undefined /*out*/;
             resourceInputs["type"] = undefined /*out*/;
@@ -243,6 +254,8 @@ export class Volume extends pulumi.CustomResource {
             resourceInputs["hostFeatures"] = undefined /*out*/;
             resourceInputs["hostStatus"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
+            resourceInputs["preferHostFeatures"] = undefined /*out*/;
+            resourceInputs["preferredHostFeaturesMatched"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["region"] = undefined /*out*/;
             resourceInputs["requireUniqueZone"] = undefined /*out*/;
@@ -296,6 +309,11 @@ export interface VolumeArgs {
      * Name of the volume: at most 30 lowercase letters, digits, and underscores. Required.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Prefer eligible hosts reporting all these features for this create only.
+     * If any feature is not enabled for the organization, the preference is ignored.
+     */
+    preferHostFeatures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Query params to send with the API requests for this resource.
      */

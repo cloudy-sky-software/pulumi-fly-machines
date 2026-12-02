@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetVolumeResult:
-    def __init__(__self__, attached_alloc_id=None, attached_machine_id=None, auto_backup_enabled=None, block_size=None, blocks=None, blocks_avail=None, blocks_free=None, bytes_total=None, bytes_used=None, created_at=None, encrypted=None, fstype=None, host_features=None, host_status=None, id=None, name=None, region=None, required_host_features=None, size_gb=None, snapshot_retention=None, state=None, type=None, zone=None):
+    def __init__(__self__, attached_alloc_id=None, attached_machine_id=None, auto_backup_enabled=None, block_size=None, blocks=None, blocks_avail=None, blocks_free=None, bytes_total=None, bytes_used=None, created_at=None, encrypted=None, fstype=None, host_features=None, host_status=None, id=None, name=None, preferred_host_features_matched=None, region=None, required_host_features=None, size_gb=None, snapshot_retention=None, state=None, type=None, zone=None):
         if attached_alloc_id and not isinstance(attached_alloc_id, str):
             raise TypeError("Expected argument 'attached_alloc_id' to be a str")
         pulumi.set(__self__, "attached_alloc_id", attached_alloc_id)
@@ -74,6 +74,9 @@ class GetVolumeResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if preferred_host_features_matched and not isinstance(preferred_host_features_matched, bool):
+            raise TypeError("Expected argument 'preferred_host_features_matched' to be a bool")
+        pulumi.set(__self__, "preferred_host_features_matched", preferred_host_features_matched)
         if region and not isinstance(region, str):
             raise TypeError("Expected argument 'region' to be a str")
         pulumi.set(__self__, "region", region)
@@ -236,6 +239,14 @@ class GetVolumeResult:
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="preferredHostFeaturesMatched")
+    def preferred_host_features_matched(self) -> Optional[_builtins.bool]:
+        """
+        Set on create when an authorized host preference was evaluated.
+        """
+        return pulumi.get(self, "preferred_host_features_matched")
+
+    @_builtins.property
     @pulumi.getter
     def region(self) -> Optional[_builtins.str]:
         """
@@ -319,6 +330,7 @@ class AwaitableGetVolumeResult(GetVolumeResult):
             host_status=self.host_status,
             id=self.id,
             name=self.name,
+            preferred_host_features_matched=self.preferred_host_features_matched,
             region=self.region,
             required_host_features=self.required_host_features,
             size_gb=self.size_gb,
@@ -363,6 +375,7 @@ def get_volume(app_name: Optional[_builtins.str] = None,
         host_status=pulumi.get(__ret__, 'host_status'),
         id=pulumi.get(__ret__, 'id'),
         name=pulumi.get(__ret__, 'name'),
+        preferred_host_features_matched=pulumi.get(__ret__, 'preferred_host_features_matched'),
         region=pulumi.get(__ret__, 'region'),
         required_host_features=pulumi.get(__ret__, 'required_host_features'),
         size_gb=pulumi.get(__ret__, 'size_gb'),
@@ -404,6 +417,7 @@ def get_volume_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
         host_status=pulumi.get(__response__, 'host_status'),
         id=pulumi.get(__response__, 'id'),
         name=pulumi.get(__response__, 'name'),
+        preferred_host_features_matched=pulumi.get(__response__, 'preferred_host_features_matched'),
         region=pulumi.get(__response__, 'region'),
         required_host_features=pulumi.get(__response__, 'required_host_features'),
         size_gb=pulumi.get(__response__, 'size_gb'),

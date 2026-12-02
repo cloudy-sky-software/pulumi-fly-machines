@@ -51,6 +51,7 @@ class AccessArgsDict(TypedDict):
     machine: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     machine_feature: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     mutation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    network_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     orgid: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     source_app: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     source_machine: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -70,6 +71,7 @@ class AccessArgs:
                  machine: pulumi.Input[Optional[_builtins.str]] = None,
                  machine_feature: pulumi.Input[Optional[_builtins.str]] = None,
                  mutation: pulumi.Input[Optional[_builtins.str]] = None,
+                 network_name: pulumi.Input[Optional[_builtins.str]] = None,
                  orgid: pulumi.Input[Optional[_builtins.int]] = None,
                  source_app: pulumi.Input[Optional[_builtins.str]] = None,
                  source_machine: pulumi.Input[Optional[_builtins.str]] = None,
@@ -97,6 +99,8 @@ class AccessArgs:
             pulumi.set(__self__, "machine_feature", machine_feature)
         if mutation is not None:
             pulumi.set(__self__, "mutation", mutation)
+        if network_name is not None:
+            pulumi.set(__self__, "network_name", network_name)
         if orgid is not None:
             pulumi.set(__self__, "orgid", orgid)
         if source_app is not None:
@@ -190,6 +194,15 @@ class AccessArgs:
     @mutation.setter
     def mutation(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "mutation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkName")
+    def network_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "network_name")
+
+    @network_name.setter
+    def network_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "network_name", value)
 
     @_builtins.property
     @pulumi.getter

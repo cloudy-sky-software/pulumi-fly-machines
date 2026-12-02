@@ -108,6 +108,10 @@ export interface GetVolumeResult {
      */
     readonly name?: string;
     /**
+     * Set on create when an authorized host preference was evaluated.
+     */
+    readonly preferredHostFeaturesMatched?: boolean;
+    /**
      * Code of the region the volume is in.
      */
     readonly region?: string;

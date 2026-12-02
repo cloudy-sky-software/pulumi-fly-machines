@@ -3289,6 +3289,10 @@ export namespace apps {
              */
             name?: string;
             /**
+             * Set on create when an authorized host preference was evaluated.
+             */
+            preferredHostFeaturesMatched?: boolean;
+            /**
              * Code of the region the volume is in.
              */
             region?: string;
@@ -3552,6 +3556,10 @@ export namespace apps {
              */
             name?: string;
             /**
+             * Set on create when an authorized host preference was evaluated.
+             */
+            preferredHostFeaturesMatched?: boolean;
+            /**
              * Code of the region the volume is in.
              */
             region?: string;
@@ -3787,6 +3795,10 @@ export namespace orgs {
              * Name of the volume. Several volumes of an app can share a name.
              */
             name?: string;
+            /**
+             * Set on create when an authorized host preference was evaluated.
+             */
+            preferredHostFeaturesMatched?: boolean;
             /**
              * Code of the region the volume is in.
              */
@@ -4774,6 +4786,7 @@ export namespace tokens {
             machine?: string;
             machineFeature?: string;
             mutation?: string;
+            networkName?: string;
             orgid?: number;
             sourceApp?: string;
             sourceMachine?: string;

@@ -48,6 +48,9 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.TokensV1.Inputs
         [Input("mutation")]
         public Input<string>? Mutation { get; set; }
 
+        [Input("networkName")]
+        public Input<string>? NetworkName { get; set; }
+
         [Input("orgid")]
         public Input<int>? Orgid { get; set; }
 

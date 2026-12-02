@@ -14437,7 +14437,7 @@ type ListMachinesQueryParams struct {
 	Metadatakey *string `pulumi:"metadatakey"`
 	// Region filter
 	Region *string `pulumi:"region"`
-	// comma separated list of states to filter (created, started, stopped, suspended)
+	// Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
 	State *string `pulumi:"state"`
 	// Only return summary info about machines (omit config, checks, events, host_status, nonce, etc.)
 	Summary *bool `pulumi:"summary"`
@@ -14470,7 +14470,7 @@ type ListMachinesQueryParamsArgs struct {
 	Metadatakey pulumi.StringPtrInput `pulumi:"metadatakey"`
 	// Region filter
 	Region pulumi.StringPtrInput `pulumi:"region"`
-	// comma separated list of states to filter (created, started, stopped, suspended)
+	// Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
 	State pulumi.StringPtrInput `pulumi:"state"`
 	// Only return summary info about machines (omit config, checks, events, host_status, nonce, etc.)
 	Summary pulumi.BoolPtrInput `pulumi:"summary"`
@@ -14589,7 +14589,7 @@ func (o ListMachinesQueryParamsOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ListMachinesQueryParams) *string { return v.Region }).(pulumi.StringPtrOutput)
 }
 
-// comma separated list of states to filter (created, started, stopped, suspended)
+// Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
 func (o ListMachinesQueryParamsOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ListMachinesQueryParams) *string { return v.State }).(pulumi.StringPtrOutput)
 }
@@ -14693,7 +14693,7 @@ func (o ListMachinesQueryParamsPtrOutput) Region() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// comma separated list of states to filter (created, started, stopped, suspended)
+// Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
 func (o ListMachinesQueryParamsPtrOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ListMachinesQueryParams) *string {
 		if v == nil {
@@ -26800,6 +26800,8 @@ type VolumeType struct {
 	Id *string `pulumi:"id"`
 	// Name of the volume. Several volumes of an app can share a name.
 	Name *string `pulumi:"name"`
+	// Set on create when an authorized host preference was evaluated.
+	PreferredHostFeaturesMatched *bool `pulumi:"preferredHostFeaturesMatched"`
 	// Code of the region the volume is in.
 	Region *string `pulumi:"region"`
 	// Host features the volume's host was required to have; see `compute.required_host_features`
@@ -26924,6 +26926,11 @@ func (o VolumeTypeOutput) Id() pulumi.StringPtrOutput {
 // Name of the volume. Several volumes of an app can share a name.
 func (o VolumeTypeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VolumeType) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Set on create when an authorized host preference was evaluated.
+func (o VolumeTypeOutput) PreferredHostFeaturesMatched() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v VolumeType) *bool { return v.PreferredHostFeaturesMatched }).(pulumi.BoolPtrOutput)
 }
 
 // Code of the region the volume is in.
@@ -28597,6 +28604,8 @@ type VolumesExtendVolume struct {
 	Id *string `pulumi:"id"`
 	// Name of the volume. Several volumes of an app can share a name.
 	Name *string `pulumi:"name"`
+	// Set on create when an authorized host preference was evaluated.
+	PreferredHostFeaturesMatched *bool `pulumi:"preferredHostFeaturesMatched"`
 	// Code of the region the volume is in.
 	Region *string `pulumi:"region"`
 	// Host features the volume's host was required to have; see `compute.required_host_features`
@@ -28722,6 +28731,11 @@ func (o VolumesExtendVolumeOutput) Id() pulumi.StringPtrOutput {
 // Name of the volume. Several volumes of an app can share a name.
 func (o VolumesExtendVolumeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VolumesExtendVolume) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Set on create when an authorized host preference was evaluated.
+func (o VolumesExtendVolumeOutput) PreferredHostFeaturesMatched() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v VolumesExtendVolume) *bool { return v.PreferredHostFeaturesMatched }).(pulumi.BoolPtrOutput)
 }
 
 // Code of the region the volume is in.
@@ -28957,6 +28971,16 @@ func (o VolumesExtendVolumePtrOutput) Name() pulumi.StringPtrOutput {
 		}
 		return v.Name
 	}).(pulumi.StringPtrOutput)
+}
+
+// Set on create when an authorized host preference was evaluated.
+func (o VolumesExtendVolumePtrOutput) PreferredHostFeaturesMatched() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *VolumesExtendVolume) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PreferredHostFeaturesMatched
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Code of the region the volume is in.

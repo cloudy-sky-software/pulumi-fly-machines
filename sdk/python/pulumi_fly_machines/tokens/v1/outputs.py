@@ -44,6 +44,8 @@ class Access(dict):
             suggest = "app_feature"
         elif key == "machineFeature":
             suggest = "machine_feature"
+        elif key == "networkName":
+            suggest = "network_name"
         elif key == "sourceApp":
             suggest = "source_app"
         elif key == "sourceMachine":
@@ -74,6 +76,7 @@ class Access(dict):
                  machine: Optional[_builtins.str] = None,
                  machine_feature: Optional[_builtins.str] = None,
                  mutation: Optional[_builtins.str] = None,
+                 network_name: Optional[_builtins.str] = None,
                  orgid: Optional[_builtins.int] = None,
                  source_app: Optional[_builtins.str] = None,
                  source_machine: Optional[_builtins.str] = None,
@@ -101,6 +104,8 @@ class Access(dict):
             pulumi.set(__self__, "machine_feature", machine_feature)
         if mutation is not None:
             pulumi.set(__self__, "mutation", mutation)
+        if network_name is not None:
+            pulumi.set(__self__, "network_name", network_name)
         if orgid is not None:
             pulumi.set(__self__, "orgid", orgid)
         if source_app is not None:
@@ -158,6 +163,11 @@ class Access(dict):
     @pulumi.getter
     def mutation(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "mutation")
+
+    @_builtins.property
+    @pulumi.getter(name="networkName")
+    def network_name(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "network_name")
 
     @_builtins.property
     @pulumi.getter
