@@ -84,7 +84,7 @@ export const crowdSecMachine = new fly.apps.v1.Machine(
             guest: {
                 cpuKind: "shared",
                 cpus: 1,
-                memoryMb: 256,
+                memoryMb: 512,
             },
             init: {},
             restart: {
