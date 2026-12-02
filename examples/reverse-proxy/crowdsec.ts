@@ -84,7 +84,7 @@ export const crowdSecMachine = new fly.apps.v1.Machine(
             guest: {
                 cpuKind: "shared",
                 cpus: 1,
-                memoryMb: 256,
+                memoryMb: 512,
             },
             init: {},
             restart: {
@@ -183,4 +183,5 @@ export const crowdSecMachine = new fly.apps.v1.Machine(
 );
 
 export const defaultCrowdSecUrl = `http://${crowdSecAppName}.flycast`;
-export const crowdSecSysLogServerUrl = `${crowdSecAppName}.flycast:${crowdSecPort}`;
+// The syslog server uses UDP. Don't use the FlyCast proxy for that.
+export const crowdSecSysLogServerUrl = `${crowdSecAppName}.internal:${crowdSecPort}`;

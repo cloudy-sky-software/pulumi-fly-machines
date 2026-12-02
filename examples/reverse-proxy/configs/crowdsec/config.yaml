@@ -34,6 +34,10 @@ api:
   client:
     insecure_skip_verify: false
     credentials_path: /etc/crowdsec/local_api_credentials.yaml
+    # Unregister the log processor from LAPI
+    # on exit.
+    # https://docs.crowdsec.net/docs/configuration/crowdsec_configuration/#unregister_on_exit
+    unregister_on_exit: true
   server:
     log_level: info
     listen_uri: 0.0.0.0:8080
