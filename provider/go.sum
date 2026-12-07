@@ -106,6 +106,8 @@ github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261118213312-d
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261118213312-d67e0a1f0425/go.mod h1:siDwi2VK0gG0gPMZDfDlBW8qnA8EGSTr0KtXflLIgyI=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261126033159-2b3210543d05 h1:I892EDgKEBYe57bsJl7LS9l4GD/6BwcZheZLg0MRr/4=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261126033159-2b3210543d05/go.mod h1:btLiqIoHdjthZ3J+e1KwR2zwX3hd86utTf6dT42heEw=
+github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261206180054-9477f057ff4c h1:+q5p7tjFjEiCBhTJxcK3X52MqUludjc+acud9mRJE7s=
+github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261206180054-9477f057ff4c/go.mod h1:yuXR5oT6R0FPFl0C5mI6LjA8zCd9kvi7ZH9WpFopuu4=
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
 github.com/danieljoos/wincred v1.2.3 h1:v7dZC2x32Ut3nEfRH+vhoZGvN72+dQ/snVXo/vMFLdQ=
 github.com/danieljoos/wincred v1.2.3/go.mod h1:6qqX0WNrS4RzPZ1tnroDzq9kY3fu1KwE7MRLQK4X0bs=
