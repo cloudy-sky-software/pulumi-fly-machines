@@ -305,6 +305,8 @@ github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.0 h1:obJ0vnTUzQ
 github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.0/go.mod h1:WhDgw/5uytP3Aeexzy7YKkFN9xrl8hN+uJUywEUJ3aU=
 github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.1 h1:ApOW+p5AWPpcoDSdarmlvXUjjAKxNPt1IxlQOkq9On0=
 github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.1/go.mod h1:TDuEG8YWCCWhYJaiHW/ITqQeMYfLYHWr0EM85/JZTE4=
+github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.0 h1:b/JFkBvSM9ztD6mzANrgLQm5KpdxPK2mdimd+dwf3qw=
+github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.0/go.mod h1:TDuEG8YWCCWhYJaiHW/ITqQeMYfLYHWr0EM85/JZTE4=
 github.com/pulumi/pulumi/pkg/v3 v3.276.0 h1:RKovVWNh+H8qnmbv88QZWirM/HmfBqR28rbnRN3n6FA=
 github.com/pulumi/pulumi/pkg/v3 v3.276.0/go.mod h1:uM3JWZ2l7UhbY+gFQjGQdkHOBCVsXmvza+TY9fu/CNE=
 github.com/pulumi/pulumi/pkg/v3 v3.277.0 h1:dzhb2VsqmVTVoFwHyRG5s9eK/wH8byt+96d6888j+p0=
