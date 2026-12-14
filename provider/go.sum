@@ -100,6 +100,8 @@ github.com/cloudy-sky-software/pulschema v0.0.0-20261202230743-06bb82dbdc50 h1:V
 github.com/cloudy-sky-software/pulschema v0.0.0-20261202230743-06bb82dbdc50/go.mod h1:xdmMFaFx8qINaPwOkFI7t0qRP2xAvjFTporYl8quWQM=
 github.com/cloudy-sky-software/pulschema v0.0.0-20261209164318-469b0ea3b22a h1:O++P7I7voDJeZIRXolWsGS6DFWGYXE7nt1HeGHLt8ik=
 github.com/cloudy-sky-software/pulschema v0.0.0-20261209164318-469b0ea3b22a/go.mod h1:6SW/zx3LhfAARSuy6vX/W2jkUnEyWQ2HRSmqQcDJWUY=
+github.com/cloudy-sky-software/pulschema v0.0.0-20261214174240-4b3d0189482b h1:F0U6bscYu2cNj1gG5Nb/631zqku7Hh7BV/ZbQbTHs1Y=
+github.com/cloudy-sky-software/pulschema v0.0.0-20261214174240-4b3d0189482b/go.mod h1:79gUuQTemEcgs5MqoOsr449MyjdxuRNTl12rlu2OaM8=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261113155742-386266845fdc h1:08fycICAqp20D8pFtGH/Lfo3teM2kfR8dV7EisyMXGE=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261113155742-386266845fdc/go.mod h1:7G6rUNo7S1/Na08ePIzy9iCM0zc2FhHiXj9gkfHTBoE=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261114235041-1d45c4437cd7 h1:OIK1zPqAF5cAHPuy4zk9NhCHKwjgkBhn4+q9GUpNOQg=
@@ -118,6 +120,8 @@ github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261210184556-5
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261210184556-5c25dcf0ec18/go.mod h1:D51/uZeWPBaaxbl6pVyXwkKE3SSc7R5FBZLrA0Zko94=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261211155853-be968760f055 h1:dAK8L6okduNci1SPyvoVEFNHhgjkkFvTWlC/jLdVnTg=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261211155853-be968760f055/go.mod h1:aifUOqpFla8itnbaivYIX0twcz+/tsTNo06+Cj9wI6M=
+github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261214183904-5055973c8fe4 h1:A847k/8IWmwk4Wm/X2ZF5pXqm2hbPJAZd3O+REAmGoQ=
+github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261214183904-5055973c8fe4/go.mod h1:lyzRVZewdePHGHZvimOMugPopOsh23FfCtcG2AK/aNo=
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
 github.com/danieljoos/wincred v1.2.3 h1:v7dZC2x32Ut3nEfRH+vhoZGvN72+dQ/snVXo/vMFLdQ=
 github.com/danieljoos/wincred v1.2.3/go.mod h1:6qqX0WNrS4RzPZ1tnroDzq9kY3fu1KwE7MRLQK4X0bs=
@@ -305,6 +309,8 @@ github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.0 h1:obJ0vnTUzQ
 github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.0/go.mod h1:WhDgw/5uytP3Aeexzy7YKkFN9xrl8hN+uJUywEUJ3aU=
 github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.1 h1:ApOW+p5AWPpcoDSdarmlvXUjjAKxNPt1IxlQOkq9On0=
 github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.1/go.mod h1:TDuEG8YWCCWhYJaiHW/ITqQeMYfLYHWr0EM85/JZTE4=
+github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.0 h1:b/JFkBvSM9ztD6mzANrgLQm5KpdxPK2mdimd+dwf3qw=
+github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.0/go.mod h1:TDuEG8YWCCWhYJaiHW/ITqQeMYfLYHWr0EM85/JZTE4=
 github.com/pulumi/pulumi/pkg/v3 v3.276.0 h1:RKovVWNh+H8qnmbv88QZWirM/HmfBqR28rbnRN3n6FA=
 github.com/pulumi/pulumi/pkg/v3 v3.276.0/go.mod h1:uM3JWZ2l7UhbY+gFQjGQdkHOBCVsXmvza+TY9fu/CNE=
 github.com/pulumi/pulumi/pkg/v3 v3.277.0 h1:dzhb2VsqmVTVoFwHyRG5s9eK/wH8byt+96d6888j+p0=
