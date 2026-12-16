@@ -3016,6 +3016,99 @@ func (o HostStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) p
 	}).(pulumi.StringPtrOutput)
 }
 
+// Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
+type IssuedCertificateKeyType string
+
+const (
+	IssuedCertificateKeyTypeEcdsaP256 = IssuedCertificateKeyType("ecdsa-p256")
+	IssuedCertificateKeyTypeEcdsaP384 = IssuedCertificateKeyType("ecdsa-p384")
+	IssuedCertificateKeyTypeRsa2048   = IssuedCertificateKeyType("rsa-2048")
+	IssuedCertificateKeyTypeRsa3072   = IssuedCertificateKeyType("rsa-3072")
+)
+
+type IssuedCertificateKeyTypeOutput struct{ *pulumi.OutputState }
+
+func (IssuedCertificateKeyTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IssuedCertificateKeyType)(nil)).Elem()
+}
+
+func (o IssuedCertificateKeyTypeOutput) ToIssuedCertificateKeyTypeOutput() IssuedCertificateKeyTypeOutput {
+	return o
+}
+
+func (o IssuedCertificateKeyTypeOutput) ToIssuedCertificateKeyTypeOutputWithContext(ctx context.Context) IssuedCertificateKeyTypeOutput {
+	return o
+}
+
+func (o IssuedCertificateKeyTypeOutput) ToIssuedCertificateKeyTypePtrOutput() IssuedCertificateKeyTypePtrOutput {
+	return o.ToIssuedCertificateKeyTypePtrOutputWithContext(context.Background())
+}
+
+func (o IssuedCertificateKeyTypeOutput) ToIssuedCertificateKeyTypePtrOutputWithContext(ctx context.Context) IssuedCertificateKeyTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IssuedCertificateKeyType) *IssuedCertificateKeyType {
+		return &v
+	}).(IssuedCertificateKeyTypePtrOutput)
+}
+
+func (o IssuedCertificateKeyTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o IssuedCertificateKeyTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e IssuedCertificateKeyType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o IssuedCertificateKeyTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o IssuedCertificateKeyTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e IssuedCertificateKeyType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type IssuedCertificateKeyTypePtrOutput struct{ *pulumi.OutputState }
+
+func (IssuedCertificateKeyTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IssuedCertificateKeyType)(nil)).Elem()
+}
+
+func (o IssuedCertificateKeyTypePtrOutput) ToIssuedCertificateKeyTypePtrOutput() IssuedCertificateKeyTypePtrOutput {
+	return o
+}
+
+func (o IssuedCertificateKeyTypePtrOutput) ToIssuedCertificateKeyTypePtrOutputWithContext(ctx context.Context) IssuedCertificateKeyTypePtrOutput {
+	return o
+}
+
+func (o IssuedCertificateKeyTypePtrOutput) Elem() IssuedCertificateKeyTypeOutput {
+	return o.ApplyT(func(v *IssuedCertificateKeyType) IssuedCertificateKeyType {
+		if v != nil {
+			return *v
+		}
+		var ret IssuedCertificateKeyType
+		return ret
+	}).(IssuedCertificateKeyTypeOutput)
+}
+
+func (o IssuedCertificateKeyTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o IssuedCertificateKeyTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *IssuedCertificateKeyType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // Key type of the certificate.
 type IssuedCertificateType string
 
@@ -3105,6 +3198,220 @@ func (o IssuedCertificateTypePtrOutput) ToStringPtrOutputWithContext(ctx context
 		v := string(*e)
 		return &v
 	}).(pulumi.StringPtrOutput)
+}
+
+type KeyTypesItem string
+
+const (
+	KeyTypesItemEcdsaP256 = KeyTypesItem("ecdsa-p256")
+	KeyTypesItemEcdsaP384 = KeyTypesItem("ecdsa-p384")
+	KeyTypesItemRsa2048   = KeyTypesItem("rsa-2048")
+	KeyTypesItemRsa3072   = KeyTypesItem("rsa-3072")
+)
+
+func (KeyTypesItem) ElementType() reflect.Type {
+	return reflect.TypeOf((*KeyTypesItem)(nil)).Elem()
+}
+
+func (e KeyTypesItem) ToKeyTypesItemOutput() KeyTypesItemOutput {
+	return pulumi.ToOutput(e).(KeyTypesItemOutput)
+}
+
+func (e KeyTypesItem) ToKeyTypesItemOutputWithContext(ctx context.Context) KeyTypesItemOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(KeyTypesItemOutput)
+}
+
+func (e KeyTypesItem) ToKeyTypesItemPtrOutput() KeyTypesItemPtrOutput {
+	return e.ToKeyTypesItemPtrOutputWithContext(context.Background())
+}
+
+func (e KeyTypesItem) ToKeyTypesItemPtrOutputWithContext(ctx context.Context) KeyTypesItemPtrOutput {
+	return KeyTypesItem(e).ToKeyTypesItemOutputWithContext(ctx).ToKeyTypesItemPtrOutputWithContext(ctx)
+}
+
+func (e KeyTypesItem) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KeyTypesItem) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e KeyTypesItem) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e KeyTypesItem) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type KeyTypesItemOutput struct{ *pulumi.OutputState }
+
+func (KeyTypesItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*KeyTypesItem)(nil)).Elem()
+}
+
+func (o KeyTypesItemOutput) ToKeyTypesItemOutput() KeyTypesItemOutput {
+	return o
+}
+
+func (o KeyTypesItemOutput) ToKeyTypesItemOutputWithContext(ctx context.Context) KeyTypesItemOutput {
+	return o
+}
+
+func (o KeyTypesItemOutput) ToKeyTypesItemPtrOutput() KeyTypesItemPtrOutput {
+	return o.ToKeyTypesItemPtrOutputWithContext(context.Background())
+}
+
+func (o KeyTypesItemOutput) ToKeyTypesItemPtrOutputWithContext(ctx context.Context) KeyTypesItemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v KeyTypesItem) *KeyTypesItem {
+		return &v
+	}).(KeyTypesItemPtrOutput)
+}
+
+func (o KeyTypesItemOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o KeyTypesItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KeyTypesItem) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o KeyTypesItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KeyTypesItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e KeyTypesItem) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type KeyTypesItemPtrOutput struct{ *pulumi.OutputState }
+
+func (KeyTypesItemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**KeyTypesItem)(nil)).Elem()
+}
+
+func (o KeyTypesItemPtrOutput) ToKeyTypesItemPtrOutput() KeyTypesItemPtrOutput {
+	return o
+}
+
+func (o KeyTypesItemPtrOutput) ToKeyTypesItemPtrOutputWithContext(ctx context.Context) KeyTypesItemPtrOutput {
+	return o
+}
+
+func (o KeyTypesItemPtrOutput) Elem() KeyTypesItemOutput {
+	return o.ApplyT(func(v *KeyTypesItem) KeyTypesItem {
+		if v != nil {
+			return *v
+		}
+		var ret KeyTypesItem
+		return ret
+	}).(KeyTypesItemOutput)
+}
+
+func (o KeyTypesItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o KeyTypesItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *KeyTypesItem) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// KeyTypesItemInput is an input type that accepts values of the KeyTypesItem enum
+// A concrete instance of `KeyTypesItemInput` can be one of the following:
+//
+//	KeyTypesItemEcdsaP256
+//	KeyTypesItemEcdsaP384
+//	KeyTypesItemRsa2048
+//	KeyTypesItemRsa3072
+type KeyTypesItemInput interface {
+	pulumi.Input
+
+	ToKeyTypesItemOutput() KeyTypesItemOutput
+	ToKeyTypesItemOutputWithContext(context.Context) KeyTypesItemOutput
+}
+
+var keyTypesItemPtrType = reflect.TypeOf((**KeyTypesItem)(nil)).Elem()
+
+type KeyTypesItemPtrInput interface {
+	pulumi.Input
+
+	ToKeyTypesItemPtrOutput() KeyTypesItemPtrOutput
+	ToKeyTypesItemPtrOutputWithContext(context.Context) KeyTypesItemPtrOutput
+}
+
+type keyTypesItemPtr string
+
+func KeyTypesItemPtr(v string) KeyTypesItemPtrInput {
+	return (*keyTypesItemPtr)(&v)
+}
+
+func (*keyTypesItemPtr) ElementType() reflect.Type {
+	return keyTypesItemPtrType
+}
+
+func (in *keyTypesItemPtr) ToKeyTypesItemPtrOutput() KeyTypesItemPtrOutput {
+	return pulumi.ToOutput(in).(KeyTypesItemPtrOutput)
+}
+
+func (in *keyTypesItemPtr) ToKeyTypesItemPtrOutputWithContext(ctx context.Context) KeyTypesItemPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(KeyTypesItemPtrOutput)
+}
+
+// KeyTypesItemArrayInput is an input type that accepts KeyTypesItemArray and KeyTypesItemArrayOutput values.
+// You can construct a concrete instance of `KeyTypesItemArrayInput` via:
+//
+//	KeyTypesItemArray{ KeyTypesItemArgs{...} }
+type KeyTypesItemArrayInput interface {
+	pulumi.Input
+
+	ToKeyTypesItemArrayOutput() KeyTypesItemArrayOutput
+	ToKeyTypesItemArrayOutputWithContext(context.Context) KeyTypesItemArrayOutput
+}
+
+type KeyTypesItemArray []KeyTypesItem
+
+func (KeyTypesItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KeyTypesItem)(nil)).Elem()
+}
+
+func (i KeyTypesItemArray) ToKeyTypesItemArrayOutput() KeyTypesItemArrayOutput {
+	return i.ToKeyTypesItemArrayOutputWithContext(context.Background())
+}
+
+func (i KeyTypesItemArray) ToKeyTypesItemArrayOutputWithContext(ctx context.Context) KeyTypesItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(KeyTypesItemArrayOutput)
+}
+
+type KeyTypesItemArrayOutput struct{ *pulumi.OutputState }
+
+func (KeyTypesItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]KeyTypesItem)(nil)).Elem()
+}
+
+func (o KeyTypesItemArrayOutput) ToKeyTypesItemArrayOutput() KeyTypesItemArrayOutput {
+	return o
+}
+
+func (o KeyTypesItemArrayOutput) ToKeyTypesItemArrayOutputWithContext(ctx context.Context) KeyTypesItemArrayOutput {
+	return o
+}
+
+func (o KeyTypesItemArrayOutput) Index(i pulumi.IntInput) KeyTypesItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) KeyTypesItem {
+		return vs[0].([]KeyTypesItem)[vs[1].(int)]
+	}).(KeyTypesItemOutput)
 }
 
 // Always `success`.
@@ -4565,6 +4872,9 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FstypePtrInput)(nil)).Elem(), Fstype("ext4"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesWaitQueryParamsStateInput)(nil)).Elem(), GetMachinesWaitQueryParamsState("started"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesWaitQueryParamsStatePtrInput)(nil)).Elem(), GetMachinesWaitQueryParamsState("started"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KeyTypesItemInput)(nil)).Elem(), KeyTypesItem("ecdsa-p256"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KeyTypesItemPtrInput)(nil)).Elem(), KeyTypesItem("ecdsa-p256"))
+	pulumi.RegisterInputType(reflect.TypeOf((*KeyTypesItemArrayInput)(nil)).Elem(), KeyTypesItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListMachinesProcessesQueryParamsOrderInput)(nil)).Elem(), ListMachinesProcessesQueryParamsOrder("asc"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ListMachinesProcessesQueryParamsOrderPtrInput)(nil)).Elem(), ListMachinesProcessesQueryParamsOrder("asc"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ListMachinesProcessesQueryParamsSortByInput)(nil)).Elem(), ListMachinesProcessesQueryParamsSortBy("cpu"))
@@ -4615,8 +4925,13 @@ func init() {
 	pulumi.RegisterOutputType(GetMachinesWaitQueryParamsStatePtrOutput{})
 	pulumi.RegisterOutputType(HostStatusOutput{})
 	pulumi.RegisterOutputType(HostStatusPtrOutput{})
+	pulumi.RegisterOutputType(IssuedCertificateKeyTypeOutput{})
+	pulumi.RegisterOutputType(IssuedCertificateKeyTypePtrOutput{})
 	pulumi.RegisterOutputType(IssuedCertificateTypeOutput{})
 	pulumi.RegisterOutputType(IssuedCertificateTypePtrOutput{})
+	pulumi.RegisterOutputType(KeyTypesItemOutput{})
+	pulumi.RegisterOutputType(KeyTypesItemPtrOutput{})
+	pulumi.RegisterOutputType(KeyTypesItemArrayOutput{})
 	pulumi.RegisterOutputType(LeaseResponseStatusOutput{})
 	pulumi.RegisterOutputType(LeaseResponseStatusPtrOutput{})
 	pulumi.RegisterOutputType(ListMachinesProcessesQueryParamsOrderOutput{})

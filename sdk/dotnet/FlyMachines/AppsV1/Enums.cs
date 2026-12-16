@@ -664,6 +664,39 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
     }
 
     /// <summary>
+    /// Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
+    /// </summary>
+    [EnumType]
+    public readonly struct IssuedCertificateKeyType : IEquatable<IssuedCertificateKeyType>
+    {
+        private readonly string _value;
+
+        private IssuedCertificateKeyType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static IssuedCertificateKeyType EcdsaP256 { get; } = new IssuedCertificateKeyType("ecdsa-p256");
+        public static IssuedCertificateKeyType EcdsaP384 { get; } = new IssuedCertificateKeyType("ecdsa-p384");
+        public static IssuedCertificateKeyType Rsa2048 { get; } = new IssuedCertificateKeyType("rsa-2048");
+        public static IssuedCertificateKeyType Rsa3072 { get; } = new IssuedCertificateKeyType("rsa-3072");
+
+        public static bool operator ==(IssuedCertificateKeyType left, IssuedCertificateKeyType right) => left.Equals(right);
+        public static bool operator !=(IssuedCertificateKeyType left, IssuedCertificateKeyType right) => !left.Equals(right);
+
+        public static explicit operator string(IssuedCertificateKeyType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is IssuedCertificateKeyType other && Equals(other);
+        public bool Equals(IssuedCertificateKeyType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// Key type of the certificate.
     /// </summary>
     [EnumType]
@@ -687,6 +720,36 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is IssuedCertificateType other && Equals(other);
         public bool Equals(IssuedCertificateType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct KeyTypesItem : IEquatable<KeyTypesItem>
+    {
+        private readonly string _value;
+
+        private KeyTypesItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static KeyTypesItem EcdsaP256 { get; } = new KeyTypesItem("ecdsa-p256");
+        public static KeyTypesItem EcdsaP384 { get; } = new KeyTypesItem("ecdsa-p384");
+        public static KeyTypesItem Rsa2048 { get; } = new KeyTypesItem("rsa-2048");
+        public static KeyTypesItem Rsa3072 { get; } = new KeyTypesItem("rsa-3072");
+
+        public static bool operator ==(KeyTypesItem left, KeyTypesItem right) => left.Equals(right);
+        public static bool operator !=(KeyTypesItem left, KeyTypesItem right) => !left.Equals(right);
+
+        public static explicit operator string(KeyTypesItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is KeyTypesItem other && Equals(other);
+        public bool Equals(KeyTypesItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

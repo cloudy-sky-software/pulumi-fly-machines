@@ -2782,6 +2782,9 @@ type CertificateDetail struct {
 	DnsRequirements *CertificateDetailDnsRequirements `pulumi:"dnsRequirements"`
 	// The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 	Hostname *string `pulumi:"hostname"`
+	// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+	// `ecdsa-p256` and `rsa-2048` when none were.
+	KeyTypes []string `pulumi:"keyTypes"`
 	// If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends.
 	RateLimitedUntil *string `pulumi:"rateLimitedUntil"`
 	// Human-readable status: `Ready`, `Awaiting certificates`, `Awaiting configuration`, or a
@@ -3140,6 +3143,9 @@ type CertificateSummary struct {
 	HasFlyCertificate *bool `pulumi:"hasFlyCertificate"`
 	// The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 	Hostname *string `pulumi:"hostname"`
+	// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+	// `ecdsa-p256` and `rsa-2048` when none were.
+	KeyTypes []string `pulumi:"keyTypes"`
 	// Whether the `_fly-ownership` TXT record is set up.
 	OwnershipTxtConfigured *bool `pulumi:"ownershipTxtConfigured"`
 	// Human-readable status: `Ready`, `Awaiting certificates`, `Awaiting configuration`, or a
@@ -3211,6 +3217,12 @@ func (o CertificateSummaryOutput) HasFlyCertificate() pulumi.BoolPtrOutput {
 // The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 func (o CertificateSummaryOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CertificateSummary) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+// `ecdsa-p256` and `rsa-2048` when none were.
+func (o CertificateSummaryOutput) KeyTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v CertificateSummary) []string { return v.KeyTypes }).(pulumi.StringArrayOutput)
 }
 
 // Whether the `_fly-ownership` TXT record is set up.
@@ -13436,6 +13448,8 @@ type IssuedCertificate struct {
 	CertificateAuthority *string `pulumi:"certificateAuthority"`
 	// When the certificate expires.
 	ExpiresAt *string `pulumi:"expiresAt"`
+	// Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
+	KeyType *IssuedCertificateKeyType `pulumi:"keyType"`
 	// Key type of the certificate.
 	Type *IssuedCertificateType `pulumi:"type"`
 }
@@ -13462,6 +13476,11 @@ func (o IssuedCertificateOutput) CertificateAuthority() pulumi.StringPtrOutput {
 // When the certificate expires.
 func (o IssuedCertificateOutput) ExpiresAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IssuedCertificate) *string { return v.ExpiresAt }).(pulumi.StringPtrOutput)
+}
+
+// Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
+func (o IssuedCertificateOutput) KeyType() IssuedCertificateKeyTypePtrOutput {
+	return o.ApplyT(func(v IssuedCertificate) *IssuedCertificateKeyType { return v.KeyType }).(IssuedCertificateKeyTypePtrOutput)
 }
 
 // Key type of the certificate.
@@ -23757,6 +23776,286 @@ type SecretKeys struct {
 	SecretKeys []SecretKeyType `pulumi:"secretKeys"`
 }
 
+// Query params for the API request.
+type SecretOnlyCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// SecretOnlyCreateQueryParamsInput is an input type that accepts SecretOnlyCreateQueryParamsArgs and SecretOnlyCreateQueryParamsOutput values.
+// You can construct a concrete instance of `SecretOnlyCreateQueryParamsInput` via:
+//
+//	SecretOnlyCreateQueryParamsArgs{...}
+type SecretOnlyCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToSecretOnlyCreateQueryParamsOutput() SecretOnlyCreateQueryParamsOutput
+	ToSecretOnlyCreateQueryParamsOutputWithContext(context.Context) SecretOnlyCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type SecretOnlyCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (SecretOnlyCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecretOnlyCreateQueryParams)(nil)).Elem()
+}
+
+func (i SecretOnlyCreateQueryParamsArgs) ToSecretOnlyCreateQueryParamsOutput() SecretOnlyCreateQueryParamsOutput {
+	return i.ToSecretOnlyCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i SecretOnlyCreateQueryParamsArgs) ToSecretOnlyCreateQueryParamsOutputWithContext(ctx context.Context) SecretOnlyCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecretOnlyCreateQueryParamsOutput)
+}
+
+func (i SecretOnlyCreateQueryParamsArgs) ToSecretOnlyCreateQueryParamsPtrOutput() SecretOnlyCreateQueryParamsPtrOutput {
+	return i.ToSecretOnlyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i SecretOnlyCreateQueryParamsArgs) ToSecretOnlyCreateQueryParamsPtrOutputWithContext(ctx context.Context) SecretOnlyCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecretOnlyCreateQueryParamsOutput).ToSecretOnlyCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// SecretOnlyCreateQueryParamsPtrInput is an input type that accepts SecretOnlyCreateQueryParamsArgs, SecretOnlyCreateQueryParamsPtr and SecretOnlyCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `SecretOnlyCreateQueryParamsPtrInput` via:
+//
+//	        SecretOnlyCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecretOnlyCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToSecretOnlyCreateQueryParamsPtrOutput() SecretOnlyCreateQueryParamsPtrOutput
+	ToSecretOnlyCreateQueryParamsPtrOutputWithContext(context.Context) SecretOnlyCreateQueryParamsPtrOutput
+}
+
+type secretOnlyCreateQueryParamsPtrType SecretOnlyCreateQueryParamsArgs
+
+func SecretOnlyCreateQueryParamsPtr(v *SecretOnlyCreateQueryParamsArgs) SecretOnlyCreateQueryParamsPtrInput {
+	return (*secretOnlyCreateQueryParamsPtrType)(v)
+}
+
+func (*secretOnlyCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecretOnlyCreateQueryParams)(nil)).Elem()
+}
+
+func (i *secretOnlyCreateQueryParamsPtrType) ToSecretOnlyCreateQueryParamsPtrOutput() SecretOnlyCreateQueryParamsPtrOutput {
+	return i.ToSecretOnlyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *secretOnlyCreateQueryParamsPtrType) ToSecretOnlyCreateQueryParamsPtrOutputWithContext(ctx context.Context) SecretOnlyCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecretOnlyCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type SecretOnlyCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (SecretOnlyCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecretOnlyCreateQueryParams)(nil)).Elem()
+}
+
+func (o SecretOnlyCreateQueryParamsOutput) ToSecretOnlyCreateQueryParamsOutput() SecretOnlyCreateQueryParamsOutput {
+	return o
+}
+
+func (o SecretOnlyCreateQueryParamsOutput) ToSecretOnlyCreateQueryParamsOutputWithContext(ctx context.Context) SecretOnlyCreateQueryParamsOutput {
+	return o
+}
+
+func (o SecretOnlyCreateQueryParamsOutput) ToSecretOnlyCreateQueryParamsPtrOutput() SecretOnlyCreateQueryParamsPtrOutput {
+	return o.ToSecretOnlyCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o SecretOnlyCreateQueryParamsOutput) ToSecretOnlyCreateQueryParamsPtrOutputWithContext(ctx context.Context) SecretOnlyCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecretOnlyCreateQueryParams) *SecretOnlyCreateQueryParams {
+		return &v
+	}).(SecretOnlyCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o SecretOnlyCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v SecretOnlyCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type SecretOnlyCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (SecretOnlyCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecretOnlyCreateQueryParams)(nil)).Elem()
+}
+
+func (o SecretOnlyCreateQueryParamsPtrOutput) ToSecretOnlyCreateQueryParamsPtrOutput() SecretOnlyCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o SecretOnlyCreateQueryParamsPtrOutput) ToSecretOnlyCreateQueryParamsPtrOutputWithContext(ctx context.Context) SecretOnlyCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o SecretOnlyCreateQueryParamsPtrOutput) Elem() SecretOnlyCreateQueryParamsOutput {
+	return o.ApplyT(func(v *SecretOnlyCreateQueryParams) SecretOnlyCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret SecretOnlyCreateQueryParams
+		return ret
+	}).(SecretOnlyCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o SecretOnlyCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *SecretOnlyCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type SecretOnlyQueryParams struct {
+	// Query params for the create operation.
+	Create *SecretOnlyCreateQueryParams `pulumi:"create"`
+}
+
+// SecretOnlyQueryParamsInput is an input type that accepts SecretOnlyQueryParamsArgs and SecretOnlyQueryParamsOutput values.
+// You can construct a concrete instance of `SecretOnlyQueryParamsInput` via:
+//
+//	SecretOnlyQueryParamsArgs{...}
+type SecretOnlyQueryParamsInput interface {
+	pulumi.Input
+
+	ToSecretOnlyQueryParamsOutput() SecretOnlyQueryParamsOutput
+	ToSecretOnlyQueryParamsOutputWithContext(context.Context) SecretOnlyQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type SecretOnlyQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create SecretOnlyCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (SecretOnlyQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecretOnlyQueryParams)(nil)).Elem()
+}
+
+func (i SecretOnlyQueryParamsArgs) ToSecretOnlyQueryParamsOutput() SecretOnlyQueryParamsOutput {
+	return i.ToSecretOnlyQueryParamsOutputWithContext(context.Background())
+}
+
+func (i SecretOnlyQueryParamsArgs) ToSecretOnlyQueryParamsOutputWithContext(ctx context.Context) SecretOnlyQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecretOnlyQueryParamsOutput)
+}
+
+func (i SecretOnlyQueryParamsArgs) ToSecretOnlyQueryParamsPtrOutput() SecretOnlyQueryParamsPtrOutput {
+	return i.ToSecretOnlyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i SecretOnlyQueryParamsArgs) ToSecretOnlyQueryParamsPtrOutputWithContext(ctx context.Context) SecretOnlyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecretOnlyQueryParamsOutput).ToSecretOnlyQueryParamsPtrOutputWithContext(ctx)
+}
+
+// SecretOnlyQueryParamsPtrInput is an input type that accepts SecretOnlyQueryParamsArgs, SecretOnlyQueryParamsPtr and SecretOnlyQueryParamsPtrOutput values.
+// You can construct a concrete instance of `SecretOnlyQueryParamsPtrInput` via:
+//
+//	        SecretOnlyQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecretOnlyQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToSecretOnlyQueryParamsPtrOutput() SecretOnlyQueryParamsPtrOutput
+	ToSecretOnlyQueryParamsPtrOutputWithContext(context.Context) SecretOnlyQueryParamsPtrOutput
+}
+
+type secretOnlyQueryParamsPtrType SecretOnlyQueryParamsArgs
+
+func SecretOnlyQueryParamsPtr(v *SecretOnlyQueryParamsArgs) SecretOnlyQueryParamsPtrInput {
+	return (*secretOnlyQueryParamsPtrType)(v)
+}
+
+func (*secretOnlyQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecretOnlyQueryParams)(nil)).Elem()
+}
+
+func (i *secretOnlyQueryParamsPtrType) ToSecretOnlyQueryParamsPtrOutput() SecretOnlyQueryParamsPtrOutput {
+	return i.ToSecretOnlyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *secretOnlyQueryParamsPtrType) ToSecretOnlyQueryParamsPtrOutputWithContext(ctx context.Context) SecretOnlyQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecretOnlyQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type SecretOnlyQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (SecretOnlyQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecretOnlyQueryParams)(nil)).Elem()
+}
+
+func (o SecretOnlyQueryParamsOutput) ToSecretOnlyQueryParamsOutput() SecretOnlyQueryParamsOutput {
+	return o
+}
+
+func (o SecretOnlyQueryParamsOutput) ToSecretOnlyQueryParamsOutputWithContext(ctx context.Context) SecretOnlyQueryParamsOutput {
+	return o
+}
+
+func (o SecretOnlyQueryParamsOutput) ToSecretOnlyQueryParamsPtrOutput() SecretOnlyQueryParamsPtrOutput {
+	return o.ToSecretOnlyQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o SecretOnlyQueryParamsOutput) ToSecretOnlyQueryParamsPtrOutputWithContext(ctx context.Context) SecretOnlyQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecretOnlyQueryParams) *SecretOnlyQueryParams {
+		return &v
+	}).(SecretOnlyQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o SecretOnlyQueryParamsOutput) Create() SecretOnlyCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v SecretOnlyQueryParams) *SecretOnlyCreateQueryParams { return v.Create }).(SecretOnlyCreateQueryParamsPtrOutput)
+}
+
+type SecretOnlyQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (SecretOnlyQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecretOnlyQueryParams)(nil)).Elem()
+}
+
+func (o SecretOnlyQueryParamsPtrOutput) ToSecretOnlyQueryParamsPtrOutput() SecretOnlyQueryParamsPtrOutput {
+	return o
+}
+
+func (o SecretOnlyQueryParamsPtrOutput) ToSecretOnlyQueryParamsPtrOutputWithContext(ctx context.Context) SecretOnlyQueryParamsPtrOutput {
+	return o
+}
+
+func (o SecretOnlyQueryParamsPtrOutput) Elem() SecretOnlyQueryParamsOutput {
+	return o.ApplyT(func(v *SecretOnlyQueryParams) SecretOnlyQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret SecretOnlyQueryParams
+		return ret
+	}).(SecretOnlyQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o SecretOnlyQueryParamsPtrOutput) Create() SecretOnlyCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *SecretOnlyQueryParams) *SecretOnlyCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(SecretOnlyCreateQueryParamsPtrOutput)
+}
+
 // Query params for each of the operations of the resource.
 type SecretQueryParams struct {
 	// Query params for the create operation.
@@ -29302,6 +29601,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SecretCreateQueryParamsPtrInput)(nil)).Elem(), SecretCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecretDeleteQueryParamsInput)(nil)).Elem(), SecretDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecretDeleteQueryParamsPtrInput)(nil)).Elem(), SecretDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecretOnlyCreateQueryParamsInput)(nil)).Elem(), SecretOnlyCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecretOnlyCreateQueryParamsPtrInput)(nil)).Elem(), SecretOnlyCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecretOnlyQueryParamsInput)(nil)).Elem(), SecretOnlyQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecretOnlyQueryParamsPtrInput)(nil)).Elem(), SecretOnlyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecretQueryParamsInput)(nil)).Elem(), SecretQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecretQueryParamsPtrInput)(nil)).Elem(), SecretQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecretReadQueryParamsInput)(nil)).Elem(), SecretReadQueryParamsArgs{})
@@ -29653,6 +29956,10 @@ func init() {
 	pulumi.RegisterOutputType(SecretDeleteQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(SecretKeyTypeOutput{})
 	pulumi.RegisterOutputType(SecretKeyTypeArrayOutput{})
+	pulumi.RegisterOutputType(SecretOnlyCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(SecretOnlyCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(SecretOnlyQueryParamsOutput{})
+	pulumi.RegisterOutputType(SecretOnlyQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(SecretQueryParamsOutput{})
 	pulumi.RegisterOutputType(SecretQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(SecretReadQueryParamsOutput{})

@@ -27,6 +27,9 @@ type AppCertificatesCheck struct {
 	DnsRequirements DnsRequirementsPtrOutput `pulumi:"dnsRequirements"`
 	// The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 	Hostname pulumi.StringPtrOutput `pulumi:"hostname"`
+	// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+	// `ecdsa-p256` and `rsa-2048` when none were.
+	KeyTypes pulumi.StringArrayOutput `pulumi:"keyTypes"`
 	// Query params to send with the API requests for this resource.
 	QueryParams AppCertificatesCheckQueryParamsPtrOutput `pulumi:"queryParams"`
 	// If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends.
@@ -173,6 +176,12 @@ func (o AppCertificatesCheckOutput) DnsRequirements() DnsRequirementsPtrOutput {
 // The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 func (o AppCertificatesCheckOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppCertificatesCheck) pulumi.StringPtrOutput { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+// `ecdsa-p256` and `rsa-2048` when none were.
+func (o AppCertificatesCheckOutput) KeyTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppCertificatesCheck) pulumi.StringArrayOutput { return v.KeyTypes }).(pulumi.StringArrayOutput)
 }
 
 // Query params to send with the API requests for this resource.

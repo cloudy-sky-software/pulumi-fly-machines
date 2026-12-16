@@ -43,6 +43,9 @@ type GetAppCertificateResult struct {
 	DnsRequirements *CertificateDetailDnsRequirements `pulumi:"dnsRequirements"`
 	// The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 	Hostname *string `pulumi:"hostname"`
+	// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+	// `ecdsa-p256` and `rsa-2048` when none were.
+	KeyTypes []string `pulumi:"keyTypes"`
 	// If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends.
 	RateLimitedUntil *string `pulumi:"rateLimitedUntil"`
 	// Human-readable status: `Ready`, `Awaiting certificates`, `Awaiting configuration`, or a
@@ -114,6 +117,12 @@ func (o GetAppCertificateResultOutput) DnsRequirements() CertificateDetailDnsReq
 // The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 func (o GetAppCertificateResultOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAppCertificateResult) *string { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+// `ecdsa-p256` and `rsa-2048` when none were.
+func (o GetAppCertificateResultOutput) KeyTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAppCertificateResult) []string { return v.KeyTypes }).(pulumi.StringArrayOutput)
 }
 
 // If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends.

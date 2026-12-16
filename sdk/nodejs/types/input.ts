@@ -121,11 +121,31 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface AppDeployTokenCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface AppDeployTokenCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface AppDeployTokenQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v1.AppDeployTokenCreateQueryParams;
         }
 
         /**
@@ -2077,11 +2097,31 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface MachinesCordonCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface MachinesCordonCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface MachinesCordonQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v1.MachinesCordonCreateQueryParams;
         }
 
         /**
@@ -2097,11 +2137,31 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface MachinesExecCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface MachinesExecCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface MachinesExecQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v1.MachinesExecCreateQueryParams;
         }
 
         /**
@@ -2471,6 +2531,46 @@ export namespace apps {
         }
 
         /**
+         * Query params for the API request.
+         */
+        export interface SecretOnlyCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface SecretOnlyCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecretOnlyQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v1.SecretOnlyCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecretOnlyQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.apps.v1.SecretOnlyCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
          * Query params for each of the operations of the resource.
          */
         export interface SecretQueryParamsArgs {
@@ -2519,6 +2619,20 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface SecretkeyDecryptCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
+             */
+            minVersion?: string;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SecretkeyDecryptCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -2528,6 +2642,16 @@ export namespace apps {
              * Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
              */
             minVersion?: pulumi.Input<string | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecretkeyDecryptQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v1.SecretkeyDecryptCreateQueryParams;
         }
 
         /**
@@ -2553,6 +2677,20 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface SecretkeyEncryptCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
+             */
+            minVersion?: string;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SecretkeyEncryptCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -2562,6 +2700,16 @@ export namespace apps {
              * Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
              */
             minVersion?: pulumi.Input<string | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecretkeyEncryptQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v1.SecretkeyEncryptCreateQueryParams;
         }
 
         /**
@@ -2577,11 +2725,31 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface SecretkeyGenerateCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SecretkeyGenerateCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecretkeyGenerateQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v1.SecretkeyGenerateCreateQueryParams;
         }
 
         /**
@@ -2629,6 +2797,20 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface SecretkeySignCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
+             */
+            minVersion?: string;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SecretkeySignCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -2638,6 +2820,16 @@ export namespace apps {
              * Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
              */
             minVersion?: pulumi.Input<string | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecretkeySignQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v1.SecretkeySignCreateQueryParams;
         }
 
         /**
@@ -2653,6 +2845,20 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface SecretkeyVerifyCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
+             */
+            minVersion?: string;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface SecretkeyVerifyCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -2662,6 +2868,16 @@ export namespace apps {
              * Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
              */
             minVersion?: pulumi.Input<string | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecretkeyVerifyQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v1.SecretkeyVerifyCreateQueryParams;
         }
 
         /**
@@ -2989,6 +3205,61 @@ export namespace platform {
         /**
          * Resource requirements for the Machine to simulate. Defaults to a performance-1x machine
          */
+        export interface Compute {
+            /**
+             * Kind of CPU: shared or performance. Performance CPUs must be enabled for the organization.
+             * Defaults to shared when `guest` is omitted
+             */
+            cpuKind?: string;
+            /**
+             * Number of CPUs: 1, 2, 4, 6, 8, 10, 12, 14, 16, 32, 64 or 128, up to 8 for shared and 16 for
+             * performance CPUs unless the organization's limit is higher. Defaults to 1 when `guest` is
+             * omitted
+             */
+            cpus?: number;
+            /**
+             * No longer supported. Requests that set it are rejected
+             */
+            gpuKind?: string;
+            /**
+             * No longer supported. Requests that set it are rejected
+             */
+            gpus?: number;
+            /**
+             * Place the Machine on hosts dedicated to the organization under this ID. Only available to
+             * organizations with dedicated hosts
+             */
+            hostDedicationId?: string;
+            /**
+             * Extra arguments appended to the guest kernel command line
+             */
+            kernelArgs?: string[];
+            /**
+             * Memory in MiB that the Machine's memory limit can later be raised to without a restart, using
+             * the memory endpoints. Must be at least memory_mb and at most the per-CPU maximum. The Machine
+             * starts with a limit of memory_mb
+             */
+            maxMemoryMb?: number;
+            /**
+             * Memory in MiB. Must be a multiple of 256 for shared and 1024 for performance CPUs, and
+             * between 256 and 2048 (shared) or 2048 and 8192 (performance) per CPU. Defaults to 256 when
+             * `guest` is omitted
+             */
+            memoryMb?: number;
+            /**
+             * Deprecated: use MachineConfig.Rootfs instead
+             */
+            persistRootfs?: enums.platform.v1.FlyMachineGuestPersistRootfs;
+            /**
+             * Host features the Machine's host must have, such as `storage-tier-1`. At most 16, each made
+             * of lowercase letters, digits and dashes. Each feature must be enabled for the organization
+             */
+            requiredHostFeatures?: string[];
+        }
+
+        /**
+         * Resource requirements for the Machine to simulate. Defaults to a performance-1x machine
+         */
         export interface ComputeArgs {
             /**
              * Kind of CPU: shared or performance. Performance CPUs must be enabled for the organization.
@@ -3064,6 +3335,16 @@ export namespace platform {
         /**
          * Query params for the API request.
          */
+        export interface PlatformPlacementCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface PlatformPlacementCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -3074,11 +3355,27 @@ export namespace platform {
         /**
          * Query params for each of the operations of the resource.
          */
+        export interface PlatformPlacementQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.platform.v1.PlatformPlacementCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
         export interface PlatformPlacementQueryParamsArgs {
             /**
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.platform.v1.PlatformPlacementCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Optional weights to override default placement preferences.
+         */
+        export interface Weights {
         }
 
         /**
@@ -3713,6 +4010,28 @@ export namespace tokens {
         /**
          * The requested access, with names resolved to IDs.
          */
+        export interface Access {
+            action?: enums.tokens.v1.FlyioAccessAction;
+            appFeature?: string;
+            appid?: number;
+            cluster?: string;
+            command?: string[];
+            feature?: string;
+            machine?: string;
+            machineFeature?: string;
+            mutation?: string;
+            networkName?: string;
+            orgid?: number;
+            sourceApp?: string;
+            sourceMachine?: string;
+            sourceOrganization?: string;
+            storageObject?: string;
+            volume?: string;
+        }
+
+        /**
+         * The requested access, with names resolved to IDs.
+         */
         export interface AccessArgs {
             action?: pulumi.Input<enums.tokens.v1.FlyioAccessAction | undefined>;
             appFeature?: pulumi.Input<string | undefined>;
@@ -3755,11 +4074,31 @@ export namespace tokens {
         /**
          * Query params for the API request.
          */
+        export interface TokensAuthenticateCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface TokensAuthenticateCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface TokensAuthenticateQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.tokens.v1.TokensAuthenticateCreateQueryParams;
         }
 
         /**
@@ -3775,11 +4114,31 @@ export namespace tokens {
         /**
          * Query params for the API request.
          */
+        export interface TokensAuthorizeCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface TokensAuthorizeCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface TokensAuthorizeQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.tokens.v1.TokensAuthorizeCreateQueryParams;
         }
 
         /**
@@ -3795,7 +4154,17 @@ export namespace tokens {
         /**
          * Query params for the API request.
          */
-        export interface TokensRequestKmCreateQueryParamsArgs {
+        export interface TokensRequestKmsCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface TokensRequestKmsCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -3805,11 +4174,31 @@ export namespace tokens {
         /**
          * Query params for each of the operations of the resource.
          */
-        export interface TokensRequestKmQueryParamsArgs {
+        export interface TokensRequestKmsQueryParams {
             /**
              * Query params for the create operation.
              */
-            create?: pulumi.Input<inputs.tokens.v1.TokensRequestKmCreateQueryParamsArgs | undefined>;
+            create?: inputs.tokens.v1.TokensRequestKmsCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface TokensRequestKmsQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.tokens.v1.TokensRequestKmsCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface TokensRequestOidcCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -3820,6 +4209,16 @@ export namespace tokens {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface TokensRequestOidcQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.tokens.v1.TokensRequestOidcCreateQueryParams;
         }
 
         /**

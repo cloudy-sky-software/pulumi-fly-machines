@@ -16,106 +16,106 @@ from ... import _utilities
 from ._enums import *
 
 __all__ = [
-    'ComputeArgs',
-    'ComputeArgsDict',
+    'Compute',
+    'ComputeDict',
     'GetPlatformRegionQueryParams',
     'GetPlatformRegionQueryParamsDict',
-    'PlatformPlacementCreateQueryParamsArgs',
-    'PlatformPlacementCreateQueryParamsArgsDict',
-    'PlatformPlacementQueryParamsArgs',
-    'PlatformPlacementQueryParamsArgsDict',
-    'WeightsArgs',
-    'WeightsArgsDict',
+    'PlatformPlacementCreateQueryParams',
+    'PlatformPlacementCreateQueryParamsDict',
+    'PlatformPlacementQueryParams',
+    'PlatformPlacementQueryParamsDict',
+    'Weights',
+    'WeightsDict',
 ]
 
-class ComputeArgsDict(TypedDict):
+class ComputeDict(TypedDict):
     """
     Resource requirements for the Machine to simulate. Defaults to a performance-1x machine
     """
-    cpu_kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    cpu_kind: NotRequired[_builtins.str]
     """
     Kind of CPU: shared or performance. Performance CPUs must be enabled for the organization.
     Defaults to shared when `guest` is omitted
     """
-    cpus: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    cpus: NotRequired[_builtins.int]
     """
     Number of CPUs: 1, 2, 4, 6, 8, 10, 12, 14, 16, 32, 64 or 128, up to 8 for shared and 16 for
     performance CPUs unless the organization's limit is higher. Defaults to 1 when `guest` is
     omitted
     """
-    gpu_kind: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    gpu_kind: NotRequired[_builtins.str]
     """
     No longer supported. Requests that set it are rejected
     """
-    gpus: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    gpus: NotRequired[_builtins.int]
     """
     No longer supported. Requests that set it are rejected
     """
-    host_dedication_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    host_dedication_id: NotRequired[_builtins.str]
     """
     Place the Machine on hosts dedicated to the organization under this ID. Only available to
     organizations with dedicated hosts
     """
-    kernel_args: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    kernel_args: NotRequired[Sequence[_builtins.str]]
     """
     Extra arguments appended to the guest kernel command line
     """
-    max_memory_mb: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    max_memory_mb: NotRequired[_builtins.int]
     """
     Memory in MiB that the Machine's memory limit can later be raised to without a restart, using
     the memory endpoints. Must be at least memory_mb and at most the per-CPU maximum. The Machine
     starts with a limit of memory_mb
     """
-    memory_mb: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    memory_mb: NotRequired[_builtins.int]
     """
     Memory in MiB. Must be a multiple of 256 for shared and 1024 for performance CPUs, and
     between 256 and 2048 (shared) or 2048 and 8192 (performance) per CPU. Defaults to 256 when
     `guest` is omitted
     """
-    persist_rootfs: NotRequired[pulumi.Input[Optional['FlyMachineGuestPersistRootfs']]]
+    persist_rootfs: NotRequired['FlyMachineGuestPersistRootfs']
     """
     Deprecated: use MachineConfig.Rootfs instead
     """
-    required_host_features: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    required_host_features: NotRequired[Sequence[_builtins.str]]
     """
     Host features the Machine's host must have, such as `storage-tier-1`. At most 16, each made
     of lowercase letters, digits and dashes. Each feature must be enabled for the organization
     """
 
 @pulumi.input_type
-class ComputeArgs:
+class Compute:
     def __init__(__self__, *,
-                 cpu_kind: pulumi.Input[Optional[_builtins.str]] = None,
-                 cpus: pulumi.Input[Optional[_builtins.int]] = None,
-                 gpu_kind: pulumi.Input[Optional[_builtins.str]] = None,
-                 gpus: pulumi.Input[Optional[_builtins.int]] = None,
-                 host_dedication_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 kernel_args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 max_memory_mb: pulumi.Input[Optional[_builtins.int]] = None,
-                 memory_mb: pulumi.Input[Optional[_builtins.int]] = None,
-                 persist_rootfs: pulumi.Input[Optional['FlyMachineGuestPersistRootfs']] = None,
-                 required_host_features: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+                 cpu_kind: Optional[_builtins.str] = None,
+                 cpus: Optional[_builtins.int] = None,
+                 gpu_kind: Optional[_builtins.str] = None,
+                 gpus: Optional[_builtins.int] = None,
+                 host_dedication_id: Optional[_builtins.str] = None,
+                 kernel_args: Optional[Sequence[_builtins.str]] = None,
+                 max_memory_mb: Optional[_builtins.int] = None,
+                 memory_mb: Optional[_builtins.int] = None,
+                 persist_rootfs: Optional['FlyMachineGuestPersistRootfs'] = None,
+                 required_host_features: Optional[Sequence[_builtins.str]] = None):
         """
         Resource requirements for the Machine to simulate. Defaults to a performance-1x machine
 
-        :param pulumi.Input[_builtins.str] cpu_kind: Kind of CPU: shared or performance. Performance CPUs must be enabled for the organization.
+        :param _builtins.str cpu_kind: Kind of CPU: shared or performance. Performance CPUs must be enabled for the organization.
                Defaults to shared when `guest` is omitted
-        :param pulumi.Input[_builtins.int] cpus: Number of CPUs: 1, 2, 4, 6, 8, 10, 12, 14, 16, 32, 64 or 128, up to 8 for shared and 16 for
+        :param _builtins.int cpus: Number of CPUs: 1, 2, 4, 6, 8, 10, 12, 14, 16, 32, 64 or 128, up to 8 for shared and 16 for
                performance CPUs unless the organization's limit is higher. Defaults to 1 when `guest` is
                omitted
-        :param pulumi.Input[_builtins.str] gpu_kind: No longer supported. Requests that set it are rejected
-        :param pulumi.Input[_builtins.int] gpus: No longer supported. Requests that set it are rejected
-        :param pulumi.Input[_builtins.str] host_dedication_id: Place the Machine on hosts dedicated to the organization under this ID. Only available to
+        :param _builtins.str gpu_kind: No longer supported. Requests that set it are rejected
+        :param _builtins.int gpus: No longer supported. Requests that set it are rejected
+        :param _builtins.str host_dedication_id: Place the Machine on hosts dedicated to the organization under this ID. Only available to
                organizations with dedicated hosts
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] kernel_args: Extra arguments appended to the guest kernel command line
-        :param pulumi.Input[_builtins.int] max_memory_mb: Memory in MiB that the Machine's memory limit can later be raised to without a restart, using
+        :param Sequence[_builtins.str] kernel_args: Extra arguments appended to the guest kernel command line
+        :param _builtins.int max_memory_mb: Memory in MiB that the Machine's memory limit can later be raised to without a restart, using
                the memory endpoints. Must be at least memory_mb and at most the per-CPU maximum. The Machine
                starts with a limit of memory_mb
-        :param pulumi.Input[_builtins.int] memory_mb: Memory in MiB. Must be a multiple of 256 for shared and 1024 for performance CPUs, and
+        :param _builtins.int memory_mb: Memory in MiB. Must be a multiple of 256 for shared and 1024 for performance CPUs, and
                between 256 and 2048 (shared) or 2048 and 8192 (performance) per CPU. Defaults to 256 when
                `guest` is omitted
-        :param pulumi.Input['FlyMachineGuestPersistRootfs'] persist_rootfs: Deprecated: use MachineConfig.Rootfs instead
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] required_host_features: Host features the Machine's host must have, such as `storage-tier-1`. At most 16, each made
+        :param 'FlyMachineGuestPersistRootfs' persist_rootfs: Deprecated: use MachineConfig.Rootfs instead
+        :param Sequence[_builtins.str] required_host_features: Host features the Machine's host must have, such as `storage-tier-1`. At most 16, each made
                of lowercase letters, digits and dashes. Each feature must be enabled for the organization
         """
         if cpu_kind is not None:
@@ -141,7 +141,7 @@ class ComputeArgs:
 
     @_builtins.property
     @pulumi.getter(name="cpuKind")
-    def cpu_kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def cpu_kind(self) -> Optional[_builtins.str]:
         """
         Kind of CPU: shared or performance. Performance CPUs must be enabled for the organization.
         Defaults to shared when `guest` is omitted
@@ -149,12 +149,12 @@ class ComputeArgs:
         return pulumi.get(self, "cpu_kind")
 
     @cpu_kind.setter
-    def cpu_kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def cpu_kind(self, value: Optional[_builtins.str]):
         pulumi.set(self, "cpu_kind", value)
 
     @_builtins.property
     @pulumi.getter
-    def cpus(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def cpus(self) -> Optional[_builtins.int]:
         """
         Number of CPUs: 1, 2, 4, 6, 8, 10, 12, 14, 16, 32, 64 or 128, up to 8 for shared and 16 for
         performance CPUs unless the organization's limit is higher. Defaults to 1 when `guest` is
@@ -163,36 +163,36 @@ class ComputeArgs:
         return pulumi.get(self, "cpus")
 
     @cpus.setter
-    def cpus(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def cpus(self, value: Optional[_builtins.int]):
         pulumi.set(self, "cpus", value)
 
     @_builtins.property
     @pulumi.getter(name="gpuKind")
-    def gpu_kind(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def gpu_kind(self) -> Optional[_builtins.str]:
         """
         No longer supported. Requests that set it are rejected
         """
         return pulumi.get(self, "gpu_kind")
 
     @gpu_kind.setter
-    def gpu_kind(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def gpu_kind(self, value: Optional[_builtins.str]):
         pulumi.set(self, "gpu_kind", value)
 
     @_builtins.property
     @pulumi.getter
-    def gpus(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def gpus(self) -> Optional[_builtins.int]:
         """
         No longer supported. Requests that set it are rejected
         """
         return pulumi.get(self, "gpus")
 
     @gpus.setter
-    def gpus(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def gpus(self, value: Optional[_builtins.int]):
         pulumi.set(self, "gpus", value)
 
     @_builtins.property
     @pulumi.getter(name="hostDedicationId")
-    def host_dedication_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def host_dedication_id(self) -> Optional[_builtins.str]:
         """
         Place the Machine on hosts dedicated to the organization under this ID. Only available to
         organizations with dedicated hosts
@@ -200,24 +200,24 @@ class ComputeArgs:
         return pulumi.get(self, "host_dedication_id")
 
     @host_dedication_id.setter
-    def host_dedication_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def host_dedication_id(self, value: Optional[_builtins.str]):
         pulumi.set(self, "host_dedication_id", value)
 
     @_builtins.property
     @pulumi.getter(name="kernelArgs")
-    def kernel_args(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def kernel_args(self) -> Optional[Sequence[_builtins.str]]:
         """
         Extra arguments appended to the guest kernel command line
         """
         return pulumi.get(self, "kernel_args")
 
     @kernel_args.setter
-    def kernel_args(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def kernel_args(self, value: Optional[Sequence[_builtins.str]]):
         pulumi.set(self, "kernel_args", value)
 
     @_builtins.property
     @pulumi.getter(name="maxMemoryMb")
-    def max_memory_mb(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def max_memory_mb(self) -> Optional[_builtins.int]:
         """
         Memory in MiB that the Machine's memory limit can later be raised to without a restart, using
         the memory endpoints. Must be at least memory_mb and at most the per-CPU maximum. The Machine
@@ -226,12 +226,12 @@ class ComputeArgs:
         return pulumi.get(self, "max_memory_mb")
 
     @max_memory_mb.setter
-    def max_memory_mb(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def max_memory_mb(self, value: Optional[_builtins.int]):
         pulumi.set(self, "max_memory_mb", value)
 
     @_builtins.property
     @pulumi.getter(name="memoryMb")
-    def memory_mb(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def memory_mb(self) -> Optional[_builtins.int]:
         """
         Memory in MiB. Must be a multiple of 256 for shared and 1024 for performance CPUs, and
         between 256 and 2048 (shared) or 2048 and 8192 (performance) per CPU. Defaults to 256 when
@@ -240,24 +240,24 @@ class ComputeArgs:
         return pulumi.get(self, "memory_mb")
 
     @memory_mb.setter
-    def memory_mb(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def memory_mb(self, value: Optional[_builtins.int]):
         pulumi.set(self, "memory_mb", value)
 
     @_builtins.property
     @pulumi.getter(name="persistRootfs")
-    def persist_rootfs(self) -> pulumi.Input[Optional['FlyMachineGuestPersistRootfs']]:
+    def persist_rootfs(self) -> Optional['FlyMachineGuestPersistRootfs']:
         """
         Deprecated: use MachineConfig.Rootfs instead
         """
         return pulumi.get(self, "persist_rootfs")
 
     @persist_rootfs.setter
-    def persist_rootfs(self, value: pulumi.Input[Optional['FlyMachineGuestPersistRootfs']]):
+    def persist_rootfs(self, value: Optional['FlyMachineGuestPersistRootfs']):
         pulumi.set(self, "persist_rootfs", value)
 
     @_builtins.property
     @pulumi.getter(name="requiredHostFeatures")
-    def required_host_features(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def required_host_features(self) -> Optional[Sequence[_builtins.str]]:
         """
         Host features the Machine's host must have, such as `storage-tier-1`. At most 16, each made
         of lowercase letters, digits and dashes. Each feature must be enabled for the organization
@@ -265,7 +265,7 @@ class ComputeArgs:
         return pulumi.get(self, "required_host_features")
 
     @required_host_features.setter
-    def required_host_features(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def required_host_features(self, value: Optional[Sequence[_builtins.str]]):
         pulumi.set(self, "required_host_features", value)
 
 
@@ -303,82 +303,82 @@ class GetPlatformRegionQueryParams:
         pulumi.set(self, "additional_params", value)
 
 
-class PlatformPlacementCreateQueryParamsArgsDict(TypedDict):
+class PlatformPlacementCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class PlatformPlacementCreateQueryParamsArgs:
+class PlatformPlacementCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class PlatformPlacementQueryParamsArgsDict(TypedDict):
+class PlatformPlacementQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['PlatformPlacementCreateQueryParamsArgsDict']]]
+    create: NotRequired['PlatformPlacementCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class PlatformPlacementQueryParamsArgs:
+class PlatformPlacementQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['PlatformPlacementCreateQueryParamsArgs']] = None):
+                 create: Optional['PlatformPlacementCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['PlatformPlacementCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'PlatformPlacementCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['PlatformPlacementCreateQueryParamsArgs']]:
+    def create(self) -> Optional['PlatformPlacementCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['PlatformPlacementCreateQueryParamsArgs']]):
+    def create(self, value: Optional['PlatformPlacementCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class WeightsArgsDict(TypedDict):
+class WeightsDict(TypedDict):
     """
     Optional weights to override default placement preferences.
     """
     pass
 
 @pulumi.input_type
-class WeightsArgs:
+class Weights:
     def __init__(__self__):
         """
         Optional weights to override default placement preferences.

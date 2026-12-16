@@ -23,6 +23,10 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1.Outputs
         /// </summary>
         public readonly string? ExpiresAt;
         /// <summary>
+        /// Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
+        /// </summary>
+        public readonly CloudySkySoftware.Pulumi.FlyMachines.AppsV1.IssuedCertificateKeyType? KeyType;
+        /// <summary>
         /// Key type of the certificate.
         /// </summary>
         public readonly CloudySkySoftware.Pulumi.FlyMachines.AppsV1.IssuedCertificateType? Type;
@@ -33,10 +37,13 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1.Outputs
 
             string? expiresAt,
 
+            CloudySkySoftware.Pulumi.FlyMachines.AppsV1.IssuedCertificateKeyType? keyType,
+
             CloudySkySoftware.Pulumi.FlyMachines.AppsV1.IssuedCertificateType? type)
         {
             CertificateAuthority = certificateAuthority;
             ExpiresAt = expiresAt;
+            KeyType = keyType;
             Type = type;
         }
     }

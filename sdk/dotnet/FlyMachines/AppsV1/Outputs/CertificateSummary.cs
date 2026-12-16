@@ -55,6 +55,11 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1.Outputs
         /// </summary>
         public readonly string? Hostname;
         /// <summary>
+        /// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+        /// `ecdsa-p256` and `rsa-2048` when none were.
+        /// </summary>
+        public readonly ImmutableArray<string> KeyTypes;
+        /// <summary>
         /// Whether the `_fly-ownership` TXT record is set up.
         /// </summary>
         public readonly bool? OwnershipTxtConfigured;
@@ -90,6 +95,8 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1.Outputs
 
             string? hostname,
 
+            ImmutableArray<string> keyTypes,
+
             bool? ownershipTxtConfigured,
 
             string? status,
@@ -106,6 +113,7 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1.Outputs
             HasCustomCertificate = hasCustomCertificate;
             HasFlyCertificate = hasFlyCertificate;
             Hostname = hostname;
+            KeyTypes = keyTypes;
             OwnershipTxtConfigured = ownershipTxtConfigured;
             Status = status;
             UpdatedAt = updatedAt;

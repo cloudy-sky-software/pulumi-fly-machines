@@ -96,7 +96,7 @@ func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.Provid
 	openAPICtx := &openapigen.OpenAPIContext{
 		Doc:                    openapiDoc,
 		Pkg:                    &pkg,
-		AllowedPluralResources: []string{"Secrets"},
+		AllowedPluralResources: []string{"Secrets", "Kms"},
 		AllowedResourcesWithoutReadEndpoint: []string{
 			// AppIPAssignment assigns an IP to an app.
 			"fly-machines:apps/v1:AppIPAssignment",
@@ -121,6 +121,7 @@ func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.Provid
 			"fly-machines:postgres/v1:PostgresUsersRotatePassword",
 			"fly-machines:apps/v1:VolumeSnapshot",
 		},
+		ProcessMutationOnlyResourcesAsInvokes: new(true),
 		Exclusions: []exclusions.Exclusion{
 			// DELETE /v1/apps/{app_name}/certificates/{hostname} simply
 			// allows deletion of any type of certificate -- Acme or custom.
@@ -172,8 +173,15 @@ func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.Provid
 
 	// Add the "Get certificate details" endpoint to the
 	// /custom and /acme certificate endpoint resources.
+	// https://docs.fly.io/api/machines/tls-certificates/get-certificate-details
 	providerMetadata.ResourceCRUDMap["fly-machines:apps/v1:AppCertificatesCustom"].R = new(`/v1/apps/{app_name}/certificates/{hostname}`)
 	providerMetadata.ResourceCRUDMap["fly-machines:apps/v1:AppCertificatesAcme"].R = new(`/v1/apps/{app_name}/certificates/{hostname}`)
+
+	// Add the "Update certificate settings" endpoint to the
+	// /custom and /acme certificate endpoint resources.
+	// https://docs.fly.io/api/machines/tls-certificates/update-certificate-settings
+	providerMetadata.ResourceCRUDMap["fly-machines:apps/v1:AppCertificatesCustom"].U = new(`/v1/apps/{app_name}/certificates/{hostname}`)
+	providerMetadata.ResourceCRUDMap["fly-machines:apps/v1:AppCertificatesAcme"].U = new(`/v1/apps/{app_name}/certificates/{hostname}`)
 
 	// Add a read and update endpoint for secrets.
 	// This is unusual since the path doesn't take

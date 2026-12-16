@@ -140,6 +140,7 @@ class AppCertificatesCheck(pulumi.CustomResource):
             __props__.__dict__["dns_provider"] = None
             __props__.__dict__["dns_records"] = None
             __props__.__dict__["dns_requirements"] = None
+            __props__.__dict__["key_types"] = None
             __props__.__dict__["rate_limited_until"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["validation"] = None
@@ -173,6 +174,7 @@ class AppCertificatesCheck(pulumi.CustomResource):
         __props__.__dict__["dns_records"] = None
         __props__.__dict__["dns_requirements"] = None
         __props__.__dict__["hostname"] = None
+        __props__.__dict__["key_types"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["rate_limited_until"] = None
         __props__.__dict__["status"] = None
@@ -238,6 +240,15 @@ class AppCertificatesCheck(pulumi.CustomResource):
         The hostname the certificate is for. May start with `*.` for a wildcard certificate.
         """
         return pulumi.get(self, "hostname")
+
+    @_builtins.property
+    @pulumi.getter(name="keyTypes")
+    def key_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+        `ecdsa-p256` and `rsa-2048` when none were.
+        """
+        return pulumi.get(self, "key_types")
 
     @_builtins.property
     @pulumi.getter(name="queryParams")

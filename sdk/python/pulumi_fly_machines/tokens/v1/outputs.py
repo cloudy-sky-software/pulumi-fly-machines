@@ -25,8 +25,8 @@ __all__ = [
     'TokensAuthenticateQueryParams',
     'TokensAuthorizeCreateQueryParams',
     'TokensAuthorizeQueryParams',
-    'TokensRequestKmCreateQueryParams',
-    'TokensRequestKmQueryParams',
+    'TokensRequestKmsCreateQueryParams',
+    'TokensRequestKmsQueryParams',
     'TokensRequestOidcCreateQueryParams',
     'TokensRequestOidcQueryParams',
     'VerifiedToken',
@@ -37,35 +37,6 @@ class Access(dict):
     """
     The requested access, with names resolved to IDs.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "appFeature":
-            suggest = "app_feature"
-        elif key == "machineFeature":
-            suggest = "machine_feature"
-        elif key == "networkName":
-            suggest = "network_name"
-        elif key == "sourceApp":
-            suggest = "source_app"
-        elif key == "sourceMachine":
-            suggest = "source_machine"
-        elif key == "sourceOrganization":
-            suggest = "source_organization"
-        elif key == "storageObject":
-            suggest = "storage_object"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in Access. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        Access.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        Access.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  action: Optional['FlyioAccessAction'] = None,
                  app_feature: Optional[_builtins.str] = None,
@@ -344,23 +315,6 @@ class TokensAuthenticateCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in TokensAuthenticateCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        TokensAuthenticateCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        TokensAuthenticateCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -409,23 +363,6 @@ class TokensAuthorizeCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in TokensAuthorizeCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        TokensAuthorizeCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        TokensAuthorizeCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -470,27 +407,10 @@ class TokensAuthorizeQueryParams(dict):
 
 
 @pulumi.output_type
-class TokensRequestKmCreateQueryParams(dict):
+class TokensRequestKmsCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in TokensRequestKmCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        TokensRequestKmCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        TokensRequestKmCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -511,23 +431,23 @@ class TokensRequestKmCreateQueryParams(dict):
 
 
 @pulumi.output_type
-class TokensRequestKmQueryParams(dict):
+class TokensRequestKmsQueryParams(dict):
     """
     Query params for each of the operations of the resource.
     """
     def __init__(__self__, *,
-                 create: Optional['outputs.TokensRequestKmCreateQueryParams'] = None):
+                 create: Optional['outputs.TokensRequestKmsCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param 'TokensRequestKmCreateQueryParams' create: Query params for the create operation.
+        :param 'TokensRequestKmsCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> Optional['outputs.TokensRequestKmCreateQueryParams']:
+    def create(self) -> Optional['outputs.TokensRequestKmsCreateQueryParams']:
         """
         Query params for the create operation.
         """
@@ -539,23 +459,6 @@ class TokensRequestOidcCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in TokensRequestOidcCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        TokensRequestOidcCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        TokensRequestOidcCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -604,23 +507,6 @@ class VerifiedToken(dict):
     """
     The token that grants the requested access.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "permissionToken":
-            suggest = "permission_token"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in VerifiedToken. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        VerifiedToken.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        VerifiedToken.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  caveats: Optional['outputs.MacaroonCaveatSet'] = None,
                  header: Optional[_builtins.str] = None,

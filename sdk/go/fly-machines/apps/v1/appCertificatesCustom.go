@@ -28,6 +28,9 @@ type AppCertificatesCustom struct {
 	Fullchain pulumi.StringPtrOutput `pulumi:"fullchain"`
 	// The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 	Hostname pulumi.StringPtrOutput `pulumi:"hostname"`
+	// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+	// `ecdsa-p256` and `rsa-2048` when none were.
+	KeyTypes pulumi.StringArrayOutput `pulumi:"keyTypes"`
 	// PEM-encoded private key of the certificate. Required.
 	PrivateKey pulumi.StringPtrOutput `pulumi:"privateKey"`
 	// Query params to send with the API requests for this resource.
@@ -185,6 +188,12 @@ func (o AppCertificatesCustomOutput) Fullchain() pulumi.StringPtrOutput {
 // The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 func (o AppCertificatesCustomOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppCertificatesCustom) pulumi.StringPtrOutput { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+// `ecdsa-p256` and `rsa-2048` when none were.
+func (o AppCertificatesCustomOutput) KeyTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppCertificatesCustom) pulumi.StringArrayOutput { return v.KeyTypes }).(pulumi.StringArrayOutput)
 }
 
 // PEM-encoded private key of the certificate. Required.

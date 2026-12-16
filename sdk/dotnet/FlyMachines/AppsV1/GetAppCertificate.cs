@@ -104,6 +104,11 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         /// </summary>
         public readonly string? Hostname;
         /// <summary>
+        /// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+        /// `ecdsa-p256` and `rsa-2048` when none were.
+        /// </summary>
+        public readonly ImmutableArray<string> KeyTypes;
+        /// <summary>
         /// If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends.
         /// </summary>
         public readonly string? RateLimitedUntil;
@@ -135,6 +140,8 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
 
             string? hostname,
 
+            ImmutableArray<string> keyTypes,
+
             string? rateLimitedUntil,
 
             string? status,
@@ -149,6 +156,7 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
             DnsProvider = dnsProvider;
             DnsRequirements = dnsRequirements;
             Hostname = hostname;
+            KeyTypes = keyTypes;
             RateLimitedUntil = rateLimitedUntil;
             Status = status;
             Validation = validation;

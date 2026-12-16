@@ -56,6 +56,13 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         public Output<string?> Hostname { get; private set; } = null!;
 
         /// <summary>
+        /// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+        /// `ecdsa-p256` and `rsa-2048` when none were.
+        /// </summary>
+        [Output("keyTypes")]
+        public Output<ImmutableArray<string>> KeyTypes { get; private set; } = null!;
+
+        /// <summary>
         /// PEM-encoded private key of the certificate. Required.
         /// </summary>
         [Output("privateKey")]

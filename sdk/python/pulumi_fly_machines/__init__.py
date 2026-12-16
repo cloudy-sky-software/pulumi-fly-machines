@@ -42,11 +42,8 @@ _utilities.register(
    "fly-machines:apps/v1:AppCertificatesAcme": "AppCertificatesAcme",
    "fly-machines:apps/v1:AppCertificatesCheck": "AppCertificatesCheck",
    "fly-machines:apps/v1:AppCertificatesCustom": "AppCertificatesCustom",
-   "fly-machines:apps/v1:AppDeployToken": "AppDeployToken",
    "fly-machines:apps/v1:AppIPAssignment": "AppIPAssignment",
    "fly-machines:apps/v1:Machine": "Machine",
-   "fly-machines:apps/v1:MachinesCordon": "MachinesCordon",
-   "fly-machines:apps/v1:MachinesExec": "MachinesExec",
    "fly-machines:apps/v1:MachinesLease": "MachinesLease",
    "fly-machines:apps/v1:MachinesMemoryLimit": "MachinesMemoryLimit",
    "fly-machines:apps/v1:MachinesMetadata": "MachinesMetadata",
@@ -60,23 +57,10 @@ _utilities.register(
    "fly-machines:apps/v1:MachinesUncordon": "MachinesUncordon",
    "fly-machines:apps/v1:Secret": "Secret",
    "fly-machines:apps/v1:Secretkey": "Secretkey",
-   "fly-machines:apps/v1:SecretkeyDecrypt": "SecretkeyDecrypt",
-   "fly-machines:apps/v1:SecretkeyEncrypt": "SecretkeyEncrypt",
-   "fly-machines:apps/v1:SecretkeyGenerate": "SecretkeyGenerate",
-   "fly-machines:apps/v1:SecretkeySign": "SecretkeySign",
-   "fly-machines:apps/v1:SecretkeyVerify": "SecretkeyVerify",
    "fly-machines:apps/v1:Secrets": "Secrets",
    "fly-machines:apps/v1:Volume": "Volume",
    "fly-machines:apps/v1:VolumeSnapshot": "VolumeSnapshot",
    "fly-machines:apps/v1:VolumesExtend": "VolumesExtend"
-  }
- },
- {
-  "pkg": "fly-machines",
-  "mod": "platform/v1",
-  "fqn": "pulumi_fly_machines.platform.v1",
-  "classes": {
-   "fly-machines:platform/v1:PlatformPlacement": "PlatformPlacement"
   }
  },
  {
@@ -95,17 +79,6 @@ _utilities.register(
    "fly-machines:postgres/v1:PostgresRestore": "PostgresRestore",
    "fly-machines:postgres/v1:PostgresUser": "PostgresUser",
    "fly-machines:postgres/v1:PostgresUsersRotatePassword": "PostgresUsersRotatePassword"
-  }
- },
- {
-  "pkg": "fly-machines",
-  "mod": "tokens/v1",
-  "fqn": "pulumi_fly_machines.tokens.v1",
-  "classes": {
-   "fly-machines:tokens/v1:TokensAuthenticate": "TokensAuthenticate",
-   "fly-machines:tokens/v1:TokensAuthorize": "TokensAuthorize",
-   "fly-machines:tokens/v1:TokensRequestKm": "TokensRequestKm",
-   "fly-machines:tokens/v1:TokensRequestOidc": "TokensRequestOidc"
   }
  }
 ]

@@ -16,68 +16,68 @@ from ... import _utilities
 from ._enums import *
 
 __all__ = [
-    'AccessArgs',
-    'AccessArgsDict',
+    'Access',
+    'AccessDict',
     'GetCurrentTokenQueryParams',
     'GetCurrentTokenQueryParamsDict',
-    'TokensAuthenticateCreateQueryParamsArgs',
-    'TokensAuthenticateCreateQueryParamsArgsDict',
-    'TokensAuthenticateQueryParamsArgs',
-    'TokensAuthenticateQueryParamsArgsDict',
-    'TokensAuthorizeCreateQueryParamsArgs',
-    'TokensAuthorizeCreateQueryParamsArgsDict',
-    'TokensAuthorizeQueryParamsArgs',
-    'TokensAuthorizeQueryParamsArgsDict',
-    'TokensRequestKmCreateQueryParamsArgs',
-    'TokensRequestKmCreateQueryParamsArgsDict',
-    'TokensRequestKmQueryParamsArgs',
-    'TokensRequestKmQueryParamsArgsDict',
-    'TokensRequestOidcCreateQueryParamsArgs',
-    'TokensRequestOidcCreateQueryParamsArgsDict',
-    'TokensRequestOidcQueryParamsArgs',
-    'TokensRequestOidcQueryParamsArgsDict',
+    'TokensAuthenticateCreateQueryParams',
+    'TokensAuthenticateCreateQueryParamsDict',
+    'TokensAuthenticateQueryParams',
+    'TokensAuthenticateQueryParamsDict',
+    'TokensAuthorizeCreateQueryParams',
+    'TokensAuthorizeCreateQueryParamsDict',
+    'TokensAuthorizeQueryParams',
+    'TokensAuthorizeQueryParamsDict',
+    'TokensRequestKmsCreateQueryParams',
+    'TokensRequestKmsCreateQueryParamsDict',
+    'TokensRequestKmsQueryParams',
+    'TokensRequestKmsQueryParamsDict',
+    'TokensRequestOidcCreateQueryParams',
+    'TokensRequestOidcCreateQueryParamsDict',
+    'TokensRequestOidcQueryParams',
+    'TokensRequestOidcQueryParamsDict',
 ]
 
-class AccessArgsDict(TypedDict):
+class AccessDict(TypedDict):
     """
     The requested access, with names resolved to IDs.
     """
-    action: NotRequired[pulumi.Input[Optional['FlyioAccessAction']]]
-    app_feature: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    appid: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    cluster: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    command: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    feature: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    machine: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    machine_feature: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    mutation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    network_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    orgid: NotRequired[pulumi.Input[Optional[_builtins.int]]]
-    source_app: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    source_machine: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    source_organization: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    storage_object: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    volume: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    action: NotRequired['FlyioAccessAction']
+    app_feature: NotRequired[_builtins.str]
+    appid: NotRequired[_builtins.int]
+    cluster: NotRequired[_builtins.str]
+    command: NotRequired[Sequence[_builtins.str]]
+    feature: NotRequired[_builtins.str]
+    machine: NotRequired[_builtins.str]
+    machine_feature: NotRequired[_builtins.str]
+    mutation: NotRequired[_builtins.str]
+    network_name: NotRequired[_builtins.str]
+    orgid: NotRequired[_builtins.int]
+    source_app: NotRequired[_builtins.str]
+    source_machine: NotRequired[_builtins.str]
+    source_organization: NotRequired[_builtins.str]
+    storage_object: NotRequired[_builtins.str]
+    volume: NotRequired[_builtins.str]
 
 @pulumi.input_type
-class AccessArgs:
+class Access:
     def __init__(__self__, *,
-                 action: pulumi.Input[Optional['FlyioAccessAction']] = None,
-                 app_feature: pulumi.Input[Optional[_builtins.str]] = None,
-                 appid: pulumi.Input[Optional[_builtins.int]] = None,
-                 cluster: pulumi.Input[Optional[_builtins.str]] = None,
-                 command: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 feature: pulumi.Input[Optional[_builtins.str]] = None,
-                 machine: pulumi.Input[Optional[_builtins.str]] = None,
-                 machine_feature: pulumi.Input[Optional[_builtins.str]] = None,
-                 mutation: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 orgid: pulumi.Input[Optional[_builtins.int]] = None,
-                 source_app: pulumi.Input[Optional[_builtins.str]] = None,
-                 source_machine: pulumi.Input[Optional[_builtins.str]] = None,
-                 source_organization: pulumi.Input[Optional[_builtins.str]] = None,
-                 storage_object: pulumi.Input[Optional[_builtins.str]] = None,
-                 volume: pulumi.Input[Optional[_builtins.str]] = None):
+                 action: Optional['FlyioAccessAction'] = None,
+                 app_feature: Optional[_builtins.str] = None,
+                 appid: Optional[_builtins.int] = None,
+                 cluster: Optional[_builtins.str] = None,
+                 command: Optional[Sequence[_builtins.str]] = None,
+                 feature: Optional[_builtins.str] = None,
+                 machine: Optional[_builtins.str] = None,
+                 machine_feature: Optional[_builtins.str] = None,
+                 mutation: Optional[_builtins.str] = None,
+                 network_name: Optional[_builtins.str] = None,
+                 orgid: Optional[_builtins.int] = None,
+                 source_app: Optional[_builtins.str] = None,
+                 source_machine: Optional[_builtins.str] = None,
+                 source_organization: Optional[_builtins.str] = None,
+                 storage_object: Optional[_builtins.str] = None,
+                 volume: Optional[_builtins.str] = None):
         """
         The requested access, with names resolved to IDs.
         """
@@ -116,146 +116,146 @@ class AccessArgs:
 
     @_builtins.property
     @pulumi.getter
-    def action(self) -> pulumi.Input[Optional['FlyioAccessAction']]:
+    def action(self) -> Optional['FlyioAccessAction']:
         return pulumi.get(self, "action")
 
     @action.setter
-    def action(self, value: pulumi.Input[Optional['FlyioAccessAction']]):
+    def action(self, value: Optional['FlyioAccessAction']):
         pulumi.set(self, "action", value)
 
     @_builtins.property
     @pulumi.getter(name="appFeature")
-    def app_feature(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def app_feature(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "app_feature")
 
     @app_feature.setter
-    def app_feature(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def app_feature(self, value: Optional[_builtins.str]):
         pulumi.set(self, "app_feature", value)
 
     @_builtins.property
     @pulumi.getter
-    def appid(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def appid(self) -> Optional[_builtins.int]:
         return pulumi.get(self, "appid")
 
     @appid.setter
-    def appid(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def appid(self, value: Optional[_builtins.int]):
         pulumi.set(self, "appid", value)
 
     @_builtins.property
     @pulumi.getter
-    def cluster(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def cluster(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "cluster")
 
     @cluster.setter
-    def cluster(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def cluster(self, value: Optional[_builtins.str]):
         pulumi.set(self, "cluster", value)
 
     @_builtins.property
     @pulumi.getter
-    def command(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+    def command(self) -> Optional[Sequence[_builtins.str]]:
         return pulumi.get(self, "command")
 
     @command.setter
-    def command(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+    def command(self, value: Optional[Sequence[_builtins.str]]):
         pulumi.set(self, "command", value)
 
     @_builtins.property
     @pulumi.getter
-    def feature(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def feature(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "feature")
 
     @feature.setter
-    def feature(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def feature(self, value: Optional[_builtins.str]):
         pulumi.set(self, "feature", value)
 
     @_builtins.property
     @pulumi.getter
-    def machine(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def machine(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "machine")
 
     @machine.setter
-    def machine(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def machine(self, value: Optional[_builtins.str]):
         pulumi.set(self, "machine", value)
 
     @_builtins.property
     @pulumi.getter(name="machineFeature")
-    def machine_feature(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def machine_feature(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "machine_feature")
 
     @machine_feature.setter
-    def machine_feature(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def machine_feature(self, value: Optional[_builtins.str]):
         pulumi.set(self, "machine_feature", value)
 
     @_builtins.property
     @pulumi.getter
-    def mutation(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def mutation(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "mutation")
 
     @mutation.setter
-    def mutation(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def mutation(self, value: Optional[_builtins.str]):
         pulumi.set(self, "mutation", value)
 
     @_builtins.property
     @pulumi.getter(name="networkName")
-    def network_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def network_name(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "network_name")
 
     @network_name.setter
-    def network_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def network_name(self, value: Optional[_builtins.str]):
         pulumi.set(self, "network_name", value)
 
     @_builtins.property
     @pulumi.getter
-    def orgid(self) -> pulumi.Input[Optional[_builtins.int]]:
+    def orgid(self) -> Optional[_builtins.int]:
         return pulumi.get(self, "orgid")
 
     @orgid.setter
-    def orgid(self, value: pulumi.Input[Optional[_builtins.int]]):
+    def orgid(self, value: Optional[_builtins.int]):
         pulumi.set(self, "orgid", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceApp")
-    def source_app(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def source_app(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "source_app")
 
     @source_app.setter
-    def source_app(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def source_app(self, value: Optional[_builtins.str]):
         pulumi.set(self, "source_app", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceMachine")
-    def source_machine(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def source_machine(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "source_machine")
 
     @source_machine.setter
-    def source_machine(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def source_machine(self, value: Optional[_builtins.str]):
         pulumi.set(self, "source_machine", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceOrganization")
-    def source_organization(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def source_organization(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "source_organization")
 
     @source_organization.setter
-    def source_organization(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def source_organization(self, value: Optional[_builtins.str]):
         pulumi.set(self, "source_organization", value)
 
     @_builtins.property
     @pulumi.getter(name="storageObject")
-    def storage_object(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def storage_object(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "storage_object")
 
     @storage_object.setter
-    def storage_object(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def storage_object(self, value: Optional[_builtins.str]):
         pulumi.set(self, "storage_object", value)
 
     @_builtins.property
     @pulumi.getter
-    def volume(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def volume(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "volume")
 
     @volume.setter
-    def volume(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def volume(self, value: Optional[_builtins.str]):
         pulumi.set(self, "volume", value)
 
 
@@ -293,275 +293,275 @@ class GetCurrentTokenQueryParams:
         pulumi.set(self, "additional_params", value)
 
 
-class TokensAuthenticateCreateQueryParamsArgsDict(TypedDict):
+class TokensAuthenticateCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class TokensAuthenticateCreateQueryParamsArgs:
+class TokensAuthenticateCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class TokensAuthenticateQueryParamsArgsDict(TypedDict):
+class TokensAuthenticateQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['TokensAuthenticateCreateQueryParamsArgsDict']]]
+    create: NotRequired['TokensAuthenticateCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class TokensAuthenticateQueryParamsArgs:
+class TokensAuthenticateQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['TokensAuthenticateCreateQueryParamsArgs']] = None):
+                 create: Optional['TokensAuthenticateCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['TokensAuthenticateCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'TokensAuthenticateCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['TokensAuthenticateCreateQueryParamsArgs']]:
+    def create(self) -> Optional['TokensAuthenticateCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['TokensAuthenticateCreateQueryParamsArgs']]):
+    def create(self, value: Optional['TokensAuthenticateCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class TokensAuthorizeCreateQueryParamsArgsDict(TypedDict):
+class TokensAuthorizeCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class TokensAuthorizeCreateQueryParamsArgs:
+class TokensAuthorizeCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class TokensAuthorizeQueryParamsArgsDict(TypedDict):
+class TokensAuthorizeQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['TokensAuthorizeCreateQueryParamsArgsDict']]]
+    create: NotRequired['TokensAuthorizeCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class TokensAuthorizeQueryParamsArgs:
+class TokensAuthorizeQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['TokensAuthorizeCreateQueryParamsArgs']] = None):
+                 create: Optional['TokensAuthorizeCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['TokensAuthorizeCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'TokensAuthorizeCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['TokensAuthorizeCreateQueryParamsArgs']]:
+    def create(self) -> Optional['TokensAuthorizeCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['TokensAuthorizeCreateQueryParamsArgs']]):
+    def create(self, value: Optional['TokensAuthorizeCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class TokensRequestKmCreateQueryParamsArgsDict(TypedDict):
+class TokensRequestKmsCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class TokensRequestKmCreateQueryParamsArgs:
+class TokensRequestKmsCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class TokensRequestKmQueryParamsArgsDict(TypedDict):
+class TokensRequestKmsQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['TokensRequestKmCreateQueryParamsArgsDict']]]
+    create: NotRequired['TokensRequestKmsCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class TokensRequestKmQueryParamsArgs:
+class TokensRequestKmsQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['TokensRequestKmCreateQueryParamsArgs']] = None):
+                 create: Optional['TokensRequestKmsCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['TokensRequestKmCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'TokensRequestKmsCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['TokensRequestKmCreateQueryParamsArgs']]:
+    def create(self) -> Optional['TokensRequestKmsCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['TokensRequestKmCreateQueryParamsArgs']]):
+    def create(self, value: Optional['TokensRequestKmsCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class TokensRequestOidcCreateQueryParamsArgsDict(TypedDict):
+class TokensRequestOidcCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class TokensRequestOidcCreateQueryParamsArgs:
+class TokensRequestOidcCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class TokensRequestOidcQueryParamsArgsDict(TypedDict):
+class TokensRequestOidcQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['TokensRequestOidcCreateQueryParamsArgsDict']]]
+    create: NotRequired['TokensRequestOidcCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class TokensRequestOidcQueryParamsArgs:
+class TokensRequestOidcQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['TokensRequestOidcCreateQueryParamsArgs']] = None):
+                 create: Optional['TokensRequestOidcCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['TokensRequestOidcCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'TokensRequestOidcCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['TokensRequestOidcCreateQueryParamsArgs']]:
+    def create(self) -> Optional['TokensRequestOidcCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['TokensRequestOidcCreateQueryParamsArgs']]):
+    def create(self, value: Optional['TokensRequestOidcCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

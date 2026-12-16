@@ -174,6 +174,13 @@ components:
                 hostname:
                     description: The hostname the certificate is for. May start with `*.` for a wildcard certificate.
                     type: string
+                key_types:
+                    description: |-
+                        Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+                        `ecdsa-p256` and `rsa-2048` when none were.
+                    items:
+                        type: string
+                    type: array
                 rate_limited_until:
                     description: If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends.
                     type: string
@@ -217,6 +224,13 @@ components:
                 hostname:
                     description: The hostname the certificate is for. May start with `*.` for a wildcard certificate.
                     type: string
+                key_types:
+                    description: |-
+                        Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+                        `ecdsa-p256` and `rsa-2048` when none were.
+                    items:
+                        type: string
+                    type: array
                 rate_limited_until:
                     description: If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends.
                     type: string
@@ -300,6 +314,13 @@ components:
                 hostname:
                     description: The hostname the certificate is for. May start with `*.` for a wildcard certificate.
                     type: string
+                key_types:
+                    description: |-
+                        Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+                        `ecdsa-p256` and `rsa-2048` when none were.
+                    items:
+                        type: string
+                    type: array
                 ownership_txt_configured:
                     description: Whether the `_fly-ownership` TXT record is set up.
                     type: boolean
@@ -835,6 +856,14 @@ components:
                     type: string
                 expires_at:
                     description: When the certificate expires.
+                    type: string
+                key_type:
+                    description: Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
+                    enum:
+                        - ecdsa-p256
+                        - ecdsa-p384
+                        - rsa-2048
+                        - rsa-3072
                     type: string
                 type:
                     description: Key type of the certificate.
@@ -2291,6 +2320,19 @@ components:
                         Hostname to request certificates for, such as `example.com` or `*.example.com`.
                         Required. Hostnames under `fly.dev` are not allowed.
                     type: string
+                key_types:
+                    description: |-
+                        Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,
+                        `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that
+                        don't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`.
+                    items:
+                        enum:
+                            - ecdsa-p256
+                            - ecdsa-p384
+                            - rsa-2048
+                            - rsa-3072
+                        type: string
+                    type: array
             type: object
         createCustomCertificateRequest:
             properties:
@@ -2442,6 +2484,13 @@ components:
                 hostname:
                     description: The hostname the certificate is for. May start with `*.` for a wildcard certificate.
                     type: string
+                key_types:
+                    description: |-
+                        Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+                        `ecdsa-p256` and `rsa-2048` when none were.
+                    items:
+                        type: string
+                    type: array
                 rate_limited_until:
                     description: If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends.
                     type: string
@@ -4039,6 +4088,25 @@ components:
                         - object
                         - "null"
             type: object
+        updateCertificateRequest:
+            properties:
+                key_types:
+                    description: |-
+                        Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,
+                        `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that
+                        don't support ECDSA can't connect. Null or an empty list goes back to the defaults,
+                        `ecdsa-p256` and `rsa-2048`. Required. Certificates with the new key types are requested
+                        right away and the current ones keep serving until those are issued; a type left out
+                        isn't renewed, and its current certificate is served until it expires.
+                    items:
+                        enum:
+                            - ecdsa-p256
+                            - ecdsa-p384
+                            - rsa-2048
+                            - rsa-3072
+                        type: string
+                    type: array
+            type: object
         updateMetadataRequest:
             properties:
                 machine_version:
@@ -4286,6 +4354,51 @@ paths:
             summary: Get certificate details
             tags:
                 - TLS Certificates
+        patch:
+            operationId: App_Certificates_update
+            parameters:
+                - description: Fly App Name
+                  in: path
+                  name: app_name
+                  required: true
+                  schema:
+                    type: string
+                - description: Certificate Hostname
+                  in: path
+                  name: hostname
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/updateCertificateRequest'
+                description: Certificate settings
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CertificateDetail'
+                    description: OK
+                "404":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Not Found
+                "422":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Unprocessable Entity
+            summary: Update certificate settings
+            tags:
+                - TLS Certificates
+            x-codegen-request-body-name: request
     /v1/apps/{app_name}/certificates/{hostname}/acme:
         delete:
             operationId: App_Certificates_acme_delete
@@ -6418,6 +6531,52 @@ paths:
                                 $ref: '#/components/schemas/ErrorResponse'
                     description: Bad Request
             summary: Create or update Secret
+            tags:
+                - Secrets
+            x-codegen-request-body-name: request
+    /v1/apps/{app_name}/secrets/{secret_name}/create:
+        post:
+            operationId: Secret_create_only
+            parameters:
+                - description: Fly App Name
+                  in: path
+                  name: app_name
+                  required: true
+                  schema:
+                    type: string
+                - description: App secret name
+                  in: path
+                  name: secret_name
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SetAppSecretRequest'
+                description: New app secret with a non-empty value
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SetAppSecretResponse'
+                    description: Created
+                "400":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Bad Request
+                "409":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Conflict
+            summary: Create a secret without replacing an existing value
             tags:
                 - Secrets
             x-codegen-request-body-name: request

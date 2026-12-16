@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetAppCertificateResult:
-    def __init__(__self__, acme_requested=None, certificates=None, configured=None, dns_provider=None, dns_requirements=None, hostname=None, rate_limited_until=None, status=None, validation=None, validation_errors=None):
+    def __init__(__self__, acme_requested=None, certificates=None, configured=None, dns_provider=None, dns_requirements=None, hostname=None, key_types=None, rate_limited_until=None, status=None, validation=None, validation_errors=None):
         if acme_requested and not isinstance(acme_requested, bool):
             raise TypeError("Expected argument 'acme_requested' to be a bool")
         pulumi.set(__self__, "acme_requested", acme_requested)
@@ -45,6 +45,9 @@ class GetAppCertificateResult:
         if hostname and not isinstance(hostname, str):
             raise TypeError("Expected argument 'hostname' to be a str")
         pulumi.set(__self__, "hostname", hostname)
+        if key_types and not isinstance(key_types, list):
+            raise TypeError("Expected argument 'key_types' to be a list")
+        pulumi.set(__self__, "key_types", key_types)
         if rate_limited_until and not isinstance(rate_limited_until, str):
             raise TypeError("Expected argument 'rate_limited_until' to be a str")
         pulumi.set(__self__, "rate_limited_until", rate_limited_until)
@@ -107,6 +110,15 @@ class GetAppCertificateResult:
         return pulumi.get(self, "hostname")
 
     @_builtins.property
+    @pulumi.getter(name="keyTypes")
+    def key_types(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+        `ecdsa-p256` and `rsa-2048` when none were.
+        """
+        return pulumi.get(self, "key_types")
+
+    @_builtins.property
     @pulumi.getter(name="rateLimitedUntil")
     def rate_limited_until(self) -> Optional[_builtins.str]:
         """
@@ -152,6 +164,7 @@ class AwaitableGetAppCertificateResult(GetAppCertificateResult):
             dns_provider=self.dns_provider,
             dns_requirements=self.dns_requirements,
             hostname=self.hostname,
+            key_types=self.key_types,
             rate_limited_until=self.rate_limited_until,
             status=self.status,
             validation=self.validation,
@@ -183,6 +196,7 @@ def get_app_certificate(app_name: Optional[_builtins.str] = None,
         dns_provider=pulumi.get(__ret__, 'dns_provider'),
         dns_requirements=pulumi.get(__ret__, 'dns_requirements'),
         hostname=pulumi.get(__ret__, 'hostname'),
+        key_types=pulumi.get(__ret__, 'key_types'),
         rate_limited_until=pulumi.get(__ret__, 'rate_limited_until'),
         status=pulumi.get(__ret__, 'status'),
         validation=pulumi.get(__ret__, 'validation'),
@@ -211,6 +225,7 @@ def get_app_certificate_output(app_name: pulumi.Input[Optional[_builtins.str]] =
         dns_provider=pulumi.get(__response__, 'dns_provider'),
         dns_requirements=pulumi.get(__response__, 'dns_requirements'),
         hostname=pulumi.get(__response__, 'hostname'),
+        key_types=pulumi.get(__response__, 'key_types'),
         rate_limited_until=pulumi.get(__response__, 'rate_limited_until'),
         status=pulumi.get(__response__, 'status'),
         validation=pulumi.get(__response__, 'validation'),

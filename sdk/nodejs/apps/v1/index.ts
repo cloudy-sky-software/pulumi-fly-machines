@@ -25,15 +25,59 @@ export type AppCertificatesCustom = import("./appCertificatesCustom").AppCertifi
 export const AppCertificatesCustom: typeof import("./appCertificatesCustom").AppCertificatesCustom = null as any;
 utilities.lazyLoad(exports, ["AppCertificatesCustom"], () => require("./appCertificatesCustom"));
 
-export { AppDeployTokenArgs } from "./appDeployToken";
-export type AppDeployToken = import("./appDeployToken").AppDeployToken;
-export const AppDeployToken: typeof import("./appDeployToken").AppDeployToken = null as any;
-utilities.lazyLoad(exports, ["AppDeployToken"], () => require("./appDeployToken"));
-
 export { AppIPAssignmentArgs } from "./appIPAssignment";
 export type AppIPAssignment = import("./appIPAssignment").AppIPAssignment;
 export const AppIPAssignment: typeof import("./appIPAssignment").AppIPAssignment = null as any;
 utilities.lazyLoad(exports, ["AppIPAssignment"], () => require("./appIPAssignment"));
+
+export { ExecuteAppDeployTokenArgs, ExecuteAppDeployTokenResult, ExecuteAppDeployTokenOutputArgs } from "./executeAppDeployToken";
+export const executeAppDeployToken: typeof import("./executeAppDeployToken").executeAppDeployToken = null as any;
+export const executeAppDeployTokenOutput: typeof import("./executeAppDeployToken").executeAppDeployTokenOutput = null as any;
+utilities.lazyLoad(exports, ["executeAppDeployToken","executeAppDeployTokenOutput"], () => require("./executeAppDeployToken"));
+
+export { ExecuteMachinesCordonArgs, ExecuteMachinesCordonResult, ExecuteMachinesCordonOutputArgs } from "./executeMachinesCordon";
+export const executeMachinesCordon: typeof import("./executeMachinesCordon").executeMachinesCordon = null as any;
+export const executeMachinesCordonOutput: typeof import("./executeMachinesCordon").executeMachinesCordonOutput = null as any;
+utilities.lazyLoad(exports, ["executeMachinesCordon","executeMachinesCordonOutput"], () => require("./executeMachinesCordon"));
+
+export { ExecuteMachinesExecArgs, ExecuteMachinesExecResult, ExecuteMachinesExecOutputArgs } from "./executeMachinesExec";
+export const executeMachinesExec: typeof import("./executeMachinesExec").executeMachinesExec = null as any;
+export const executeMachinesExecOutput: typeof import("./executeMachinesExec").executeMachinesExecOutput = null as any;
+utilities.lazyLoad(exports, ["executeMachinesExec","executeMachinesExecOutput"], () => require("./executeMachinesExec"));
+
+export { ExecuteMachinesReleaseLeaseArgs } from "./executeMachinesReleaseLease";
+export const executeMachinesReleaseLease: typeof import("./executeMachinesReleaseLease").executeMachinesReleaseLease = null as any;
+utilities.lazyLoad(exports, ["executeMachinesReleaseLease"], () => require("./executeMachinesReleaseLease"));
+
+export { ExecuteSecretOnlyArgs, ExecuteSecretOnlyResult, ExecuteSecretOnlyOutputArgs } from "./executeSecretOnly";
+export const executeSecretOnly: typeof import("./executeSecretOnly").executeSecretOnly = null as any;
+export const executeSecretOnlyOutput: typeof import("./executeSecretOnly").executeSecretOnlyOutput = null as any;
+utilities.lazyLoad(exports, ["executeSecretOnly","executeSecretOnlyOutput"], () => require("./executeSecretOnly"));
+
+export { ExecuteSecretkeyDecryptArgs, ExecuteSecretkeyDecryptResult, ExecuteSecretkeyDecryptOutputArgs } from "./executeSecretkeyDecrypt";
+export const executeSecretkeyDecrypt: typeof import("./executeSecretkeyDecrypt").executeSecretkeyDecrypt = null as any;
+export const executeSecretkeyDecryptOutput: typeof import("./executeSecretkeyDecrypt").executeSecretkeyDecryptOutput = null as any;
+utilities.lazyLoad(exports, ["executeSecretkeyDecrypt","executeSecretkeyDecryptOutput"], () => require("./executeSecretkeyDecrypt"));
+
+export { ExecuteSecretkeyEncryptArgs, ExecuteSecretkeyEncryptResult, ExecuteSecretkeyEncryptOutputArgs } from "./executeSecretkeyEncrypt";
+export const executeSecretkeyEncrypt: typeof import("./executeSecretkeyEncrypt").executeSecretkeyEncrypt = null as any;
+export const executeSecretkeyEncryptOutput: typeof import("./executeSecretkeyEncrypt").executeSecretkeyEncryptOutput = null as any;
+utilities.lazyLoad(exports, ["executeSecretkeyEncrypt","executeSecretkeyEncryptOutput"], () => require("./executeSecretkeyEncrypt"));
+
+export { ExecuteSecretkeyGenerateArgs, ExecuteSecretkeyGenerateResult, ExecuteSecretkeyGenerateOutputArgs } from "./executeSecretkeyGenerate";
+export const executeSecretkeyGenerate: typeof import("./executeSecretkeyGenerate").executeSecretkeyGenerate = null as any;
+export const executeSecretkeyGenerateOutput: typeof import("./executeSecretkeyGenerate").executeSecretkeyGenerateOutput = null as any;
+utilities.lazyLoad(exports, ["executeSecretkeyGenerate","executeSecretkeyGenerateOutput"], () => require("./executeSecretkeyGenerate"));
+
+export { ExecuteSecretkeySignArgs, ExecuteSecretkeySignResult, ExecuteSecretkeySignOutputArgs } from "./executeSecretkeySign";
+export const executeSecretkeySign: typeof import("./executeSecretkeySign").executeSecretkeySign = null as any;
+export const executeSecretkeySignOutput: typeof import("./executeSecretkeySign").executeSecretkeySignOutput = null as any;
+utilities.lazyLoad(exports, ["executeSecretkeySign","executeSecretkeySignOutput"], () => require("./executeSecretkeySign"));
+
+export { ExecuteSecretkeyVerifyArgs, ExecuteSecretkeyVerifyResult, ExecuteSecretkeyVerifyOutputArgs } from "./executeSecretkeyVerify";
+export const executeSecretkeyVerify: typeof import("./executeSecretkeyVerify").executeSecretkeyVerify = null as any;
+export const executeSecretkeyVerifyOutput: typeof import("./executeSecretkeyVerify").executeSecretkeyVerifyOutput = null as any;
+utilities.lazyLoad(exports, ["executeSecretkeyVerify","executeSecretkeyVerifyOutput"], () => require("./executeSecretkeyVerify"));
 
 export { GetAppArgs, GetAppResult, GetAppOutputArgs } from "./getApp";
 export const getApp: typeof import("./getApp").getApp = null as any;
@@ -150,16 +194,6 @@ export type Machine = import("./machine").Machine;
 export const Machine: typeof import("./machine").Machine = null as any;
 utilities.lazyLoad(exports, ["Machine"], () => require("./machine"));
 
-export { MachinesCordonArgs } from "./machinesCordon";
-export type MachinesCordon = import("./machinesCordon").MachinesCordon;
-export const MachinesCordon: typeof import("./machinesCordon").MachinesCordon = null as any;
-utilities.lazyLoad(exports, ["MachinesCordon"], () => require("./machinesCordon"));
-
-export { MachinesExecArgs } from "./machinesExec";
-export type MachinesExec = import("./machinesExec").MachinesExec;
-export const MachinesExec: typeof import("./machinesExec").MachinesExec = null as any;
-utilities.lazyLoad(exports, ["MachinesExec"], () => require("./machinesExec"));
-
 export { MachinesLeaseArgs } from "./machinesLease";
 export type MachinesLease = import("./machinesLease").MachinesLease;
 export const MachinesLease: typeof import("./machinesLease").MachinesLease = null as any;
@@ -225,31 +259,6 @@ export type Secretkey = import("./secretkey").Secretkey;
 export const Secretkey: typeof import("./secretkey").Secretkey = null as any;
 utilities.lazyLoad(exports, ["Secretkey"], () => require("./secretkey"));
 
-export { SecretkeyDecryptArgs } from "./secretkeyDecrypt";
-export type SecretkeyDecrypt = import("./secretkeyDecrypt").SecretkeyDecrypt;
-export const SecretkeyDecrypt: typeof import("./secretkeyDecrypt").SecretkeyDecrypt = null as any;
-utilities.lazyLoad(exports, ["SecretkeyDecrypt"], () => require("./secretkeyDecrypt"));
-
-export { SecretkeyEncryptArgs } from "./secretkeyEncrypt";
-export type SecretkeyEncrypt = import("./secretkeyEncrypt").SecretkeyEncrypt;
-export const SecretkeyEncrypt: typeof import("./secretkeyEncrypt").SecretkeyEncrypt = null as any;
-utilities.lazyLoad(exports, ["SecretkeyEncrypt"], () => require("./secretkeyEncrypt"));
-
-export { SecretkeyGenerateArgs } from "./secretkeyGenerate";
-export type SecretkeyGenerate = import("./secretkeyGenerate").SecretkeyGenerate;
-export const SecretkeyGenerate: typeof import("./secretkeyGenerate").SecretkeyGenerate = null as any;
-utilities.lazyLoad(exports, ["SecretkeyGenerate"], () => require("./secretkeyGenerate"));
-
-export { SecretkeySignArgs } from "./secretkeySign";
-export type SecretkeySign = import("./secretkeySign").SecretkeySign;
-export const SecretkeySign: typeof import("./secretkeySign").SecretkeySign = null as any;
-utilities.lazyLoad(exports, ["SecretkeySign"], () => require("./secretkeySign"));
-
-export { SecretkeyVerifyArgs } from "./secretkeyVerify";
-export type SecretkeyVerify = import("./secretkeyVerify").SecretkeyVerify;
-export const SecretkeyVerify: typeof import("./secretkeyVerify").SecretkeyVerify = null as any;
-utilities.lazyLoad(exports, ["SecretkeyVerify"], () => require("./secretkeyVerify"));
-
 export { SecretsArgs } from "./secrets";
 export type Secrets = import("./secrets").Secrets;
 export const Secrets: typeof import("./secrets").Secrets = null as any;
@@ -286,16 +295,10 @@ const _module = {
                 return new AppCertificatesCheck(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:AppCertificatesCustom":
                 return new AppCertificatesCustom(name, <any>undefined, { urn })
-            case "fly-machines:apps/v1:AppDeployToken":
-                return new AppDeployToken(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:AppIPAssignment":
                 return new AppIPAssignment(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:Machine":
                 return new Machine(name, <any>undefined, { urn })
-            case "fly-machines:apps/v1:MachinesCordon":
-                return new MachinesCordon(name, <any>undefined, { urn })
-            case "fly-machines:apps/v1:MachinesExec":
-                return new MachinesExec(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:MachinesLease":
                 return new MachinesLease(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:MachinesMemoryLimit":
@@ -322,16 +325,6 @@ const _module = {
                 return new Secret(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:Secretkey":
                 return new Secretkey(name, <any>undefined, { urn })
-            case "fly-machines:apps/v1:SecretkeyDecrypt":
-                return new SecretkeyDecrypt(name, <any>undefined, { urn })
-            case "fly-machines:apps/v1:SecretkeyEncrypt":
-                return new SecretkeyEncrypt(name, <any>undefined, { urn })
-            case "fly-machines:apps/v1:SecretkeyGenerate":
-                return new SecretkeyGenerate(name, <any>undefined, { urn })
-            case "fly-machines:apps/v1:SecretkeySign":
-                return new SecretkeySign(name, <any>undefined, { urn })
-            case "fly-machines:apps/v1:SecretkeyVerify":
-                return new SecretkeyVerify(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:Secrets":
                 return new Secrets(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:Volume":

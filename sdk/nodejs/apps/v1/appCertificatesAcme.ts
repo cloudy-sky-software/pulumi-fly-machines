@@ -69,6 +69,11 @@ export class AppCertificatesAcme extends pulumi.CustomResource {
      */
     declare public readonly hostname: pulumi.Output<string | undefined>;
     /**
+     * Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+     * `ecdsa-p256` and `rsa-2048` when none were.
+     */
+    declare public readonly keyTypes: pulumi.Output<string[] | undefined>;
+    /**
      * Query params to send with the API requests for this resource.
      */
     declare public readonly queryParams: pulumi.Output<outputs.apps.v1.AppCertificatesAcmeQueryParams | undefined>;
@@ -103,6 +108,7 @@ export class AppCertificatesAcme extends pulumi.CustomResource {
         if (!opts.id) {
             resourceInputs["appName"] = args?.appName;
             resourceInputs["hostname"] = args?.hostname;
+            resourceInputs["keyTypes"] = args?.keyTypes;
             resourceInputs["queryParams"] = args?.queryParams;
             resourceInputs["acmeRequested"] = undefined /*out*/;
             resourceInputs["certificates"] = undefined /*out*/;
@@ -120,6 +126,7 @@ export class AppCertificatesAcme extends pulumi.CustomResource {
             resourceInputs["dnsProvider"] = undefined /*out*/;
             resourceInputs["dnsRequirements"] = undefined /*out*/;
             resourceInputs["hostname"] = undefined /*out*/;
+            resourceInputs["keyTypes"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["rateLimitedUntil"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
@@ -144,6 +151,12 @@ export interface AppCertificatesAcmeArgs {
      * Required. Hostnames under `fly.dev` are not allowed.
      */
     hostname?: pulumi.Input<string | undefined>;
+    /**
+     * Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,
+     * `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that
+     * don't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`.
+     */
+    keyTypes?: pulumi.Input<pulumi.Input<enums.apps.v1.KeyTypesItem>[] | undefined>;
     /**
      * Query params to send with the API requests for this resource.
      */

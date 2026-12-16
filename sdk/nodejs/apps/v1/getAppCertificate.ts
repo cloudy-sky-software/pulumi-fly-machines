@@ -57,6 +57,11 @@ export interface GetAppCertificateResult {
      */
     readonly hostname?: string;
     /**
+     * Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+     * `ecdsa-p256` and `rsa-2048` when none were.
+     */
+    readonly keyTypes?: string[];
+    /**
      * If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends.
      */
     readonly rateLimitedUntil?: string;

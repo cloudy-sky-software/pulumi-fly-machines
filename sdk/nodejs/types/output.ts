@@ -405,6 +405,11 @@ export namespace apps {
              */
             hostname?: string;
             /**
+             * Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+             * `ecdsa-p256` and `rsa-2048` when none were.
+             */
+            keyTypes?: string[];
+            /**
              * Whether the `_fly-ownership` TXT record is set up.
              */
             ownershipTxtConfigured?: boolean;
@@ -1844,6 +1849,10 @@ export namespace apps {
              */
             expiresAt?: string;
             /**
+             * Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
+             */
+            keyType?: enums.apps.v1.IssuedCertificateKeyType;
+            /**
              * Key type of the certificate.
              */
             type?: enums.apps.v1.IssuedCertificateType;
@@ -2950,6 +2959,26 @@ export namespace apps {
              * When the key last changed.
              */
             updatedAt?: string;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface SecretOnlyCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecretOnlyQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.apps.v1.SecretOnlyCreateQueryParams;
         }
 
         /**
@@ -4882,7 +4911,7 @@ export namespace tokens {
         /**
          * Query params for the API request.
          */
-        export interface TokensRequestKmCreateQueryParams {
+        export interface TokensRequestKmsCreateQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -4892,11 +4921,11 @@ export namespace tokens {
         /**
          * Query params for each of the operations of the resource.
          */
-        export interface TokensRequestKmQueryParams {
+        export interface TokensRequestKmsQueryParams {
             /**
              * Query params for the create operation.
              */
-            create?: outputs.tokens.v1.TokensRequestKmCreateQueryParams;
+            create?: outputs.tokens.v1.TokensRequestKmsCreateQueryParams;
         }
 
         /**
