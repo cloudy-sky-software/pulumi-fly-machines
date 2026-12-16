@@ -4911,7 +4911,7 @@ export namespace tokens {
         /**
          * Query params for the API request.
          */
-        export interface TokensRequestKmCreateQueryParams {
+        export interface TokensRequestKmsCreateQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -4921,11 +4921,11 @@ export namespace tokens {
         /**
          * Query params for each of the operations of the resource.
          */
-        export interface TokensRequestKmQueryParams {
+        export interface TokensRequestKmsQueryParams {
             /**
              * Query params for the create operation.
              */
-            create?: outputs.tokens.v1.TokensRequestKmCreateQueryParams;
+            create?: outputs.tokens.v1.TokensRequestKmsCreateQueryParams;
         }
 
         /**

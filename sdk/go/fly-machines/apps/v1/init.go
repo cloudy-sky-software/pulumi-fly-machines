@@ -29,16 +29,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AppCertificatesCheck{}
 	case "fly-machines:apps/v1:AppCertificatesCustom":
 		r = &AppCertificatesCustom{}
-	case "fly-machines:apps/v1:AppDeployToken":
-		r = &AppDeployToken{}
 	case "fly-machines:apps/v1:AppIPAssignment":
 		r = &AppIPAssignment{}
 	case "fly-machines:apps/v1:Machine":
 		r = &Machine{}
-	case "fly-machines:apps/v1:MachinesCordon":
-		r = &MachinesCordon{}
-	case "fly-machines:apps/v1:MachinesExec":
-		r = &MachinesExec{}
 	case "fly-machines:apps/v1:MachinesLease":
 		r = &MachinesLease{}
 	case "fly-machines:apps/v1:MachinesMemoryLimit":
@@ -63,20 +57,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &MachinesUncordon{}
 	case "fly-machines:apps/v1:Secret":
 		r = &Secret{}
-	case "fly-machines:apps/v1:SecretOnly":
-		r = &SecretOnly{}
 	case "fly-machines:apps/v1:Secretkey":
 		r = &Secretkey{}
-	case "fly-machines:apps/v1:SecretkeyDecrypt":
-		r = &SecretkeyDecrypt{}
-	case "fly-machines:apps/v1:SecretkeyEncrypt":
-		r = &SecretkeyEncrypt{}
-	case "fly-machines:apps/v1:SecretkeyGenerate":
-		r = &SecretkeyGenerate{}
-	case "fly-machines:apps/v1:SecretkeySign":
-		r = &SecretkeySign{}
-	case "fly-machines:apps/v1:SecretkeyVerify":
-		r = &SecretkeyVerify{}
 	case "fly-machines:apps/v1:Secrets":
 		r = &Secrets{}
 	case "fly-machines:apps/v1:Volume":

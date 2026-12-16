@@ -690,23 +690,6 @@ class AppDeployTokenCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in AppDeployTokenCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        AppDeployTokenCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        AppDeployTokenCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -8106,23 +8089,6 @@ class MachinesCordonCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MachinesCordonCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MachinesCordonCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MachinesCordonCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -8171,23 +8137,6 @@ class MachinesExecCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MachinesExecCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MachinesExecCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MachinesExecCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -9630,23 +9579,6 @@ class SecretOnlyCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SecretOnlyCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SecretOnlyCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SecretOnlyCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -9853,25 +9785,6 @@ class SecretkeyDecryptCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-        elif key == "minVersion":
-            suggest = "min_version"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SecretkeyDecryptCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SecretkeyDecryptCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SecretkeyDecryptCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
                  min_version: Optional[_builtins.str] = None):
@@ -9973,25 +9886,6 @@ class SecretkeyEncryptCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-        elif key == "minVersion":
-            suggest = "min_version"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SecretkeyEncryptCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SecretkeyEncryptCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SecretkeyEncryptCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
                  min_version: Optional[_builtins.str] = None):
@@ -10052,23 +9946,6 @@ class SecretkeyGenerateCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SecretkeyGenerateCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SecretkeyGenerateCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SecretkeyGenerateCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
@@ -10220,25 +10097,6 @@ class SecretkeySignCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-        elif key == "minVersion":
-            suggest = "min_version"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SecretkeySignCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SecretkeySignCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SecretkeySignCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
                  min_version: Optional[_builtins.str] = None):
@@ -10299,25 +10157,6 @@ class SecretkeyVerifyCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-        elif key == "minVersion":
-            suggest = "min_version"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in SecretkeyVerifyCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        SecretkeyVerifyCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        SecretkeyVerifyCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None,
                  min_version: Optional[_builtins.str] = None):

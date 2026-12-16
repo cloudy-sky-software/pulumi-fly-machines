@@ -36,10 +36,10 @@ __all__ = [
     'AppCreateQueryParamsArgsDict',
     'AppDeleteQueryParamsArgs',
     'AppDeleteQueryParamsArgsDict',
-    'AppDeployTokenCreateQueryParamsArgs',
-    'AppDeployTokenCreateQueryParamsArgsDict',
-    'AppDeployTokenQueryParamsArgs',
-    'AppDeployTokenQueryParamsArgsDict',
+    'AppDeployTokenCreateQueryParams',
+    'AppDeployTokenCreateQueryParamsDict',
+    'AppDeployTokenQueryParams',
+    'AppDeployTokenQueryParamsDict',
     'AppIPAssignmentCreateQueryParamsArgs',
     'AppIPAssignmentCreateQueryParamsArgsDict',
     'AppIPAssignmentDeleteQueryParamsArgs',
@@ -178,14 +178,14 @@ __all__ = [
     'MachineQueryParamsArgsDict',
     'MachineReadQueryParamsArgs',
     'MachineReadQueryParamsArgsDict',
-    'MachinesCordonCreateQueryParamsArgs',
-    'MachinesCordonCreateQueryParamsArgsDict',
-    'MachinesCordonQueryParamsArgs',
-    'MachinesCordonQueryParamsArgsDict',
-    'MachinesExecCreateQueryParamsArgs',
-    'MachinesExecCreateQueryParamsArgsDict',
-    'MachinesExecQueryParamsArgs',
-    'MachinesExecQueryParamsArgsDict',
+    'MachinesCordonCreateQueryParams',
+    'MachinesCordonCreateQueryParamsDict',
+    'MachinesCordonQueryParams',
+    'MachinesCordonQueryParamsDict',
+    'MachinesExecCreateQueryParams',
+    'MachinesExecCreateQueryParamsDict',
+    'MachinesExecQueryParams',
+    'MachinesExecQueryParamsDict',
     'MachinesFlyMachineServiceConcurrencyArgs',
     'MachinesFlyMachineServiceConcurrencyArgsDict',
     'MachinesLeaseCreateQueryParamsArgs',
@@ -248,42 +248,42 @@ __all__ = [
     'SecretCreateQueryParamsArgsDict',
     'SecretDeleteQueryParamsArgs',
     'SecretDeleteQueryParamsArgsDict',
-    'SecretOnlyCreateQueryParamsArgs',
-    'SecretOnlyCreateQueryParamsArgsDict',
-    'SecretOnlyQueryParamsArgs',
-    'SecretOnlyQueryParamsArgsDict',
+    'SecretOnlyCreateQueryParams',
+    'SecretOnlyCreateQueryParamsDict',
+    'SecretOnlyQueryParams',
+    'SecretOnlyQueryParamsDict',
     'SecretQueryParamsArgs',
     'SecretQueryParamsArgsDict',
     'SecretReadQueryParamsArgs',
     'SecretReadQueryParamsArgsDict',
     'SecretkeyCreateQueryParamsArgs',
     'SecretkeyCreateQueryParamsArgsDict',
-    'SecretkeyDecryptCreateQueryParamsArgs',
-    'SecretkeyDecryptCreateQueryParamsArgsDict',
-    'SecretkeyDecryptQueryParamsArgs',
-    'SecretkeyDecryptQueryParamsArgsDict',
+    'SecretkeyDecryptCreateQueryParams',
+    'SecretkeyDecryptCreateQueryParamsDict',
+    'SecretkeyDecryptQueryParams',
+    'SecretkeyDecryptQueryParamsDict',
     'SecretkeyDeleteQueryParamsArgs',
     'SecretkeyDeleteQueryParamsArgsDict',
-    'SecretkeyEncryptCreateQueryParamsArgs',
-    'SecretkeyEncryptCreateQueryParamsArgsDict',
-    'SecretkeyEncryptQueryParamsArgs',
-    'SecretkeyEncryptQueryParamsArgsDict',
-    'SecretkeyGenerateCreateQueryParamsArgs',
-    'SecretkeyGenerateCreateQueryParamsArgsDict',
-    'SecretkeyGenerateQueryParamsArgs',
-    'SecretkeyGenerateQueryParamsArgsDict',
+    'SecretkeyEncryptCreateQueryParams',
+    'SecretkeyEncryptCreateQueryParamsDict',
+    'SecretkeyEncryptQueryParams',
+    'SecretkeyEncryptQueryParamsDict',
+    'SecretkeyGenerateCreateQueryParams',
+    'SecretkeyGenerateCreateQueryParamsDict',
+    'SecretkeyGenerateQueryParams',
+    'SecretkeyGenerateQueryParamsDict',
     'SecretkeyQueryParamsArgs',
     'SecretkeyQueryParamsArgsDict',
     'SecretkeyReadQueryParamsArgs',
     'SecretkeyReadQueryParamsArgsDict',
-    'SecretkeySignCreateQueryParamsArgs',
-    'SecretkeySignCreateQueryParamsArgsDict',
-    'SecretkeySignQueryParamsArgs',
-    'SecretkeySignQueryParamsArgsDict',
-    'SecretkeyVerifyCreateQueryParamsArgs',
-    'SecretkeyVerifyCreateQueryParamsArgsDict',
-    'SecretkeyVerifyQueryParamsArgs',
-    'SecretkeyVerifyQueryParamsArgsDict',
+    'SecretkeySignCreateQueryParams',
+    'SecretkeySignCreateQueryParamsDict',
+    'SecretkeySignQueryParams',
+    'SecretkeySignQueryParamsDict',
+    'SecretkeyVerifyCreateQueryParams',
+    'SecretkeyVerifyCreateQueryParamsDict',
+    'SecretkeyVerifyQueryParams',
+    'SecretkeyVerifyQueryParamsDict',
     'SecretsCreateQueryParamsArgs',
     'SecretsCreateQueryParamsArgsDict',
     'SecretsQueryParamsArgs',
@@ -692,71 +692,71 @@ class AppDeleteQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class AppDeployTokenCreateQueryParamsArgsDict(TypedDict):
+class AppDeployTokenCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class AppDeployTokenCreateQueryParamsArgs:
+class AppDeployTokenCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class AppDeployTokenQueryParamsArgsDict(TypedDict):
+class AppDeployTokenQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['AppDeployTokenCreateQueryParamsArgsDict']]]
+    create: NotRequired['AppDeployTokenCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class AppDeployTokenQueryParamsArgs:
+class AppDeployTokenQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['AppDeployTokenCreateQueryParamsArgs']] = None):
+                 create: Optional['AppDeployTokenCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['AppDeployTokenCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'AppDeployTokenCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['AppDeployTokenCreateQueryParamsArgs']]:
+    def create(self) -> Optional['AppDeployTokenCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['AppDeployTokenCreateQueryParamsArgs']]):
+    def create(self, value: Optional['AppDeployTokenCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -7498,139 +7498,139 @@ class MachineReadQueryParamsArgs:
         pulumi.set(self, "version", value)
 
 
-class MachinesCordonCreateQueryParamsArgsDict(TypedDict):
+class MachinesCordonCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class MachinesCordonCreateQueryParamsArgs:
+class MachinesCordonCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class MachinesCordonQueryParamsArgsDict(TypedDict):
+class MachinesCordonQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['MachinesCordonCreateQueryParamsArgsDict']]]
+    create: NotRequired['MachinesCordonCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class MachinesCordonQueryParamsArgs:
+class MachinesCordonQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['MachinesCordonCreateQueryParamsArgs']] = None):
+                 create: Optional['MachinesCordonCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['MachinesCordonCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'MachinesCordonCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['MachinesCordonCreateQueryParamsArgs']]:
+    def create(self) -> Optional['MachinesCordonCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['MachinesCordonCreateQueryParamsArgs']]):
+    def create(self, value: Optional['MachinesCordonCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class MachinesExecCreateQueryParamsArgsDict(TypedDict):
+class MachinesExecCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class MachinesExecCreateQueryParamsArgs:
+class MachinesExecCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class MachinesExecQueryParamsArgsDict(TypedDict):
+class MachinesExecQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['MachinesExecCreateQueryParamsArgsDict']]]
+    create: NotRequired['MachinesExecCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class MachinesExecQueryParamsArgs:
+class MachinesExecQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['MachinesExecCreateQueryParamsArgs']] = None):
+                 create: Optional['MachinesExecCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['MachinesExecCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'MachinesExecCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['MachinesExecCreateQueryParamsArgs']]:
+    def create(self) -> Optional['MachinesExecCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['MachinesExecCreateQueryParamsArgs']]):
+    def create(self, value: Optional['MachinesExecCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -8914,71 +8914,71 @@ class SecretDeleteQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class SecretOnlyCreateQueryParamsArgsDict(TypedDict):
+class SecretOnlyCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class SecretOnlyCreateQueryParamsArgs:
+class SecretOnlyCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class SecretOnlyQueryParamsArgsDict(TypedDict):
+class SecretOnlyQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['SecretOnlyCreateQueryParamsArgsDict']]]
+    create: NotRequired['SecretOnlyCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class SecretOnlyQueryParamsArgs:
+class SecretOnlyQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['SecretOnlyCreateQueryParamsArgs']] = None):
+                 create: Optional['SecretOnlyCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['SecretOnlyCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'SecretOnlyCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['SecretOnlyCreateQueryParamsArgs']]:
+    def create(self) -> Optional['SecretOnlyCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['SecretOnlyCreateQueryParamsArgs']]):
+    def create(self, value: Optional['SecretOnlyCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -9164,29 +9164,29 @@ class SecretkeyCreateQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class SecretkeyDecryptCreateQueryParamsArgsDict(TypedDict):
+class SecretkeyDecryptCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    min_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    min_version: NotRequired[_builtins.str]
     """
     Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
     """
 
 @pulumi.input_type
-class SecretkeyDecryptCreateQueryParamsArgs:
+class SecretkeyDecryptCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 min_version: pulumi.Input[Optional[_builtins.str]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 min_version: Optional[_builtins.str] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param pulumi.Input[_builtins.str] min_version: Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.str min_version: Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9195,60 +9195,60 @@ class SecretkeyDecryptCreateQueryParamsArgs:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="minVersion")
-    def min_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def min_version(self) -> Optional[_builtins.str]:
         """
         Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
         """
         return pulumi.get(self, "min_version")
 
     @min_version.setter
-    def min_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def min_version(self, value: Optional[_builtins.str]):
         pulumi.set(self, "min_version", value)
 
 
-class SecretkeyDecryptQueryParamsArgsDict(TypedDict):
+class SecretkeyDecryptQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['SecretkeyDecryptCreateQueryParamsArgsDict']]]
+    create: NotRequired['SecretkeyDecryptCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class SecretkeyDecryptQueryParamsArgs:
+class SecretkeyDecryptQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['SecretkeyDecryptCreateQueryParamsArgs']] = None):
+                 create: Optional['SecretkeyDecryptCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['SecretkeyDecryptCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'SecretkeyDecryptCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['SecretkeyDecryptCreateQueryParamsArgs']]:
+    def create(self) -> Optional['SecretkeyDecryptCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['SecretkeyDecryptCreateQueryParamsArgs']]):
+    def create(self, value: Optional['SecretkeyDecryptCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -9286,29 +9286,29 @@ class SecretkeyDeleteQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class SecretkeyEncryptCreateQueryParamsArgsDict(TypedDict):
+class SecretkeyEncryptCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    min_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    min_version: NotRequired[_builtins.str]
     """
     Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
     """
 
 @pulumi.input_type
-class SecretkeyEncryptCreateQueryParamsArgs:
+class SecretkeyEncryptCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 min_version: pulumi.Input[Optional[_builtins.str]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 min_version: Optional[_builtins.str] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param pulumi.Input[_builtins.str] min_version: Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.str min_version: Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9317,128 +9317,128 @@ class SecretkeyEncryptCreateQueryParamsArgs:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="minVersion")
-    def min_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def min_version(self) -> Optional[_builtins.str]:
         """
         Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
         """
         return pulumi.get(self, "min_version")
 
     @min_version.setter
-    def min_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def min_version(self, value: Optional[_builtins.str]):
         pulumi.set(self, "min_version", value)
 
 
-class SecretkeyEncryptQueryParamsArgsDict(TypedDict):
+class SecretkeyEncryptQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['SecretkeyEncryptCreateQueryParamsArgsDict']]]
+    create: NotRequired['SecretkeyEncryptCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class SecretkeyEncryptQueryParamsArgs:
+class SecretkeyEncryptQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['SecretkeyEncryptCreateQueryParamsArgs']] = None):
+                 create: Optional['SecretkeyEncryptCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['SecretkeyEncryptCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'SecretkeyEncryptCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['SecretkeyEncryptCreateQueryParamsArgs']]:
+    def create(self) -> Optional['SecretkeyEncryptCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['SecretkeyEncryptCreateQueryParamsArgs']]):
+    def create(self, value: Optional['SecretkeyEncryptCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class SecretkeyGenerateCreateQueryParamsArgsDict(TypedDict):
+class SecretkeyGenerateCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
 
 @pulumi.input_type
-class SecretkeyGenerateCreateQueryParamsArgs:
+class SecretkeyGenerateCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
 
-class SecretkeyGenerateQueryParamsArgsDict(TypedDict):
+class SecretkeyGenerateQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['SecretkeyGenerateCreateQueryParamsArgsDict']]]
+    create: NotRequired['SecretkeyGenerateCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class SecretkeyGenerateQueryParamsArgs:
+class SecretkeyGenerateQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['SecretkeyGenerateCreateQueryParamsArgs']] = None):
+                 create: Optional['SecretkeyGenerateCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['SecretkeyGenerateCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'SecretkeyGenerateCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['SecretkeyGenerateCreateQueryParamsArgs']]:
+    def create(self) -> Optional['SecretkeyGenerateCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['SecretkeyGenerateCreateQueryParamsArgs']]):
+    def create(self, value: Optional['SecretkeyGenerateCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
@@ -9570,29 +9570,29 @@ class SecretkeyReadQueryParamsArgs:
         pulumi.set(self, "min_version", value)
 
 
-class SecretkeySignCreateQueryParamsArgsDict(TypedDict):
+class SecretkeySignCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    min_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    min_version: NotRequired[_builtins.str]
     """
     Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
     """
 
 @pulumi.input_type
-class SecretkeySignCreateQueryParamsArgs:
+class SecretkeySignCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 min_version: pulumi.Input[Optional[_builtins.str]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 min_version: Optional[_builtins.str] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param pulumi.Input[_builtins.str] min_version: Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.str min_version: Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9601,86 +9601,86 @@ class SecretkeySignCreateQueryParamsArgs:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="minVersion")
-    def min_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def min_version(self) -> Optional[_builtins.str]:
         """
         Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
         """
         return pulumi.get(self, "min_version")
 
     @min_version.setter
-    def min_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def min_version(self, value: Optional[_builtins.str]):
         pulumi.set(self, "min_version", value)
 
 
-class SecretkeySignQueryParamsArgsDict(TypedDict):
+class SecretkeySignQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['SecretkeySignCreateQueryParamsArgsDict']]]
+    create: NotRequired['SecretkeySignCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class SecretkeySignQueryParamsArgs:
+class SecretkeySignQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['SecretkeySignCreateQueryParamsArgs']] = None):
+                 create: Optional['SecretkeySignCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['SecretkeySignCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'SecretkeySignCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['SecretkeySignCreateQueryParamsArgs']]:
+    def create(self) -> Optional['SecretkeySignCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['SecretkeySignCreateQueryParamsArgs']]):
+    def create(self, value: Optional['SecretkeySignCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 
-class SecretkeyVerifyCreateQueryParamsArgsDict(TypedDict):
+class SecretkeyVerifyCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    additional_params: NotRequired[Mapping[str, _builtins.str]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    min_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    min_version: NotRequired[_builtins.str]
     """
     Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
     """
 
 @pulumi.input_type
-class SecretkeyVerifyCreateQueryParamsArgs:
+class SecretkeyVerifyCreateQueryParams:
     def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 min_version: pulumi.Input[Optional[_builtins.str]] = None):
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 min_version: Optional[_builtins.str] = None):
         """
         Query params for the API request.
 
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param pulumi.Input[_builtins.str] min_version: Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.str min_version: Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -9689,60 +9689,60 @@ class SecretkeyVerifyCreateQueryParamsArgs:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="minVersion")
-    def min_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def min_version(self) -> Optional[_builtins.str]:
         """
         Minimum secrets version to read, as returned by the endpoints that set or delete secrets. Use it to read your own writes.
         """
         return pulumi.get(self, "min_version")
 
     @min_version.setter
-    def min_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def min_version(self, value: Optional[_builtins.str]):
         pulumi.set(self, "min_version", value)
 
 
-class SecretkeyVerifyQueryParamsArgsDict(TypedDict):
+class SecretkeyVerifyQueryParamsDict(TypedDict):
     """
     Query params for each of the operations of the resource.
     """
-    create: NotRequired[pulumi.Input[Optional['SecretkeyVerifyCreateQueryParamsArgsDict']]]
+    create: NotRequired['SecretkeyVerifyCreateQueryParamsDict']
     """
     Query params for the create operation.
     """
 
 @pulumi.input_type
-class SecretkeyVerifyQueryParamsArgs:
+class SecretkeyVerifyQueryParams:
     def __init__(__self__, *,
-                 create: pulumi.Input[Optional['SecretkeyVerifyCreateQueryParamsArgs']] = None):
+                 create: Optional['SecretkeyVerifyCreateQueryParams'] = None):
         """
         Query params for each of the operations of the resource.
 
-        :param pulumi.Input['SecretkeyVerifyCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param 'SecretkeyVerifyCreateQueryParams' create: Query params for the create operation.
         """
         if create is not None:
             pulumi.set(__self__, "create", create)
 
     @_builtins.property
     @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['SecretkeyVerifyCreateQueryParamsArgs']]:
+    def create(self) -> Optional['SecretkeyVerifyCreateQueryParams']:
         """
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
 
     @create.setter
-    def create(self, value: pulumi.Input[Optional['SecretkeyVerifyCreateQueryParamsArgs']]):
+    def create(self, value: Optional['SecretkeyVerifyCreateQueryParams']):
         pulumi.set(self, "create", value)
 
 

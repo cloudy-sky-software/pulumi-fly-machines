@@ -7,6 +7,7 @@ from ... import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .execute_postgres_users_role import *
 from .get_postgres import *
 from .get_postgres_maintenance_window import *
 from .get_postgres_queries_active import *

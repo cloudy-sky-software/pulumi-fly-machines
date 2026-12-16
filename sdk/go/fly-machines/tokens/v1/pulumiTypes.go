@@ -1312,138 +1312,138 @@ func (o TokensAuthorizeQueryParamsPtrOutput) Create() TokensAuthorizeCreateQuery
 }
 
 // Query params for the API request.
-type TokensRequestKmCreateQueryParams struct {
+type TokensRequestKmsCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
 }
 
-// TokensRequestKmCreateQueryParamsInput is an input type that accepts TokensRequestKmCreateQueryParamsArgs and TokensRequestKmCreateQueryParamsOutput values.
-// You can construct a concrete instance of `TokensRequestKmCreateQueryParamsInput` via:
+// TokensRequestKmsCreateQueryParamsInput is an input type that accepts TokensRequestKmsCreateQueryParamsArgs and TokensRequestKmsCreateQueryParamsOutput values.
+// You can construct a concrete instance of `TokensRequestKmsCreateQueryParamsInput` via:
 //
-//	TokensRequestKmCreateQueryParamsArgs{...}
-type TokensRequestKmCreateQueryParamsInput interface {
+//	TokensRequestKmsCreateQueryParamsArgs{...}
+type TokensRequestKmsCreateQueryParamsInput interface {
 	pulumi.Input
 
-	ToTokensRequestKmCreateQueryParamsOutput() TokensRequestKmCreateQueryParamsOutput
-	ToTokensRequestKmCreateQueryParamsOutputWithContext(context.Context) TokensRequestKmCreateQueryParamsOutput
+	ToTokensRequestKmsCreateQueryParamsOutput() TokensRequestKmsCreateQueryParamsOutput
+	ToTokensRequestKmsCreateQueryParamsOutputWithContext(context.Context) TokensRequestKmsCreateQueryParamsOutput
 }
 
 // Query params for the API request.
-type TokensRequestKmCreateQueryParamsArgs struct {
+type TokensRequestKmsCreateQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
 }
 
-func (TokensRequestKmCreateQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*TokensRequestKmCreateQueryParams)(nil)).Elem()
+func (TokensRequestKmsCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TokensRequestKmsCreateQueryParams)(nil)).Elem()
 }
 
-func (i TokensRequestKmCreateQueryParamsArgs) ToTokensRequestKmCreateQueryParamsOutput() TokensRequestKmCreateQueryParamsOutput {
-	return i.ToTokensRequestKmCreateQueryParamsOutputWithContext(context.Background())
+func (i TokensRequestKmsCreateQueryParamsArgs) ToTokensRequestKmsCreateQueryParamsOutput() TokensRequestKmsCreateQueryParamsOutput {
+	return i.ToTokensRequestKmsCreateQueryParamsOutputWithContext(context.Background())
 }
 
-func (i TokensRequestKmCreateQueryParamsArgs) ToTokensRequestKmCreateQueryParamsOutputWithContext(ctx context.Context) TokensRequestKmCreateQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmCreateQueryParamsOutput)
+func (i TokensRequestKmsCreateQueryParamsArgs) ToTokensRequestKmsCreateQueryParamsOutputWithContext(ctx context.Context) TokensRequestKmsCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmsCreateQueryParamsOutput)
 }
 
-func (i TokensRequestKmCreateQueryParamsArgs) ToTokensRequestKmCreateQueryParamsPtrOutput() TokensRequestKmCreateQueryParamsPtrOutput {
-	return i.ToTokensRequestKmCreateQueryParamsPtrOutputWithContext(context.Background())
+func (i TokensRequestKmsCreateQueryParamsArgs) ToTokensRequestKmsCreateQueryParamsPtrOutput() TokensRequestKmsCreateQueryParamsPtrOutput {
+	return i.ToTokensRequestKmsCreateQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i TokensRequestKmCreateQueryParamsArgs) ToTokensRequestKmCreateQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmCreateQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmCreateQueryParamsOutput).ToTokensRequestKmCreateQueryParamsPtrOutputWithContext(ctx)
+func (i TokensRequestKmsCreateQueryParamsArgs) ToTokensRequestKmsCreateQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmsCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmsCreateQueryParamsOutput).ToTokensRequestKmsCreateQueryParamsPtrOutputWithContext(ctx)
 }
 
-// TokensRequestKmCreateQueryParamsPtrInput is an input type that accepts TokensRequestKmCreateQueryParamsArgs, TokensRequestKmCreateQueryParamsPtr and TokensRequestKmCreateQueryParamsPtrOutput values.
-// You can construct a concrete instance of `TokensRequestKmCreateQueryParamsPtrInput` via:
+// TokensRequestKmsCreateQueryParamsPtrInput is an input type that accepts TokensRequestKmsCreateQueryParamsArgs, TokensRequestKmsCreateQueryParamsPtr and TokensRequestKmsCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `TokensRequestKmsCreateQueryParamsPtrInput` via:
 //
-//	        TokensRequestKmCreateQueryParamsArgs{...}
+//	        TokensRequestKmsCreateQueryParamsArgs{...}
 //
 //	or:
 //
 //	        nil
-type TokensRequestKmCreateQueryParamsPtrInput interface {
+type TokensRequestKmsCreateQueryParamsPtrInput interface {
 	pulumi.Input
 
-	ToTokensRequestKmCreateQueryParamsPtrOutput() TokensRequestKmCreateQueryParamsPtrOutput
-	ToTokensRequestKmCreateQueryParamsPtrOutputWithContext(context.Context) TokensRequestKmCreateQueryParamsPtrOutput
+	ToTokensRequestKmsCreateQueryParamsPtrOutput() TokensRequestKmsCreateQueryParamsPtrOutput
+	ToTokensRequestKmsCreateQueryParamsPtrOutputWithContext(context.Context) TokensRequestKmsCreateQueryParamsPtrOutput
 }
 
-type tokensRequestKmCreateQueryParamsPtrType TokensRequestKmCreateQueryParamsArgs
+type tokensRequestKmsCreateQueryParamsPtrType TokensRequestKmsCreateQueryParamsArgs
 
-func TokensRequestKmCreateQueryParamsPtr(v *TokensRequestKmCreateQueryParamsArgs) TokensRequestKmCreateQueryParamsPtrInput {
-	return (*tokensRequestKmCreateQueryParamsPtrType)(v)
+func TokensRequestKmsCreateQueryParamsPtr(v *TokensRequestKmsCreateQueryParamsArgs) TokensRequestKmsCreateQueryParamsPtrInput {
+	return (*tokensRequestKmsCreateQueryParamsPtrType)(v)
 }
 
-func (*tokensRequestKmCreateQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**TokensRequestKmCreateQueryParams)(nil)).Elem()
+func (*tokensRequestKmsCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TokensRequestKmsCreateQueryParams)(nil)).Elem()
 }
 
-func (i *tokensRequestKmCreateQueryParamsPtrType) ToTokensRequestKmCreateQueryParamsPtrOutput() TokensRequestKmCreateQueryParamsPtrOutput {
-	return i.ToTokensRequestKmCreateQueryParamsPtrOutputWithContext(context.Background())
+func (i *tokensRequestKmsCreateQueryParamsPtrType) ToTokensRequestKmsCreateQueryParamsPtrOutput() TokensRequestKmsCreateQueryParamsPtrOutput {
+	return i.ToTokensRequestKmsCreateQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i *tokensRequestKmCreateQueryParamsPtrType) ToTokensRequestKmCreateQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmCreateQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmCreateQueryParamsPtrOutput)
+func (i *tokensRequestKmsCreateQueryParamsPtrType) ToTokensRequestKmsCreateQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmsCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmsCreateQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
-type TokensRequestKmCreateQueryParamsOutput struct{ *pulumi.OutputState }
+type TokensRequestKmsCreateQueryParamsOutput struct{ *pulumi.OutputState }
 
-func (TokensRequestKmCreateQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*TokensRequestKmCreateQueryParams)(nil)).Elem()
+func (TokensRequestKmsCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TokensRequestKmsCreateQueryParams)(nil)).Elem()
 }
 
-func (o TokensRequestKmCreateQueryParamsOutput) ToTokensRequestKmCreateQueryParamsOutput() TokensRequestKmCreateQueryParamsOutput {
+func (o TokensRequestKmsCreateQueryParamsOutput) ToTokensRequestKmsCreateQueryParamsOutput() TokensRequestKmsCreateQueryParamsOutput {
 	return o
 }
 
-func (o TokensRequestKmCreateQueryParamsOutput) ToTokensRequestKmCreateQueryParamsOutputWithContext(ctx context.Context) TokensRequestKmCreateQueryParamsOutput {
+func (o TokensRequestKmsCreateQueryParamsOutput) ToTokensRequestKmsCreateQueryParamsOutputWithContext(ctx context.Context) TokensRequestKmsCreateQueryParamsOutput {
 	return o
 }
 
-func (o TokensRequestKmCreateQueryParamsOutput) ToTokensRequestKmCreateQueryParamsPtrOutput() TokensRequestKmCreateQueryParamsPtrOutput {
-	return o.ToTokensRequestKmCreateQueryParamsPtrOutputWithContext(context.Background())
+func (o TokensRequestKmsCreateQueryParamsOutput) ToTokensRequestKmsCreateQueryParamsPtrOutput() TokensRequestKmsCreateQueryParamsPtrOutput {
+	return o.ToTokensRequestKmsCreateQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (o TokensRequestKmCreateQueryParamsOutput) ToTokensRequestKmCreateQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmCreateQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v TokensRequestKmCreateQueryParams) *TokensRequestKmCreateQueryParams {
+func (o TokensRequestKmsCreateQueryParamsOutput) ToTokensRequestKmsCreateQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmsCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TokensRequestKmsCreateQueryParams) *TokensRequestKmsCreateQueryParams {
 		return &v
-	}).(TokensRequestKmCreateQueryParamsPtrOutput)
+	}).(TokensRequestKmsCreateQueryParamsPtrOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o TokensRequestKmCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v TokensRequestKmCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+func (o TokensRequestKmsCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v TokensRequestKmsCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-type TokensRequestKmCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+type TokensRequestKmsCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
-func (TokensRequestKmCreateQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**TokensRequestKmCreateQueryParams)(nil)).Elem()
+func (TokensRequestKmsCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TokensRequestKmsCreateQueryParams)(nil)).Elem()
 }
 
-func (o TokensRequestKmCreateQueryParamsPtrOutput) ToTokensRequestKmCreateQueryParamsPtrOutput() TokensRequestKmCreateQueryParamsPtrOutput {
+func (o TokensRequestKmsCreateQueryParamsPtrOutput) ToTokensRequestKmsCreateQueryParamsPtrOutput() TokensRequestKmsCreateQueryParamsPtrOutput {
 	return o
 }
 
-func (o TokensRequestKmCreateQueryParamsPtrOutput) ToTokensRequestKmCreateQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmCreateQueryParamsPtrOutput {
+func (o TokensRequestKmsCreateQueryParamsPtrOutput) ToTokensRequestKmsCreateQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmsCreateQueryParamsPtrOutput {
 	return o
 }
 
-func (o TokensRequestKmCreateQueryParamsPtrOutput) Elem() TokensRequestKmCreateQueryParamsOutput {
-	return o.ApplyT(func(v *TokensRequestKmCreateQueryParams) TokensRequestKmCreateQueryParams {
+func (o TokensRequestKmsCreateQueryParamsPtrOutput) Elem() TokensRequestKmsCreateQueryParamsOutput {
+	return o.ApplyT(func(v *TokensRequestKmsCreateQueryParams) TokensRequestKmsCreateQueryParams {
 		if v != nil {
 			return *v
 		}
-		var ret TokensRequestKmCreateQueryParams
+		var ret TokensRequestKmsCreateQueryParams
 		return ret
-	}).(TokensRequestKmCreateQueryParamsOutput)
+	}).(TokensRequestKmsCreateQueryParamsOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o TokensRequestKmCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *TokensRequestKmCreateQueryParams) map[string]string {
+func (o TokensRequestKmsCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *TokensRequestKmsCreateQueryParams) map[string]string {
 		if v == nil {
 			return nil
 		}
@@ -1452,143 +1452,143 @@ func (o TokensRequestKmCreateQueryParamsPtrOutput) AdditionalParams() pulumi.Str
 }
 
 // Query params for each of the operations of the resource.
-type TokensRequestKmQueryParams struct {
+type TokensRequestKmsQueryParams struct {
 	// Query params for the create operation.
-	Create *TokensRequestKmCreateQueryParams `pulumi:"create"`
+	Create *TokensRequestKmsCreateQueryParams `pulumi:"create"`
 }
 
-// TokensRequestKmQueryParamsInput is an input type that accepts TokensRequestKmQueryParamsArgs and TokensRequestKmQueryParamsOutput values.
-// You can construct a concrete instance of `TokensRequestKmQueryParamsInput` via:
+// TokensRequestKmsQueryParamsInput is an input type that accepts TokensRequestKmsQueryParamsArgs and TokensRequestKmsQueryParamsOutput values.
+// You can construct a concrete instance of `TokensRequestKmsQueryParamsInput` via:
 //
-//	TokensRequestKmQueryParamsArgs{...}
-type TokensRequestKmQueryParamsInput interface {
+//	TokensRequestKmsQueryParamsArgs{...}
+type TokensRequestKmsQueryParamsInput interface {
 	pulumi.Input
 
-	ToTokensRequestKmQueryParamsOutput() TokensRequestKmQueryParamsOutput
-	ToTokensRequestKmQueryParamsOutputWithContext(context.Context) TokensRequestKmQueryParamsOutput
+	ToTokensRequestKmsQueryParamsOutput() TokensRequestKmsQueryParamsOutput
+	ToTokensRequestKmsQueryParamsOutputWithContext(context.Context) TokensRequestKmsQueryParamsOutput
 }
 
 // Query params for each of the operations of the resource.
-type TokensRequestKmQueryParamsArgs struct {
+type TokensRequestKmsQueryParamsArgs struct {
 	// Query params for the create operation.
-	Create TokensRequestKmCreateQueryParamsPtrInput `pulumi:"create"`
+	Create TokensRequestKmsCreateQueryParamsPtrInput `pulumi:"create"`
 }
 
-func (TokensRequestKmQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*TokensRequestKmQueryParams)(nil)).Elem()
+func (TokensRequestKmsQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TokensRequestKmsQueryParams)(nil)).Elem()
 }
 
-func (i TokensRequestKmQueryParamsArgs) ToTokensRequestKmQueryParamsOutput() TokensRequestKmQueryParamsOutput {
-	return i.ToTokensRequestKmQueryParamsOutputWithContext(context.Background())
+func (i TokensRequestKmsQueryParamsArgs) ToTokensRequestKmsQueryParamsOutput() TokensRequestKmsQueryParamsOutput {
+	return i.ToTokensRequestKmsQueryParamsOutputWithContext(context.Background())
 }
 
-func (i TokensRequestKmQueryParamsArgs) ToTokensRequestKmQueryParamsOutputWithContext(ctx context.Context) TokensRequestKmQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmQueryParamsOutput)
+func (i TokensRequestKmsQueryParamsArgs) ToTokensRequestKmsQueryParamsOutputWithContext(ctx context.Context) TokensRequestKmsQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmsQueryParamsOutput)
 }
 
-func (i TokensRequestKmQueryParamsArgs) ToTokensRequestKmQueryParamsPtrOutput() TokensRequestKmQueryParamsPtrOutput {
-	return i.ToTokensRequestKmQueryParamsPtrOutputWithContext(context.Background())
+func (i TokensRequestKmsQueryParamsArgs) ToTokensRequestKmsQueryParamsPtrOutput() TokensRequestKmsQueryParamsPtrOutput {
+	return i.ToTokensRequestKmsQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i TokensRequestKmQueryParamsArgs) ToTokensRequestKmQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmQueryParamsOutput).ToTokensRequestKmQueryParamsPtrOutputWithContext(ctx)
+func (i TokensRequestKmsQueryParamsArgs) ToTokensRequestKmsQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmsQueryParamsOutput).ToTokensRequestKmsQueryParamsPtrOutputWithContext(ctx)
 }
 
-// TokensRequestKmQueryParamsPtrInput is an input type that accepts TokensRequestKmQueryParamsArgs, TokensRequestKmQueryParamsPtr and TokensRequestKmQueryParamsPtrOutput values.
-// You can construct a concrete instance of `TokensRequestKmQueryParamsPtrInput` via:
+// TokensRequestKmsQueryParamsPtrInput is an input type that accepts TokensRequestKmsQueryParamsArgs, TokensRequestKmsQueryParamsPtr and TokensRequestKmsQueryParamsPtrOutput values.
+// You can construct a concrete instance of `TokensRequestKmsQueryParamsPtrInput` via:
 //
-//	        TokensRequestKmQueryParamsArgs{...}
+//	        TokensRequestKmsQueryParamsArgs{...}
 //
 //	or:
 //
 //	        nil
-type TokensRequestKmQueryParamsPtrInput interface {
+type TokensRequestKmsQueryParamsPtrInput interface {
 	pulumi.Input
 
-	ToTokensRequestKmQueryParamsPtrOutput() TokensRequestKmQueryParamsPtrOutput
-	ToTokensRequestKmQueryParamsPtrOutputWithContext(context.Context) TokensRequestKmQueryParamsPtrOutput
+	ToTokensRequestKmsQueryParamsPtrOutput() TokensRequestKmsQueryParamsPtrOutput
+	ToTokensRequestKmsQueryParamsPtrOutputWithContext(context.Context) TokensRequestKmsQueryParamsPtrOutput
 }
 
-type tokensRequestKmQueryParamsPtrType TokensRequestKmQueryParamsArgs
+type tokensRequestKmsQueryParamsPtrType TokensRequestKmsQueryParamsArgs
 
-func TokensRequestKmQueryParamsPtr(v *TokensRequestKmQueryParamsArgs) TokensRequestKmQueryParamsPtrInput {
-	return (*tokensRequestKmQueryParamsPtrType)(v)
+func TokensRequestKmsQueryParamsPtr(v *TokensRequestKmsQueryParamsArgs) TokensRequestKmsQueryParamsPtrInput {
+	return (*tokensRequestKmsQueryParamsPtrType)(v)
 }
 
-func (*tokensRequestKmQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**TokensRequestKmQueryParams)(nil)).Elem()
+func (*tokensRequestKmsQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TokensRequestKmsQueryParams)(nil)).Elem()
 }
 
-func (i *tokensRequestKmQueryParamsPtrType) ToTokensRequestKmQueryParamsPtrOutput() TokensRequestKmQueryParamsPtrOutput {
-	return i.ToTokensRequestKmQueryParamsPtrOutputWithContext(context.Background())
+func (i *tokensRequestKmsQueryParamsPtrType) ToTokensRequestKmsQueryParamsPtrOutput() TokensRequestKmsQueryParamsPtrOutput {
+	return i.ToTokensRequestKmsQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i *tokensRequestKmQueryParamsPtrType) ToTokensRequestKmQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmQueryParamsPtrOutput)
+func (i *tokensRequestKmsQueryParamsPtrType) ToTokensRequestKmsQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmsQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TokensRequestKmsQueryParamsPtrOutput)
 }
 
 // Query params for each of the operations of the resource.
-type TokensRequestKmQueryParamsOutput struct{ *pulumi.OutputState }
+type TokensRequestKmsQueryParamsOutput struct{ *pulumi.OutputState }
 
-func (TokensRequestKmQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*TokensRequestKmQueryParams)(nil)).Elem()
+func (TokensRequestKmsQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TokensRequestKmsQueryParams)(nil)).Elem()
 }
 
-func (o TokensRequestKmQueryParamsOutput) ToTokensRequestKmQueryParamsOutput() TokensRequestKmQueryParamsOutput {
+func (o TokensRequestKmsQueryParamsOutput) ToTokensRequestKmsQueryParamsOutput() TokensRequestKmsQueryParamsOutput {
 	return o
 }
 
-func (o TokensRequestKmQueryParamsOutput) ToTokensRequestKmQueryParamsOutputWithContext(ctx context.Context) TokensRequestKmQueryParamsOutput {
+func (o TokensRequestKmsQueryParamsOutput) ToTokensRequestKmsQueryParamsOutputWithContext(ctx context.Context) TokensRequestKmsQueryParamsOutput {
 	return o
 }
 
-func (o TokensRequestKmQueryParamsOutput) ToTokensRequestKmQueryParamsPtrOutput() TokensRequestKmQueryParamsPtrOutput {
-	return o.ToTokensRequestKmQueryParamsPtrOutputWithContext(context.Background())
+func (o TokensRequestKmsQueryParamsOutput) ToTokensRequestKmsQueryParamsPtrOutput() TokensRequestKmsQueryParamsPtrOutput {
+	return o.ToTokensRequestKmsQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (o TokensRequestKmQueryParamsOutput) ToTokensRequestKmQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v TokensRequestKmQueryParams) *TokensRequestKmQueryParams {
+func (o TokensRequestKmsQueryParamsOutput) ToTokensRequestKmsQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmsQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TokensRequestKmsQueryParams) *TokensRequestKmsQueryParams {
 		return &v
-	}).(TokensRequestKmQueryParamsPtrOutput)
+	}).(TokensRequestKmsQueryParamsPtrOutput)
 }
 
 // Query params for the create operation.
-func (o TokensRequestKmQueryParamsOutput) Create() TokensRequestKmCreateQueryParamsPtrOutput {
-	return o.ApplyT(func(v TokensRequestKmQueryParams) *TokensRequestKmCreateQueryParams { return v.Create }).(TokensRequestKmCreateQueryParamsPtrOutput)
+func (o TokensRequestKmsQueryParamsOutput) Create() TokensRequestKmsCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v TokensRequestKmsQueryParams) *TokensRequestKmsCreateQueryParams { return v.Create }).(TokensRequestKmsCreateQueryParamsPtrOutput)
 }
 
-type TokensRequestKmQueryParamsPtrOutput struct{ *pulumi.OutputState }
+type TokensRequestKmsQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
-func (TokensRequestKmQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**TokensRequestKmQueryParams)(nil)).Elem()
+func (TokensRequestKmsQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TokensRequestKmsQueryParams)(nil)).Elem()
 }
 
-func (o TokensRequestKmQueryParamsPtrOutput) ToTokensRequestKmQueryParamsPtrOutput() TokensRequestKmQueryParamsPtrOutput {
+func (o TokensRequestKmsQueryParamsPtrOutput) ToTokensRequestKmsQueryParamsPtrOutput() TokensRequestKmsQueryParamsPtrOutput {
 	return o
 }
 
-func (o TokensRequestKmQueryParamsPtrOutput) ToTokensRequestKmQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmQueryParamsPtrOutput {
+func (o TokensRequestKmsQueryParamsPtrOutput) ToTokensRequestKmsQueryParamsPtrOutputWithContext(ctx context.Context) TokensRequestKmsQueryParamsPtrOutput {
 	return o
 }
 
-func (o TokensRequestKmQueryParamsPtrOutput) Elem() TokensRequestKmQueryParamsOutput {
-	return o.ApplyT(func(v *TokensRequestKmQueryParams) TokensRequestKmQueryParams {
+func (o TokensRequestKmsQueryParamsPtrOutput) Elem() TokensRequestKmsQueryParamsOutput {
+	return o.ApplyT(func(v *TokensRequestKmsQueryParams) TokensRequestKmsQueryParams {
 		if v != nil {
 			return *v
 		}
-		var ret TokensRequestKmQueryParams
+		var ret TokensRequestKmsQueryParams
 		return ret
-	}).(TokensRequestKmQueryParamsOutput)
+	}).(TokensRequestKmsQueryParamsOutput)
 }
 
 // Query params for the create operation.
-func (o TokensRequestKmQueryParamsPtrOutput) Create() TokensRequestKmCreateQueryParamsPtrOutput {
-	return o.ApplyT(func(v *TokensRequestKmQueryParams) *TokensRequestKmCreateQueryParams {
+func (o TokensRequestKmsQueryParamsPtrOutput) Create() TokensRequestKmsCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *TokensRequestKmsQueryParams) *TokensRequestKmsCreateQueryParams {
 		if v == nil {
 			return nil
 		}
 		return v.Create
-	}).(TokensRequestKmCreateQueryParamsPtrOutput)
+	}).(TokensRequestKmsCreateQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
@@ -1983,10 +1983,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TokensAuthorizeCreateQueryParamsPtrInput)(nil)).Elem(), TokensAuthorizeCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TokensAuthorizeQueryParamsInput)(nil)).Elem(), TokensAuthorizeQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TokensAuthorizeQueryParamsPtrInput)(nil)).Elem(), TokensAuthorizeQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestKmCreateQueryParamsInput)(nil)).Elem(), TokensRequestKmCreateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestKmCreateQueryParamsPtrInput)(nil)).Elem(), TokensRequestKmCreateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestKmQueryParamsInput)(nil)).Elem(), TokensRequestKmQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestKmQueryParamsPtrInput)(nil)).Elem(), TokensRequestKmQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestKmsCreateQueryParamsInput)(nil)).Elem(), TokensRequestKmsCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestKmsCreateQueryParamsPtrInput)(nil)).Elem(), TokensRequestKmsCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestKmsQueryParamsInput)(nil)).Elem(), TokensRequestKmsQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestKmsQueryParamsPtrInput)(nil)).Elem(), TokensRequestKmsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestOidcCreateQueryParamsInput)(nil)).Elem(), TokensRequestOidcCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestOidcCreateQueryParamsPtrInput)(nil)).Elem(), TokensRequestOidcCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TokensRequestOidcQueryParamsInput)(nil)).Elem(), TokensRequestOidcQueryParamsArgs{})
@@ -2009,10 +2009,10 @@ func init() {
 	pulumi.RegisterOutputType(TokensAuthorizeCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(TokensAuthorizeQueryParamsOutput{})
 	pulumi.RegisterOutputType(TokensAuthorizeQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(TokensRequestKmCreateQueryParamsOutput{})
-	pulumi.RegisterOutputType(TokensRequestKmCreateQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(TokensRequestKmQueryParamsOutput{})
-	pulumi.RegisterOutputType(TokensRequestKmQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(TokensRequestKmsCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(TokensRequestKmsCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(TokensRequestKmsQueryParamsOutput{})
+	pulumi.RegisterOutputType(TokensRequestKmsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(TokensRequestOidcCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(TokensRequestOidcCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(TokensRequestOidcQueryParamsOutput{})

@@ -30,37 +30,6 @@ class Compute(dict):
     """
     Resource requirements for the Machine to simulate. Defaults to a performance-1x machine
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "cpuKind":
-            suggest = "cpu_kind"
-        elif key == "gpuKind":
-            suggest = "gpu_kind"
-        elif key == "hostDedicationId":
-            suggest = "host_dedication_id"
-        elif key == "kernelArgs":
-            suggest = "kernel_args"
-        elif key == "maxMemoryMb":
-            suggest = "max_memory_mb"
-        elif key == "memoryMb":
-            suggest = "memory_mb"
-        elif key == "persistRootfs":
-            suggest = "persist_rootfs"
-        elif key == "requiredHostFeatures":
-            suggest = "required_host_features"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in Compute. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        Compute.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        Compute.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  cpu_kind: Optional[_builtins.str] = None,
                  cpus: Optional[_builtins.int] = None,
@@ -323,27 +292,6 @@ class MainRegionRow(dict):
 
 @pulumi.output_type
 class PlacementRegionPlacement(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "Concurrency":
-            suggest = "concurrency"
-        elif key == "Count":
-            suggest = "count"
-        elif key == "Region":
-            suggest = "region"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in PlacementRegionPlacement. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        PlacementRegionPlacement.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        PlacementRegionPlacement.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  concurrency: Optional[_builtins.int] = None,
                  count: Optional[_builtins.int] = None,
@@ -394,23 +342,6 @@ class PlatformPlacementCreateQueryParams(dict):
     """
     Query params for the API request.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in PlatformPlacementCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        PlatformPlacementCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        PlatformPlacementCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  additional_params: Optional[Mapping[str, _builtins.str]] = None):
         """
