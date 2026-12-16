@@ -7803,7 +7803,7 @@
             },
             "type": "object"
         },
-        "fly-machines:tokens/v1:TokensRequestKmCreateQueryParams": {
+        "fly-machines:tokens/v1:TokensRequestKmsCreateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -7816,11 +7816,11 @@
             },
             "type": "object"
         },
-        "fly-machines:tokens/v1:TokensRequestKmQueryParams": {
+        "fly-machines:tokens/v1:TokensRequestKmsQueryParams": {
             "description": "Query params for each of the operations of the resource.",
             "properties": {
                 "create": {
-                    "$ref": "#/types/fly-machines:tokens/v1:TokensRequestKmCreateQueryParams",
+                    "$ref": "#/types/fly-machines:tokens/v1:TokensRequestKmsCreateQueryParams",
                     "description": "Query params for the create operation."
                 }
             },
@@ -8206,37 +8206,6 @@
                 }
             }
         },
-        "fly-machines:apps/v1:AppDeployToken": {
-            "properties": {
-                "expiry": {
-                    "type": "string",
-                    "description": "How long the token is valid, as a Go duration string such as `720h`. If omitted, the\ntoken is valid for as long as the token used to make this request."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:AppDeployTokenQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "token": {
-                    "type": "string",
-                    "description": "The deploy token, including its `FlyV1 ` scheme prefix, ready to be used as an\n`Authorization` header value. It is derived from the token used to make this request\nand limited to the app, plus the organization's WireGuard and remote builder features."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "appName": {
-                    "type": "string",
-                    "description": "Fly App Name"
-                },
-                "expiry": {
-                    "type": "string",
-                    "description": "How long the token is valid, as a Go duration string such as `720h`. If omitted, the\ntoken is valid for as long as the token used to make this request."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:AppDeployTokenQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            }
-        },
         "fly-machines:apps/v1:AppIPAssignment": {
             "properties": {
                 "createdAt": {
@@ -8465,126 +8434,6 @@
                 "skipServiceRegistration": {
                     "type": "boolean",
                     "description": "Create the Machine cordoned, so Fly Proxy doesn't route requests to it until it is\nuncordoned. Its services are still registered."
-                }
-            }
-        },
-        "fly-machines:apps/v1:MachinesCordon": {
-            "properties": {
-                "ok": {
-                    "type": "boolean",
-                    "description": "Always true."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachinesCordonQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "appName": {
-                    "type": "string",
-                    "description": "Fly App Name"
-                },
-                "machineId": {
-                    "type": "string",
-                    "description": "Machine ID"
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachinesCordonQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            }
-        },
-        "fly-machines:apps/v1:MachinesExec": {
-            "properties": {
-                "cmd": {
-                    "type": "string",
-                    "description": "Command line to run, split into arguments like a shell would. Takes precedence over\n`command`.\n\nDeprecated: use `command`."
-                },
-                "command": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    },
-                    "description": "Command to run, as the program followed by its arguments. It is run directly, not by a\nshell."
-                },
-                "container": {
-                    "type": "string",
-                    "description": "Name of the container to run the command in, for Machines with containers."
-                },
-                "exitCode": {
-                    "type": "integer",
-                    "description": "The command's exit code."
-                },
-                "exitSignal": {
-                    "type": "integer",
-                    "description": "The signal that terminated the command, or 0 if it exited normally."
-                },
-                "machine": {
-                    "type": "boolean",
-                    "description": "Run the command in the Machine's own namespace instead of in a container. Mutually\nexclusive with `container`."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachinesExecQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "stderr": {
-                    "type": "string",
-                    "description": "The command's standard error."
-                },
-                "stdin": {
-                    "type": "string",
-                    "description": "Data to write to the command's standard input."
-                },
-                "stdout": {
-                    "type": "string",
-                    "description": "The command's standard output."
-                },
-                "timeout": {
-                    "type": "integer",
-                    "description": "How long to let the command run, in seconds. Defaults to 10; at most 600."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "appName": {
-                    "type": "string",
-                    "description": "Fly App Name"
-                },
-                "cmd": {
-                    "type": "string",
-                    "description": "Command line to run, split into arguments like a shell would. Takes precedence over\n`command`.\n\nDeprecated: use `command`."
-                },
-                "command": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    },
-                    "description": "Command to run, as the program followed by its arguments. It is run directly, not by a\nshell."
-                },
-                "container": {
-                    "type": "string",
-                    "description": "Name of the container to run the command in, for Machines with containers."
-                },
-                "machine": {
-                    "type": "boolean",
-                    "description": "Run the command in the Machine's own namespace instead of in a container. Mutually\nexclusive with `container`."
-                },
-                "machineId": {
-                    "type": "string",
-                    "description": "Machine ID"
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachinesExecQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "stdin": {
-                    "type": "string",
-                    "description": "Data to write to the command's standard input."
-                },
-                "timeout": {
-                    "type": "integer",
-                    "description": "How long to let the command run, in seconds. Defaults to 10; at most 600."
                 }
             }
         },
@@ -9044,57 +8893,6 @@
                 }
             }
         },
-        "fly-machines:apps/v1:SecretOnly": {
-            "properties": {
-                "createdAt": {
-                    "type": "string",
-                    "description": "When the secret was first set. Only returned when reading secrets."
-                },
-                "digest": {
-                    "type": "string",
-                    "description": "Short fingerprint of the value, to tell whether it changed without revealing it. Omitted\nfor deleted secrets."
-                },
-                "name": {
-                    "type": "string",
-                    "description": "Name of the secret."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretOnlyQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "updatedAt": {
-                    "type": "string",
-                    "description": "When the secret's value last changed. Only returned when reading secrets."
-                },
-                "value": {
-                    "type": "string",
-                    "description": "Value of the secret. Only returned with `show_secrets=true`, and when setting secrets."
-                },
-                "version": {
-                    "type": "integer",
-                    "description": "The app's secrets version after this change. Pass it as `min_secrets_version` when creating or\nupdating Machines so that they are guaranteed to see the change."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "appName": {
-                    "type": "string",
-                    "description": "Fly App Name"
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretOnlyQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "secretName": {
-                    "type": "string",
-                    "description": "App secret name"
-                },
-                "value": {
-                    "type": "string",
-                    "description": "New value of the secret."
-                }
-            }
-        },
         "fly-machines:apps/v1:Secretkey": {
             "properties": {
                 "createdAt": {
@@ -9151,225 +8949,6 @@
                 "value": {
                     "type": "string",
                     "description": "Key material, base64-encoded. Ignored when generating a key."
-                }
-            }
-        },
-        "fly-machines:apps/v1:SecretkeyDecrypt": {
-            "properties": {
-                "associatedData": {
-                    "type": "string",
-                    "description": "Additional data passed when encrypting, base64-encoded."
-                },
-                "ciphertext": {
-                    "type": "string",
-                    "description": "Data to decrypt, as returned by the encrypt endpoint, base64-encoded."
-                },
-                "plaintext": {
-                    "type": "string",
-                    "description": "Decrypted data, base64-encoded."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretkeyDecryptQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "appName": {
-                    "type": "string",
-                    "description": "Fly App Name"
-                },
-                "associatedData": {
-                    "type": "string",
-                    "description": "Additional data passed when encrypting, base64-encoded."
-                },
-                "ciphertext": {
-                    "type": "string",
-                    "description": "Data to decrypt, as returned by the encrypt endpoint, base64-encoded."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretkeyDecryptQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "secretName": {
-                    "type": "string",
-                    "description": "Secret key name"
-                }
-            }
-        },
-        "fly-machines:apps/v1:SecretkeyEncrypt": {
-            "properties": {
-                "associatedData": {
-                    "type": "string",
-                    "description": "Additional data to authenticate but not encrypt, base64-encoded. The same data must be\npassed when decrypting."
-                },
-                "ciphertext": {
-                    "type": "string",
-                    "description": "Encrypted data, base64-encoded."
-                },
-                "plaintext": {
-                    "type": "string",
-                    "description": "Data to encrypt, base64-encoded."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretkeyEncryptQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "appName": {
-                    "type": "string",
-                    "description": "Fly App Name"
-                },
-                "associatedData": {
-                    "type": "string",
-                    "description": "Additional data to authenticate but not encrypt, base64-encoded. The same data must be\npassed when decrypting."
-                },
-                "plaintext": {
-                    "type": "string",
-                    "description": "Data to encrypt, base64-encoded."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretkeyEncryptQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "secretName": {
-                    "type": "string",
-                    "description": "Secret key name"
-                }
-            }
-        },
-        "fly-machines:apps/v1:SecretkeyGenerate": {
-            "properties": {
-                "createdAt": {
-                    "type": "string",
-                    "description": "When the key was first set."
-                },
-                "name": {
-                    "type": "string",
-                    "description": "Name of the secret key."
-                },
-                "publicKey": {
-                    "type": "string",
-                    "description": "Public key of asymmetric keys (`nacl_box`, `nacl_sign`, `es256`), base64-encoded."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretkeyGenerateQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "type": {
-                    "type": "string",
-                    "description": "Type of the key: `hs256`, `hs384`, `hs512`, `xaes256gcm`, `nacl_auth`, `nacl_box`, `nacl_secretbox`, `nacl_sign`, or `es256`."
-                },
-                "updatedAt": {
-                    "type": "string",
-                    "description": "When the key last changed."
-                },
-                "value": {
-                    "type": "string",
-                    "description": "Key material, base64-encoded. Ignored when generating a key."
-                },
-                "version": {
-                    "type": "integer",
-                    "description": "The app's secrets version after this change. Pass it as `min_version` to read the change\nback."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "appName": {
-                    "type": "string",
-                    "description": "Fly App Name"
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretkeyGenerateQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "secretName": {
-                    "type": "string",
-                    "description": "Secret key name"
-                },
-                "type": {
-                    "type": "string",
-                    "description": "Type of the key: `hs256`, `hs384`, `hs512`, `xaes256gcm`, `nacl_auth`, `nacl_box`, `nacl_secretbox`, `nacl_sign`, or `es256`. Required."
-                },
-                "value": {
-                    "type": "string",
-                    "description": "Key material, base64-encoded. Ignored when generating a key."
-                }
-            }
-        },
-        "fly-machines:apps/v1:SecretkeySign": {
-            "properties": {
-                "plaintext": {
-                    "type": "string",
-                    "description": "Data to sign, base64-encoded."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretkeySignQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "signature": {
-                    "type": "string",
-                    "description": "Signature or MAC of the data, base64-encoded."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "appName": {
-                    "type": "string",
-                    "description": "Fly App Name"
-                },
-                "plaintext": {
-                    "type": "string",
-                    "description": "Data to sign, base64-encoded."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretkeySignQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "secretName": {
-                    "type": "string",
-                    "description": "Secret key name"
-                }
-            }
-        },
-        "fly-machines:apps/v1:SecretkeyVerify": {
-            "properties": {
-                "plaintext": {
-                    "type": "string",
-                    "description": "Data that was signed, base64-encoded."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretkeyVerifyQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "signature": {
-                    "type": "string",
-                    "description": "Signature or MAC to check, base64-encoded."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "appName": {
-                    "type": "string",
-                    "description": "Fly App Name"
-                },
-                "plaintext": {
-                    "type": "string",
-                    "description": "Data that was signed, base64-encoded."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:SecretkeyVerifyQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "secretName": {
-                    "type": "string",
-                    "description": "Secret key name"
-                },
-                "signature": {
-                    "type": "string",
-                    "description": "Signature or MAC to check, base64-encoded."
                 }
             }
         },
@@ -9688,90 +9267,6 @@
                     "description": "Volume ID"
                 }
             }
-        },
-        "fly-machines:platform/v1:PlatformPlacement": {
-            "properties": {
-                "Regions": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/types/fly-machines:platform/v1:PlacementRegionPlacement"
-                    },
-                    "description": "The regions Machines would be placed in. With `count` 0, every requested region with the\norganization's Machine limit in it."
-                },
-                "compute": {
-                    "$ref": "#/types/fly-machines:platform/v1:Compute",
-                    "description": "Resource requirements for the Machine to simulate. Defaults to a performance-1x machine"
-                },
-                "count": {
-                    "type": "integer",
-                    "description": "Number of machines to simulate placement.\nDefaults to 0, which returns the org-specific limit for each region."
-                },
-                "orgSlug": {
-                    "type": "string",
-                    "description": "Slug of the organization to place Machines for, or `personal`. Required."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:platform/v1:PlatformPlacementQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "region": {
-                    "type": "string",
-                    "description": "Region expression for placement as a comma-delimited set of regions or aliases.\nDefaults to the API endpoint's local region. When `count` is greater than 0, `any` is\nadded as a fallback."
-                },
-                "volumeName": {
-                    "type": "string",
-                    "description": "Currently unused."
-                },
-                "volumeSizeBytes": {
-                    "type": "integer",
-                    "description": "Size of a volume each Machine will need, in bytes. Only hosts with room for it are\nconsidered."
-                },
-                "weights": {
-                    "$ref": "#/types/fly-machines:platform/v1:Weights",
-                    "description": "Optional weights to override default placement preferences."
-                }
-            },
-            "type": "object",
-            "required": [
-                "orgSlug"
-            ],
-            "inputProperties": {
-                "compute": {
-                    "$ref": "#/types/fly-machines:platform/v1:Compute",
-                    "description": "Resource requirements for the Machine to simulate. Defaults to a performance-1x machine"
-                },
-                "count": {
-                    "type": "integer",
-                    "description": "Number of machines to simulate placement.\nDefaults to 0, which returns the org-specific limit for each region."
-                },
-                "orgSlug": {
-                    "type": "string",
-                    "description": "Slug of the organization to place Machines for, or `personal`. Required."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:platform/v1:PlatformPlacementQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "region": {
-                    "type": "string",
-                    "description": "Region expression for placement as a comma-delimited set of regions or aliases.\nDefaults to the API endpoint's local region. When `count` is greater than 0, `any` is\nadded as a fallback."
-                },
-                "volumeName": {
-                    "type": "string",
-                    "description": "Currently unused."
-                },
-                "volumeSizeBytes": {
-                    "type": "integer",
-                    "description": "Size of a volume each Machine will need, in bytes. Only hosts with room for it are\nconsidered."
-                },
-                "weights": {
-                    "$ref": "#/types/fly-machines:platform/v1:Weights",
-                    "description": "Optional weights to override default placement preferences."
-                }
-            },
-            "requiredInputs": [
-                "orgSlug"
-            ]
         },
         "fly-machines:postgres/v1:Postgres": {
             "properties": {
@@ -10285,114 +9780,511 @@
                     "description": "Postgres User Name"
                 }
             }
-        },
-        "fly-machines:tokens/v1:TokensAuthenticate": {
-            "properties": {
-                "header": {
-                    "type": "string",
-                    "description": "Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:tokens/v1:TokensAuthenticateQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "header": {
-                    "type": "string",
-                    "description": "Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:tokens/v1:TokensAuthenticateQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            }
-        },
-        "fly-machines:tokens/v1:TokensAuthorize": {
-            "properties": {
-                "access": {
-                    "$ref": "#/types/fly-machines:tokens/v1:Access",
-                    "description": "The requested access, with names resolved to IDs."
-                },
-                "header": {
-                    "type": "string",
-                    "description": "Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:tokens/v1:TokensAuthorizeQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "verifiedToken": {
-                    "$ref": "#/types/fly-machines:tokens/v1:VerifiedToken",
-                    "description": "The token that grants the requested access."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "access": {
-                    "$ref": "#/types/fly-machines:tokens/v1:Access",
-                    "description": "Access to check the token against."
-                },
-                "header": {
-                    "type": "string",
-                    "description": "Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:tokens/v1:TokensAuthorizeQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            }
-        },
-        "fly-machines:tokens/v1:TokensRequestKm": {
-            "properties": {
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:tokens/v1:TokensRequestKmQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:tokens/v1:TokensRequestKmQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            }
-        },
-        "fly-machines:tokens/v1:TokensRequestOidc": {
-            "description": "Optional parameters",
-            "properties": {
-                "aud": {
-                    "type": "string",
-                    "description": "Value of the token's `aud` claim. Defaults to `https://fly.io/\u003corg-slug\u003e`."
-                },
-                "awsPrincipalTags": {
-                    "type": "boolean",
-                    "description": "Add AWS principal tag claims (`https://aws.amazon.com/tags/principal_tags/\u003ctag\u003e`) for use\nwith AWS IAM: FlyAppName, FlyOrgSlug, FlyOrgId, FlyMachineName and FlyRegion."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:tokens/v1:TokensRequestOidcQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "aud": {
-                    "type": "string",
-                    "description": "Value of the token's `aud` claim. Defaults to `https://fly.io/\u003corg-slug\u003e`."
-                },
-                "awsPrincipalTags": {
-                    "type": "boolean",
-                    "description": "Add AWS principal tag claims (`https://aws.amazon.com/tags/principal_tags/\u003ctag\u003e`) for use\nwith AWS IAM: FlyAppName, FlyOrgSlug, FlyOrgId, FlyMachineName and FlyRegion."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:tokens/v1:TokensRequestOidcQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                }
-            }
         }
     },
     "functions": {
+        "fly-machines:apps/v1:executeAppDeployToken": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "expiry": {
+                        "type": "string",
+                        "description": "How long the token is valid, as a Go duration string such as `720h`. If omitted, the\ntoken is valid for as long as the token used to make this request."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:AppDeployTokenQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                },
+                "required": [
+                    "appName"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "expiry": {
+                        "description": "How long the token is valid, as a Go duration string such as `720h`. If omitted, the\ntoken is valid for as long as the token used to make this request.",
+                        "type": "string"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:AppDeployTokenQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "token": {
+                        "description": "The deploy token, including its `FlyV1 ` scheme prefix, ready to be used as an\n`Authorization` header value. It is derived from the token used to make this request\nand limited to the app, plus the organization's WireGuard and remote builder features.",
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "fly-machines:apps/v1:executeMachinesCordon": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "machineId": {
+                        "type": "string",
+                        "description": "Machine ID"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:MachinesCordonQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                },
+                "required": [
+                    "appName",
+                    "machineId"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "ok": {
+                        "description": "Always true.",
+                        "type": "boolean"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:MachinesCordonQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            }
+        },
+        "fly-machines:apps/v1:executeMachinesExec": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "cmd": {
+                        "type": "string",
+                        "description": "Command line to run, split into arguments like a shell would. Takes precedence over\n`command`.\n\nDeprecated: use `command`."
+                    },
+                    "command": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Command to run, as the program followed by its arguments. It is run directly, not by a\nshell."
+                    },
+                    "container": {
+                        "type": "string",
+                        "description": "Name of the container to run the command in, for Machines with containers."
+                    },
+                    "machine": {
+                        "type": "boolean",
+                        "description": "Run the command in the Machine's own namespace instead of in a container. Mutually\nexclusive with `container`."
+                    },
+                    "machineId": {
+                        "type": "string",
+                        "description": "Machine ID"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:MachinesExecQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "stdin": {
+                        "type": "string",
+                        "description": "Data to write to the command's standard input."
+                    },
+                    "timeout": {
+                        "type": "integer",
+                        "description": "How long to let the command run, in seconds. Defaults to 10; at most 600."
+                    }
+                },
+                "required": [
+                    "appName",
+                    "machineId"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "cmd": {
+                        "description": "Command line to run, split into arguments like a shell would. Takes precedence over\n`command`.\n\nDeprecated: use `command`.",
+                        "type": "string"
+                    },
+                    "command": {
+                        "description": "Command to run, as the program followed by its arguments. It is run directly, not by a\nshell.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "container": {
+                        "description": "Name of the container to run the command in, for Machines with containers.",
+                        "type": "string"
+                    },
+                    "exitCode": {
+                        "description": "The command's exit code.",
+                        "type": "integer"
+                    },
+                    "exitSignal": {
+                        "description": "The signal that terminated the command, or 0 if it exited normally.",
+                        "type": "integer"
+                    },
+                    "machine": {
+                        "description": "Run the command in the Machine's own namespace instead of in a container. Mutually\nexclusive with `container`.",
+                        "type": "boolean"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:MachinesExecQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "stderr": {
+                        "description": "The command's standard error.",
+                        "type": "string"
+                    },
+                    "stdin": {
+                        "description": "Data to write to the command's standard input.",
+                        "type": "string"
+                    },
+                    "stdout": {
+                        "description": "The command's standard output.",
+                        "type": "string"
+                    },
+                    "timeout": {
+                        "description": "How long to let the command run, in seconds. Defaults to 10; at most 600.",
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "fly-machines:apps/v1:executeMachinesReleaseLease": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "machineId": {
+                        "type": "string",
+                        "description": "Machine ID"
+                    }
+                },
+                "required": [
+                    "appName",
+                    "machineId"
+                ]
+            },
+            "outputs": {}
+        },
+        "fly-machines:apps/v1:executeSecretOnly": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretOnlyQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "secretName": {
+                        "type": "string",
+                        "description": "App secret name"
+                    },
+                    "value": {
+                        "type": "string",
+                        "description": "New value of the secret."
+                    }
+                },
+                "required": [
+                    "appName",
+                    "secretName"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "createdAt": {
+                        "description": "When the secret was first set. Only returned when reading secrets.",
+                        "type": "string"
+                    },
+                    "digest": {
+                        "description": "Short fingerprint of the value, to tell whether it changed without revealing it. Omitted\nfor deleted secrets.",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "Name of the secret.",
+                        "type": "string"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretOnlyQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "updatedAt": {
+                        "description": "When the secret's value last changed. Only returned when reading secrets.",
+                        "type": "string"
+                    },
+                    "value": {
+                        "description": "Value of the secret. Only returned with `show_secrets=true`, and when setting secrets.",
+                        "type": "string"
+                    },
+                    "version": {
+                        "description": "The app's secrets version after this change. Pass it as `min_secrets_version` when creating or\nupdating Machines so that they are guaranteed to see the change.",
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "fly-machines:apps/v1:executeSecretkeyDecrypt": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "associatedData": {
+                        "type": "string",
+                        "description": "Additional data passed when encrypting, base64-encoded."
+                    },
+                    "ciphertext": {
+                        "type": "string",
+                        "description": "Data to decrypt, as returned by the encrypt endpoint, base64-encoded."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretkeyDecryptQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "secretName": {
+                        "type": "string",
+                        "description": "Secret key name"
+                    }
+                },
+                "required": [
+                    "appName",
+                    "secretName"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "associatedData": {
+                        "description": "Additional data passed when encrypting, base64-encoded.",
+                        "type": "string"
+                    },
+                    "ciphertext": {
+                        "description": "Data to decrypt, as returned by the encrypt endpoint, base64-encoded.",
+                        "type": "string"
+                    },
+                    "plaintext": {
+                        "description": "Decrypted data, base64-encoded.",
+                        "type": "string"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretkeyDecryptQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            }
+        },
+        "fly-machines:apps/v1:executeSecretkeyEncrypt": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "associatedData": {
+                        "type": "string",
+                        "description": "Additional data to authenticate but not encrypt, base64-encoded. The same data must be\npassed when decrypting."
+                    },
+                    "plaintext": {
+                        "type": "string",
+                        "description": "Data to encrypt, base64-encoded."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretkeyEncryptQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "secretName": {
+                        "type": "string",
+                        "description": "Secret key name"
+                    }
+                },
+                "required": [
+                    "appName",
+                    "secretName"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "associatedData": {
+                        "description": "Additional data to authenticate but not encrypt, base64-encoded. The same data must be\npassed when decrypting.",
+                        "type": "string"
+                    },
+                    "ciphertext": {
+                        "description": "Encrypted data, base64-encoded.",
+                        "type": "string"
+                    },
+                    "plaintext": {
+                        "description": "Data to encrypt, base64-encoded.",
+                        "type": "string"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretkeyEncryptQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            }
+        },
+        "fly-machines:apps/v1:executeSecretkeyGenerate": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretkeyGenerateQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "secretName": {
+                        "type": "string",
+                        "description": "Secret key name"
+                    },
+                    "type": {
+                        "type": "string",
+                        "description": "Type of the key: `hs256`, `hs384`, `hs512`, `xaes256gcm`, `nacl_auth`, `nacl_box`, `nacl_secretbox`, `nacl_sign`, or `es256`. Required."
+                    },
+                    "value": {
+                        "type": "string",
+                        "description": "Key material, base64-encoded. Ignored when generating a key."
+                    }
+                },
+                "required": [
+                    "appName",
+                    "secretName"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "createdAt": {
+                        "description": "When the key was first set.",
+                        "type": "string"
+                    },
+                    "name": {
+                        "description": "Name of the secret key.",
+                        "type": "string"
+                    },
+                    "publicKey": {
+                        "description": "Public key of asymmetric keys (`nacl_box`, `nacl_sign`, `es256`), base64-encoded.",
+                        "type": "string"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretkeyGenerateQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "type": {
+                        "description": "Type of the key: `hs256`, `hs384`, `hs512`, `xaes256gcm`, `nacl_auth`, `nacl_box`, `nacl_secretbox`, `nacl_sign`, or `es256`.",
+                        "type": "string"
+                    },
+                    "updatedAt": {
+                        "description": "When the key last changed.",
+                        "type": "string"
+                    },
+                    "value": {
+                        "description": "Key material, base64-encoded. Ignored when generating a key.",
+                        "type": "string"
+                    },
+                    "version": {
+                        "description": "The app's secrets version after this change. Pass it as `min_version` to read the change\nback.",
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "fly-machines:apps/v1:executeSecretkeySign": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "plaintext": {
+                        "type": "string",
+                        "description": "Data to sign, base64-encoded."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretkeySignQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "secretName": {
+                        "type": "string",
+                        "description": "Secret key name"
+                    }
+                },
+                "required": [
+                    "appName",
+                    "secretName"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "plaintext": {
+                        "description": "Data to sign, base64-encoded.",
+                        "type": "string"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretkeySignQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "signature": {
+                        "description": "Signature or MAC of the data, base64-encoded.",
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "fly-machines:apps/v1:executeSecretkeyVerify": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "plaintext": {
+                        "type": "string",
+                        "description": "Data that was signed, base64-encoded."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretkeyVerifyQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "secretName": {
+                        "type": "string",
+                        "description": "Secret key name"
+                    },
+                    "signature": {
+                        "type": "string",
+                        "description": "Signature or MAC to check, base64-encoded."
+                    }
+                },
+                "required": [
+                    "appName",
+                    "secretName"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "plaintext": {
+                        "description": "Data that was signed, base64-encoded.",
+                        "type": "string"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:SecretkeyVerifyQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "signature": {
+                        "description": "Signature or MAC to check, base64-encoded.",
+                        "type": "string"
+                    }
+                }
+            }
+        },
         "fly-machines:apps/v1:getApp": {
             "inputs": {
                 "properties": {
@@ -11004,6 +10896,93 @@
                 "$ref": "#/types/fly-machines:orgs/v1:OrgVolumesResponse"
             }
         },
+        "fly-machines:platform/v1:executePlatformPlacement": {
+            "inputs": {
+                "properties": {
+                    "compute": {
+                        "$ref": "#/types/fly-machines:platform/v1:Compute",
+                        "description": "Resource requirements for the Machine to simulate. Defaults to a performance-1x machine"
+                    },
+                    "count": {
+                        "type": "integer",
+                        "description": "Number of machines to simulate placement.\nDefaults to 0, which returns the org-specific limit for each region."
+                    },
+                    "orgSlug": {
+                        "type": "string",
+                        "description": "Slug of the organization to place Machines for, or `personal`. Required."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:platform/v1:PlatformPlacementQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "region": {
+                        "type": "string",
+                        "description": "Region expression for placement as a comma-delimited set of regions or aliases.\nDefaults to the API endpoint's local region. When `count` is greater than 0, `any` is\nadded as a fallback."
+                    },
+                    "volumeName": {
+                        "type": "string",
+                        "description": "Currently unused."
+                    },
+                    "volumeSizeBytes": {
+                        "type": "integer",
+                        "description": "Size of a volume each Machine will need, in bytes. Only hosts with room for it are\nconsidered."
+                    },
+                    "weights": {
+                        "$ref": "#/types/fly-machines:platform/v1:Weights",
+                        "description": "Optional weights to override default placement preferences."
+                    }
+                },
+                "required": [
+                    "orgSlug"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "Regions": {
+                        "description": "The regions Machines would be placed in. With `count` 0, every requested region with the\norganization's Machine limit in it.",
+                        "items": {
+                            "$ref": "#/types/fly-machines:platform/v1:PlacementRegionPlacement"
+                        },
+                        "type": "array"
+                    },
+                    "compute": {
+                        "$ref": "#/types/fly-machines:platform/v1:Compute",
+                        "description": "Resource requirements for the Machine to simulate. Defaults to a performance-1x machine"
+                    },
+                    "count": {
+                        "description": "Number of machines to simulate placement.\nDefaults to 0, which returns the org-specific limit for each region.",
+                        "type": "integer"
+                    },
+                    "orgSlug": {
+                        "description": "Slug of the organization to place Machines for, or `personal`. Required.",
+                        "type": "string"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:platform/v1:PlatformPlacementQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "region": {
+                        "description": "Region expression for placement as a comma-delimited set of regions or aliases.\nDefaults to the API endpoint's local region. When `count` is greater than 0, `any` is\nadded as a fallback.",
+                        "type": "string"
+                    },
+                    "volumeName": {
+                        "description": "Currently unused.",
+                        "type": "string"
+                    },
+                    "volumeSizeBytes": {
+                        "description": "Size of a volume each Machine will need, in bytes. Only hosts with room for it are\nconsidered.",
+                        "type": "integer"
+                    },
+                    "weights": {
+                        "$ref": "#/types/fly-machines:platform/v1:Weights",
+                        "description": "Optional weights to override default placement preferences."
+                    }
+                },
+                "required": [
+                    "orgSlug"
+                ]
+            }
+        },
         "fly-machines:platform/v1:getPlatformRegion": {
             "inputs": {
                 "properties": {
@@ -11016,6 +10995,25 @@
             "outputs": {
                 "$ref": "#/types/fly-machines:platform/v1:MainRegionResponse"
             }
+        },
+        "fly-machines:postgres/v1:executePostgresUsersRole": {
+            "inputs": {
+                "properties": {
+                    "postgresClusterId": {
+                        "type": "string",
+                        "description": "Managed Postgres Cluster ID"
+                    },
+                    "username": {
+                        "type": "string",
+                        "description": "Postgres User Name"
+                    }
+                },
+                "required": [
+                    "postgresClusterId",
+                    "username"
+                ]
+            },
+            "outputs": {}
         },
         "fly-machines:postgres/v1:getPostgres": {
             "inputs": {
@@ -11238,6 +11236,123 @@
             },
             "outputs": {
                 "$ref": "#/types/fly-machines:postgres/v1:ListPostgresUsersResponse"
+            }
+        },
+        "fly-machines:tokens/v1:executeTokensAuthenticate": {
+            "inputs": {
+                "properties": {
+                    "header": {
+                        "type": "string",
+                        "description": "Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:tokens/v1:TokensAuthenticateQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            },
+            "outputs": {
+                "properties": {
+                    "header": {
+                        "description": "Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`.",
+                        "type": "string"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:tokens/v1:TokensAuthenticateQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            }
+        },
+        "fly-machines:tokens/v1:executeTokensAuthorize": {
+            "inputs": {
+                "properties": {
+                    "access": {
+                        "$ref": "#/types/fly-machines:tokens/v1:Access",
+                        "description": "Access to check the token against."
+                    },
+                    "header": {
+                        "type": "string",
+                        "description": "Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:tokens/v1:TokensAuthorizeQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            },
+            "outputs": {
+                "properties": {
+                    "access": {
+                        "$ref": "#/types/fly-machines:tokens/v1:Access",
+                        "description": "The requested access, with names resolved to IDs."
+                    },
+                    "header": {
+                        "description": "Value of the Authorization header to verify, e.g. `FlyV1 fm2_...`.",
+                        "type": "string"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:tokens/v1:TokensAuthorizeQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "verifiedToken": {
+                        "$ref": "#/types/fly-machines:tokens/v1:VerifiedToken",
+                        "description": "The token that grants the requested access."
+                    }
+                }
+            }
+        },
+        "fly-machines:tokens/v1:executeTokensRequestKms": {
+            "inputs": {
+                "properties": {
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:tokens/v1:TokensRequestKmsQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            },
+            "outputs": {
+                "properties": {
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:tokens/v1:TokensRequestKmsQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            }
+        },
+        "fly-machines:tokens/v1:executeTokensRequestOidc": {
+            "description": "Optional parameters",
+            "inputs": {
+                "properties": {
+                    "aud": {
+                        "type": "string",
+                        "description": "Value of the token's `aud` claim. Defaults to `https://fly.io/\u003corg-slug\u003e`."
+                    },
+                    "awsPrincipalTags": {
+                        "type": "boolean",
+                        "description": "Add AWS principal tag claims (`https://aws.amazon.com/tags/principal_tags/\u003ctag\u003e`) for use\nwith AWS IAM: FlyAppName, FlyOrgSlug, FlyOrgId, FlyMachineName and FlyRegion."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:tokens/v1:TokensRequestOidcQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
+            },
+            "outputs": {
+                "properties": {
+                    "aud": {
+                        "description": "Value of the token's `aud` claim. Defaults to `https://fly.io/\u003corg-slug\u003e`.",
+                        "type": "string"
+                    },
+                    "awsPrincipalTags": {
+                        "description": "Add AWS principal tag claims (`https://aws.amazon.com/tags/principal_tags/\u003ctag\u003e`) for use\nwith AWS IAM: FlyAppName, FlyOrgSlug, FlyOrgId, FlyMachineName and FlyRegion.",
+                        "type": "boolean"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:tokens/v1:TokensRequestOidcQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    }
+                }
             }
         },
         "fly-machines:tokens/v1:getCurrentToken": {

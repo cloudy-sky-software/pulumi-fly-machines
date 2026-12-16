@@ -96,7 +96,7 @@ func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.Provid
 	openAPICtx := &openapigen.OpenAPIContext{
 		Doc:                    openapiDoc,
 		Pkg:                    &pkg,
-		AllowedPluralResources: []string{"Secrets"},
+		AllowedPluralResources: []string{"Secrets", "Kms"},
 		AllowedResourcesWithoutReadEndpoint: []string{
 			// AppIPAssignment assigns an IP to an app.
 			"fly-machines:apps/v1:AppIPAssignment",
