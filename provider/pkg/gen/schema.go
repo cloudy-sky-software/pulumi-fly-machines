@@ -121,6 +121,7 @@ func PulumiSchema(openapiDoc openapi3.T) (pschema.PackageSpec, openapigen.Provid
 			"fly-machines:postgres/v1:PostgresUsersRotatePassword",
 			"fly-machines:apps/v1:VolumeSnapshot",
 		},
+		ProcessMutationOnlyResourcesAsInvokes: new(true),
 		Exclusions: []exclusions.Exclusion{
 			// DELETE /v1/apps/{app_name}/certificates/{hostname} simply
 			// allows deletion of any type of certificate -- Acme or custom.
