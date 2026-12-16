@@ -50,6 +50,13 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         public Output<string?> Hostname { get; private set; } = null!;
 
         /// <summary>
+        /// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+        /// `ecdsa-p256` and `rsa-2048` when none were.
+        /// </summary>
+        [Output("keyTypes")]
+        public Output<ImmutableArray<string>> KeyTypes { get; private set; } = null!;
+
+        /// <summary>
         /// Query params to send with the API requests for this resource.
         /// </summary>
         [Output("queryParams")]
@@ -138,6 +145,20 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         /// </summary>
         [Input("hostname")]
         public Input<string>? Hostname { get; set; }
+
+        [Input("keyTypes")]
+        private InputList<CloudySkySoftware.Pulumi.FlyMachines.AppsV1.KeyTypesItem>? _keyTypes;
+
+        /// <summary>
+        /// Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,
+        /// `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that
+        /// don't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`.
+        /// </summary>
+        public InputList<CloudySkySoftware.Pulumi.FlyMachines.AppsV1.KeyTypesItem> KeyTypes
+        {
+            get => _keyTypes ?? (_keyTypes = new InputList<CloudySkySoftware.Pulumi.FlyMachines.AppsV1.KeyTypesItem>());
+            set => _keyTypes = value;
+        }
 
         /// <summary>
         /// Query params to send with the API requests for this resource.

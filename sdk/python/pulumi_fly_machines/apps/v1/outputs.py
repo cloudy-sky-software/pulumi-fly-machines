@@ -142,6 +142,8 @@ __all__ = [
     'SecretCreateQueryParams',
     'SecretDeleteQueryParams',
     'SecretKey',
+    'SecretOnlyCreateQueryParams',
+    'SecretOnlyQueryParams',
     'SecretQueryParams',
     'SecretReadQueryParams',
     'SecretkeyCreateQueryParams',
@@ -1340,6 +1342,7 @@ class CertificateSummary(dict):
                  has_custom_certificate: Optional[_builtins.bool] = None,
                  has_fly_certificate: Optional[_builtins.bool] = None,
                  hostname: Optional[_builtins.str] = None,
+                 key_types: Optional[Sequence[_builtins.str]] = None,
                  ownership_txt_configured: Optional[_builtins.bool] = None,
                  status: Optional[_builtins.str] = None,
                  updated_at: Optional[_builtins.str] = None):
@@ -1354,6 +1357,8 @@ class CertificateSummary(dict):
         :param _builtins.bool has_custom_certificate: Whether a custom certificate was uploaded for the hostname.
         :param _builtins.bool has_fly_certificate: Whether Fly.io has issued certificates for the hostname.
         :param _builtins.str hostname: The hostname the certificate is for. May start with `*.` for a wildcard certificate.
+        :param Sequence[_builtins.str] key_types: Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+               `ecdsa-p256` and `rsa-2048` when none were.
         :param _builtins.bool ownership_txt_configured: Whether the `_fly-ownership` TXT record is set up.
         :param _builtins.str status: Human-readable status: `Ready`, `Awaiting certificates`, `Awaiting configuration`, or a
                hint about what is misconfigured.
@@ -1379,6 +1384,8 @@ class CertificateSummary(dict):
             pulumi.set(__self__, "has_fly_certificate", has_fly_certificate)
         if hostname is not None:
             pulumi.set(__self__, "hostname", hostname)
+        if key_types is not None:
+            pulumi.set(__self__, "key_types", key_types)
         if ownership_txt_configured is not None:
             pulumi.set(__self__, "ownership_txt_configured", ownership_txt_configured)
         if status is not None:
@@ -1465,6 +1472,15 @@ class CertificateSummary(dict):
         The hostname the certificate is for. May start with `*.` for a wildcard certificate.
         """
         return pulumi.get(self, "hostname")
+
+    @_builtins.property
+    @pulumi.getter(name="keyTypes")
+    def key_types(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+        `ecdsa-p256` and `rsa-2048` when none were.
+        """
+        return pulumi.get(self, "key_types")
 
     @_builtins.property
     @pulumi.getter(name="ownershipTxtConfigured")
@@ -6131,6 +6147,8 @@ class IssuedCertificate(dict):
             suggest = "certificate_authority"
         elif key == "expiresAt":
             suggest = "expires_at"
+        elif key == "keyType":
+            suggest = "key_type"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in IssuedCertificate. Access the value via the '{suggest}' property getter instead.")
@@ -6146,16 +6164,20 @@ class IssuedCertificate(dict):
     def __init__(__self__, *,
                  certificate_authority: Optional[_builtins.str] = None,
                  expires_at: Optional[_builtins.str] = None,
+                 key_type: Optional['IssuedCertificateKeyType'] = None,
                  type: Optional['IssuedCertificateType'] = None):
         """
         :param _builtins.str certificate_authority: The certificate authority that issued the certificate.
         :param _builtins.str expires_at: When the certificate expires.
+        :param 'IssuedCertificateKeyType' key_type: Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
         :param 'IssuedCertificateType' type: Key type of the certificate.
         """
         if certificate_authority is not None:
             pulumi.set(__self__, "certificate_authority", certificate_authority)
         if expires_at is not None:
             pulumi.set(__self__, "expires_at", expires_at)
+        if key_type is not None:
+            pulumi.set(__self__, "key_type", key_type)
         if type is not None:
             pulumi.set(__self__, "type", type)
 
@@ -6174,6 +6196,14 @@ class IssuedCertificate(dict):
         When the certificate expires.
         """
         return pulumi.get(self, "expires_at")
+
+    @_builtins.property
+    @pulumi.getter(name="keyType")
+    def key_type(self) -> Optional['IssuedCertificateKeyType']:
+        """
+        Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
+        """
+        return pulumi.get(self, "key_type")
 
     @_builtins.property
     @pulumi.getter
@@ -9593,6 +9623,71 @@ class SecretKey(dict):
         When the key last changed.
         """
         return pulumi.get(self, "updated_at")
+
+
+@pulumi.output_type
+class SecretOnlyCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SecretOnlyCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SecretOnlyCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SecretOnlyCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class SecretOnlyQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.SecretOnlyCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'SecretOnlyCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.SecretOnlyCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
 
 
 @pulumi.output_type

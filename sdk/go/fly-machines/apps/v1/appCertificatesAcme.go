@@ -26,6 +26,9 @@ type AppCertificatesAcme struct {
 	DnsRequirements DnsRequirementsPtrOutput `pulumi:"dnsRequirements"`
 	// The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 	Hostname pulumi.StringPtrOutput `pulumi:"hostname"`
+	// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+	// `ecdsa-p256` and `rsa-2048` when none were.
+	KeyTypes pulumi.StringArrayOutput `pulumi:"keyTypes"`
 	// Query params to send with the API requests for this resource.
 	QueryParams AppCertificatesAcmeQueryParamsPtrOutput `pulumi:"queryParams"`
 	// If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends.
@@ -90,6 +93,10 @@ type appCertificatesAcmeArgs struct {
 	// Hostname to request certificates for, such as `example.com` or `*.example.com`.
 	// Required. Hostnames under `fly.dev` are not allowed.
 	Hostname *string `pulumi:"hostname"`
+	// Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,
+	// `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that
+	// don't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`.
+	KeyTypes []KeyTypesItem `pulumi:"keyTypes"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *AppCertificatesAcmeQueryParams `pulumi:"queryParams"`
 }
@@ -101,6 +108,10 @@ type AppCertificatesAcmeArgs struct {
 	// Hostname to request certificates for, such as `example.com` or `*.example.com`.
 	// Required. Hostnames under `fly.dev` are not allowed.
 	Hostname pulumi.StringPtrInput
+	// Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,
+	// `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that
+	// don't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`.
+	KeyTypes KeyTypesItemArrayInput
 	// Query params to send with the API requests for this resource.
 	QueryParams AppCertificatesAcmeQueryParamsPtrInput
 }
@@ -170,6 +181,12 @@ func (o AppCertificatesAcmeOutput) DnsRequirements() DnsRequirementsPtrOutput {
 // The hostname the certificate is for. May start with `*.` for a wildcard certificate.
 func (o AppCertificatesAcmeOutput) Hostname() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppCertificatesAcme) pulumi.StringPtrOutput { return v.Hostname }).(pulumi.StringPtrOutput)
+}
+
+// Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+// `ecdsa-p256` and `rsa-2048` when none were.
+func (o AppCertificatesAcmeOutput) KeyTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AppCertificatesAcme) pulumi.StringArrayOutput { return v.KeyTypes }).(pulumi.StringArrayOutput)
 }
 
 // Query params to send with the API requests for this resource.

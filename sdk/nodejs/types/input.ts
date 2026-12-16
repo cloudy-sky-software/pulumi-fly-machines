@@ -2471,6 +2471,26 @@ export namespace apps {
         }
 
         /**
+         * Query params for the API request.
+         */
+        export interface SecretOnlyCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface SecretOnlyQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.apps.v1.SecretOnlyCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
          * Query params for each of the operations of the resource.
          */
         export interface SecretQueryParamsArgs {

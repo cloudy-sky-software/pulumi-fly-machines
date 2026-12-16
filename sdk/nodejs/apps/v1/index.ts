@@ -220,6 +220,11 @@ export type Secret = import("./secret").Secret;
 export const Secret: typeof import("./secret").Secret = null as any;
 utilities.lazyLoad(exports, ["Secret"], () => require("./secret"));
 
+export { SecretOnlyArgs } from "./secretOnly";
+export type SecretOnly = import("./secretOnly").SecretOnly;
+export const SecretOnly: typeof import("./secretOnly").SecretOnly = null as any;
+utilities.lazyLoad(exports, ["SecretOnly"], () => require("./secretOnly"));
+
 export { SecretkeyArgs } from "./secretkey";
 export type Secretkey = import("./secretkey").Secretkey;
 export const Secretkey: typeof import("./secretkey").Secretkey = null as any;
@@ -320,6 +325,8 @@ const _module = {
                 return new MachinesUncordon(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:Secret":
                 return new Secret(name, <any>undefined, { urn })
+            case "fly-machines:apps/v1:SecretOnly":
+                return new SecretOnly(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:Secretkey":
                 return new Secretkey(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:SecretkeyDecrypt":

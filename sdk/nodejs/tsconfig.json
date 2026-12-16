@@ -64,6 +64,7 @@
         "apps/v1/machinesSuspend.ts",
         "apps/v1/machinesUncordon.ts",
         "apps/v1/secret.ts",
+        "apps/v1/secretOnly.ts",
         "apps/v1/secretkey.ts",
         "apps/v1/secretkeyDecrypt.ts",
         "apps/v1/secretkeyEncrypt.ts",

@@ -24,6 +24,7 @@ class AppCertificatesAcmeArgs:
     def __init__(__self__, *,
                  app_name: pulumi.Input[Optional[_builtins.str]] = None,
                  hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_types: pulumi.Input[Optional[Sequence[pulumi.Input['KeyTypesItem']]]] = None,
                  query_params: pulumi.Input[Optional['AppCertificatesAcmeQueryParamsArgs']] = None):
         """
         The set of arguments for constructing a AppCertificatesAcme resource.
@@ -31,12 +32,17 @@ class AppCertificatesAcmeArgs:
         :param pulumi.Input[_builtins.str] app_name: Fly App Name
         :param pulumi.Input[_builtins.str] hostname: Hostname to request certificates for, such as `example.com` or `*.example.com`.
                Required. Hostnames under `fly.dev` are not allowed.
+        :param pulumi.Input[Sequence[pulumi.Input['KeyTypesItem']]] key_types: Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,
+               `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that
+               don't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`.
         :param pulumi.Input['AppCertificatesAcmeQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         """
         if app_name is not None:
             pulumi.set(__self__, "app_name", app_name)
         if hostname is not None:
             pulumi.set(__self__, "hostname", hostname)
+        if key_types is not None:
+            pulumi.set(__self__, "key_types", key_types)
         if query_params is not None:
             pulumi.set(__self__, "query_params", query_params)
 
@@ -66,6 +72,20 @@ class AppCertificatesAcmeArgs:
         pulumi.set(self, "hostname", value)
 
     @_builtins.property
+    @pulumi.getter(name="keyTypes")
+    def key_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['KeyTypesItem']]]]:
+        """
+        Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,
+        `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that
+        don't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`.
+        """
+        return pulumi.get(self, "key_types")
+
+    @key_types.setter
+    def key_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['KeyTypesItem']]]]):
+        pulumi.set(self, "key_types", value)
+
+    @_builtins.property
     @pulumi.getter(name="queryParams")
     def query_params(self) -> pulumi.Input[Optional['AppCertificatesAcmeQueryParamsArgs']]:
         """
@@ -86,6 +106,7 @@ class AppCertificatesAcme(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  app_name: pulumi.Input[Optional[_builtins.str]] = None,
                  hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_types: pulumi.Input[Optional[Sequence[pulumi.Input['KeyTypesItem']]]] = None,
                  query_params: pulumi.Input[Optional[Union['AppCertificatesAcmeQueryParamsArgs', 'AppCertificatesAcmeQueryParamsArgsDict', 'outputs.AppCertificatesAcmeQueryParams']]] = None,
                  __props__=None):
         """
@@ -96,6 +117,9 @@ class AppCertificatesAcme(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] app_name: Fly App Name
         :param pulumi.Input[_builtins.str] hostname: Hostname to request certificates for, such as `example.com` or `*.example.com`.
                Required. Hostnames under `fly.dev` are not allowed.
+        :param pulumi.Input[Sequence[pulumi.Input['KeyTypesItem']]] key_types: Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,
+               `rsa`). Only the listed types get a certificate; without an RSA certificate, clients that
+               don't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`.
         :param pulumi.Input[Union['AppCertificatesAcmeQueryParamsArgs', 'AppCertificatesAcmeQueryParamsArgsDict', 'outputs.AppCertificatesAcmeQueryParams']] query_params: Query params to send with the API requests for this resource.
         """
         ...
@@ -124,6 +148,7 @@ class AppCertificatesAcme(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  app_name: pulumi.Input[Optional[_builtins.str]] = None,
                  hostname: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_types: pulumi.Input[Optional[Sequence[pulumi.Input['KeyTypesItem']]]] = None,
                  query_params: pulumi.Input[Optional[Union['AppCertificatesAcmeQueryParamsArgs', 'AppCertificatesAcmeQueryParamsArgsDict', 'outputs.AppCertificatesAcmeQueryParams']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -136,6 +161,7 @@ class AppCertificatesAcme(pulumi.CustomResource):
 
             __props__.__dict__["app_name"] = app_name
             __props__.__dict__["hostname"] = hostname
+            __props__.__dict__["key_types"] = key_types
             __props__.__dict__["query_params"] = query_params
             __props__.__dict__["acme_requested"] = None
             __props__.__dict__["certificates"] = None
@@ -174,6 +200,7 @@ class AppCertificatesAcme(pulumi.CustomResource):
         __props__.__dict__["dns_provider"] = None
         __props__.__dict__["dns_requirements"] = None
         __props__.__dict__["hostname"] = None
+        __props__.__dict__["key_types"] = None
         __props__.__dict__["query_params"] = None
         __props__.__dict__["rate_limited_until"] = None
         __props__.__dict__["status"] = None
@@ -234,6 +261,15 @@ class AppCertificatesAcme(pulumi.CustomResource):
         The hostname the certificate is for. May start with `*.` for a wildcard certificate.
         """
         return pulumi.get(self, "hostname")
+
+    @_builtins.property
+    @pulumi.getter(name="keyTypes")
+    def key_types(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+        `ecdsa-p256` and `rsa-2048` when none were.
+        """
+        return pulumi.get(self, "key_types")
 
     @_builtins.property
     @pulumi.getter(name="queryParams")

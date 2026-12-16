@@ -73,6 +73,11 @@ export class AppCertificatesCustom extends pulumi.CustomResource {
      */
     declare public readonly hostname: pulumi.Output<string | undefined>;
     /**
+     * Key types of the hostname's Fly.io-issued certificates: those set with key_types, or
+     * `ecdsa-p256` and `rsa-2048` when none were.
+     */
+    declare public /*out*/ readonly keyTypes: pulumi.Output<string[] | undefined>;
+    /**
      * PEM-encoded private key of the certificate. Required.
      */
     declare public readonly privateKey: pulumi.Output<string | undefined>;
@@ -119,6 +124,7 @@ export class AppCertificatesCustom extends pulumi.CustomResource {
             resourceInputs["configured"] = undefined /*out*/;
             resourceInputs["dnsProvider"] = undefined /*out*/;
             resourceInputs["dnsRequirements"] = undefined /*out*/;
+            resourceInputs["keyTypes"] = undefined /*out*/;
             resourceInputs["rateLimitedUntil"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["validation"] = undefined /*out*/;
@@ -131,6 +137,7 @@ export class AppCertificatesCustom extends pulumi.CustomResource {
             resourceInputs["dnsRequirements"] = undefined /*out*/;
             resourceInputs["fullchain"] = undefined /*out*/;
             resourceInputs["hostname"] = undefined /*out*/;
+            resourceInputs["keyTypes"] = undefined /*out*/;
             resourceInputs["privateKey"] = undefined /*out*/;
             resourceInputs["queryParams"] = undefined /*out*/;
             resourceInputs["rateLimitedUntil"] = undefined /*out*/;

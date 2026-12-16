@@ -238,6 +238,18 @@ export const HostStatus = {
  */
 export type HostStatus = (typeof HostStatus)[keyof typeof HostStatus];
 
+export const IssuedCertificateKeyType = {
+    EcdsaP256: "ecdsa-p256",
+    EcdsaP384: "ecdsa-p384",
+    Rsa2048: "rsa-2048",
+    Rsa3072: "rsa-3072",
+} as const;
+
+/**
+ * Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
+ */
+export type IssuedCertificateKeyType = (typeof IssuedCertificateKeyType)[keyof typeof IssuedCertificateKeyType];
+
 export const IssuedCertificateType = {
     Rsa: "rsa",
     Ecdsa: "ecdsa",
@@ -247,6 +259,15 @@ export const IssuedCertificateType = {
  * Key type of the certificate.
  */
 export type IssuedCertificateType = (typeof IssuedCertificateType)[keyof typeof IssuedCertificateType];
+
+export const KeyTypesItem = {
+    EcdsaP256: "ecdsa-p256",
+    EcdsaP384: "ecdsa-p384",
+    Rsa2048: "rsa-2048",
+    Rsa3072: "rsa-3072",
+} as const;
+
+export type KeyTypesItem = (typeof KeyTypesItem)[keyof typeof KeyTypesItem];
 
 export const LeaseResponseStatus = {
     Success: "success",

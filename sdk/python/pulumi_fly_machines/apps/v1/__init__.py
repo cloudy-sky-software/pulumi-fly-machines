@@ -50,6 +50,7 @@ from .machines_stop import *
 from .machines_suspend import *
 from .machines_uncordon import *
 from .secret import *
+from .secret_only import *
 from .secretkey import *
 from .secretkey_decrypt import *
 from .secretkey_encrypt import *

@@ -460,6 +460,13 @@
                     "type": "string",
                     "description": "The hostname the certificate is for. May start with `*.` for a wildcard certificate."
                 },
+                "keyTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Key types of the hostname's Fly.io-issued certificates: those set with key_types, or\n`ecdsa-p256` and `rsa-2048` when none were."
+                },
                 "rateLimitedUntil": {
                     "type": "string",
                     "description": "If Let's Encrypt is rate-limiting certificate requests for the hostname, when that ends."
@@ -641,6 +648,13 @@
                 "hostname": {
                     "type": "string",
                     "description": "The hostname the certificate is for. May start with `*.` for a wildcard certificate."
+                },
+                "keyTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Key types of the hostname's Fly.io-issued certificates: those set with key_types, or\n`ecdsa-p256` and `rsa-2048` when none were."
                 },
                 "ownershipTxtConfigured": {
                     "type": "boolean",
@@ -2704,12 +2718,38 @@
                     "type": "string",
                     "description": "When the certificate expires."
                 },
+                "keyType": {
+                    "$ref": "#/types/fly-machines:apps/v1:IssuedCertificateKeyType",
+                    "description": "Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised."
+                },
                 "type": {
                     "$ref": "#/types/fly-machines:apps/v1:IssuedCertificateType",
                     "description": "Key type of the certificate."
                 }
             },
             "type": "object"
+        },
+        "fly-machines:apps/v1:IssuedCertificateKeyType": {
+            "description": "Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "EcdsaP256",
+                    "value": "ecdsa-p256"
+                },
+                {
+                    "name": "EcdsaP384",
+                    "value": "ecdsa-p384"
+                },
+                {
+                    "name": "Rsa2048",
+                    "value": "rsa-2048"
+                },
+                {
+                    "name": "Rsa3072",
+                    "value": "rsa-3072"
+                }
+            ]
         },
         "fly-machines:apps/v1:IssuedCertificateType": {
             "description": "Key type of the certificate.",
@@ -2722,6 +2762,27 @@
                 {
                     "name": "Ecdsa",
                     "value": "ecdsa"
+                }
+            ]
+        },
+        "fly-machines:apps/v1:KeyTypesItem": {
+            "type": "string",
+            "enum": [
+                {
+                    "name": "EcdsaP256",
+                    "value": "ecdsa-p256"
+                },
+                {
+                    "name": "EcdsaP384",
+                    "value": "ecdsa-p384"
+                },
+                {
+                    "name": "Rsa2048",
+                    "value": "rsa-2048"
+                },
+                {
+                    "name": "Rsa3072",
+                    "value": "rsa-3072"
                 }
             ]
         },
@@ -4450,6 +4511,29 @@
                             "name": "SecretKeysValue"
                         }
                     }
+                }
+            },
+            "type": "object"
+        },
+        "fly-machines:apps/v1:SecretOnlyCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "fly-machines:apps/v1:SecretOnlyQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/fly-machines:apps/v1:SecretOnlyCreateQueryParams",
+                    "description": "Query params for the create operation."
                 }
             },
             "type": "object"
@@ -7897,6 +7981,13 @@
                     "type": "string",
                     "description": "The hostname the certificate is for. May start with `*.` for a wildcard certificate."
                 },
+                "keyTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Key types of the hostname's Fly.io-issued certificates: those set with key_types, or\n`ecdsa-p256` and `rsa-2048` when none were."
+                },
                 "queryParams": {
                     "$ref": "#/types/fly-machines:apps/v1:AppCertificatesAcmeQueryParams",
                     "description": "Query params to send with the API requests for this resource."
@@ -7930,6 +8021,13 @@
                 "hostname": {
                     "type": "string",
                     "description": "Hostname to request certificates for, such as `example.com` or `*.example.com`.\nRequired. Hostnames under `fly.dev` are not allowed."
+                },
+                "keyTypes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/fly-machines:apps/v1:KeyTypesItem"
+                    },
+                    "description": "Key types for the Fly.io-issued certificates, at most one per certificate type (`ecdsa`,\n`rsa`). Only the listed types get a certificate; without an RSA certificate, clients that\ndon't support ECDSA can't connect. Optional; the default is `ecdsa-p256` and `rsa-2048`."
                 },
                 "queryParams": {
                     "$ref": "#/types/fly-machines:apps/v1:AppCertificatesAcmeQueryParams",
@@ -7968,6 +8066,13 @@
                 "hostname": {
                     "type": "string",
                     "description": "The hostname the certificate is for. May start with `*.` for a wildcard certificate."
+                },
+                "keyTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Key types of the hostname's Fly.io-issued certificates: those set with key_types, or\n`ecdsa-p256` and `rsa-2048` when none were."
                 },
                 "queryParams": {
                     "$ref": "#/types/fly-machines:apps/v1:AppCertificatesCheckQueryParams",
@@ -8041,6 +8146,13 @@
                 "hostname": {
                     "type": "string",
                     "description": "The hostname the certificate is for. May start with `*.` for a wildcard certificate."
+                },
+                "keyTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Key types of the hostname's Fly.io-issued certificates: those set with key_types, or\n`ecdsa-p256` and `rsa-2048` when none were."
                 },
                 "privateKey": {
                     "type": "string",
@@ -8920,6 +9032,57 @@
                 },
                 "queryParams": {
                     "$ref": "#/types/fly-machines:apps/v1:SecretQueryParams",
+                    "description": "Query params to send with the API requests for this resource."
+                },
+                "secretName": {
+                    "type": "string",
+                    "description": "App secret name"
+                },
+                "value": {
+                    "type": "string",
+                    "description": "New value of the secret."
+                }
+            }
+        },
+        "fly-machines:apps/v1:SecretOnly": {
+            "properties": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "When the secret was first set. Only returned when reading secrets."
+                },
+                "digest": {
+                    "type": "string",
+                    "description": "Short fingerprint of the value, to tell whether it changed without revealing it. Omitted\nfor deleted secrets."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Name of the secret."
+                },
+                "queryParams": {
+                    "$ref": "#/types/fly-machines:apps/v1:SecretOnlyQueryParams",
+                    "description": "Query params to send with the API requests for this resource."
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "When the secret's value last changed. Only returned when reading secrets."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Value of the secret. Only returned with `show_secrets=true`, and when setting secrets."
+                },
+                "version": {
+                    "type": "integer",
+                    "description": "The app's secrets version after this change. Pass it as `min_secrets_version` when creating or\nupdating Machines so that they are guaranteed to see the change."
+                }
+            },
+            "type": "object",
+            "inputProperties": {
+                "appName": {
+                    "type": "string",
+                    "description": "Fly App Name"
+                },
+                "queryParams": {
+                    "$ref": "#/types/fly-machines:apps/v1:SecretOnlyQueryParams",
                     "description": "Query params to send with the API requests for this resource."
                 },
                 "secretName": {

@@ -59,6 +59,7 @@ _utilities.register(
    "fly-machines:apps/v1:MachinesSuspend": "MachinesSuspend",
    "fly-machines:apps/v1:MachinesUncordon": "MachinesUncordon",
    "fly-machines:apps/v1:Secret": "Secret",
+   "fly-machines:apps/v1:SecretOnly": "SecretOnly",
    "fly-machines:apps/v1:Secretkey": "Secretkey",
    "fly-machines:apps/v1:SecretkeyDecrypt": "SecretkeyDecrypt",
    "fly-machines:apps/v1:SecretkeyEncrypt": "SecretkeyEncrypt",

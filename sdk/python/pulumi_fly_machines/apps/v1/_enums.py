@@ -27,7 +27,9 @@ __all__ = [
     'Fstype',
     'GetMachinesWaitQueryParamsState',
     'HostStatus',
+    'IssuedCertificateKeyType',
     'IssuedCertificateType',
+    'KeyTypesItem',
     'LeaseResponseStatus',
     'ListMachinesProcessesQueryParamsOrder',
     'ListMachinesProcessesQueryParamsSortBy',
@@ -258,6 +260,17 @@ class HostStatus(_builtins.str, Enum):
     UNREACHABLE = "unreachable"
 
 
+@pulumi.type_token("fly-machines:apps/v1:IssuedCertificateKeyType")
+class IssuedCertificateKeyType(_builtins.str, Enum):
+    """
+    Key type and size of the certificate, such as `ecdsa-p384`. Null if not recognised.
+    """
+    ECDSA_P256 = "ecdsa-p256"
+    ECDSA_P384 = "ecdsa-p384"
+    RSA2048 = "rsa-2048"
+    RSA3072 = "rsa-3072"
+
+
 @pulumi.type_token("fly-machines:apps/v1:IssuedCertificateType")
 class IssuedCertificateType(_builtins.str, Enum):
     """
@@ -265,6 +278,14 @@ class IssuedCertificateType(_builtins.str, Enum):
     """
     RSA = "rsa"
     ECDSA = "ecdsa"
+
+
+@pulumi.type_token("fly-machines:apps/v1:KeyTypesItem")
+class KeyTypesItem(_builtins.str, Enum):
+    ECDSA_P256 = "ecdsa-p256"
+    ECDSA_P384 = "ecdsa-p384"
+    RSA2048 = "rsa-2048"
+    RSA3072 = "rsa-3072"
 
 
 @pulumi.type_token("fly-machines:apps/v1:LeaseResponseStatus")

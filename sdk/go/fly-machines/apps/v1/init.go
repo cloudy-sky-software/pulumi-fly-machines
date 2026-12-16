@@ -63,6 +63,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &MachinesUncordon{}
 	case "fly-machines:apps/v1:Secret":
 		r = &Secret{}
+	case "fly-machines:apps/v1:SecretOnly":
+		r = &SecretOnly{}
 	case "fly-machines:apps/v1:Secretkey":
 		r = &Secretkey{}
 	case "fly-machines:apps/v1:SecretkeyDecrypt":
