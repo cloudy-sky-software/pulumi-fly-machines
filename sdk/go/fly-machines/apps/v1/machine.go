@@ -59,8 +59,8 @@ type Machine struct {
 	// to see those changes. This field belongs at the top level of the request body, not in
 	// `config`. If omitted, the app's current secrets version is looked up for you.
 	MinSecretsVersion pulumi.IntPtrOutput `pulumi:"minSecretsVersion"`
-	// Name of the Machine. Generated when not provided at creation. Names are not required
-	// to be unique.
+	// Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+	// best-effort basis). Generated when not provided at creation.
 	Name pulumi.StringPtrOutput `pulumi:"name"`
 	// Nonce of the lease acquired on the Machine at creation. Only returned when creating a
 	// Machine with `lease_ttl` set. Pass it in the `fly-machine-lease-nonce` header to act on
@@ -155,8 +155,8 @@ type machineArgs struct {
 	// to see those changes. This field belongs at the top level of the request body, not in
 	// `config`. If omitted, the app's current secrets version is looked up for you.
 	MinSecretsVersion *int `pulumi:"minSecretsVersion"`
-	// Name for this Machine. If omitted, one is generated for you. Names are not required to be
-	// unique.
+	// Unique name for this Machine within the app. If omitted, one is generated for you. Names of
+	// destroyed Machines can be reused. Uniqueness is enforced on a best-effort basis.
 	Name *string `pulumi:"name"`
 	// Query params to send with the API requests for this resource.
 	QueryParams *MachineQueryParams `pulumi:"queryParams"`
@@ -193,8 +193,8 @@ type MachineArgs struct {
 	// to see those changes. This field belongs at the top level of the request body, not in
 	// `config`. If omitted, the app's current secrets version is looked up for you.
 	MinSecretsVersion pulumi.IntPtrInput
-	// Name for this Machine. If omitted, one is generated for you. Names are not required to be
-	// unique.
+	// Unique name for this Machine within the app. If omitted, one is generated for you. Names of
+	// destroyed Machines can be reused. Uniqueness is enforced on a best-effort basis.
 	Name pulumi.StringPtrInput
 	// Query params to send with the API requests for this resource.
 	QueryParams MachineQueryParamsPtrInput
@@ -338,8 +338,8 @@ func (o MachineOutput) MinSecretsVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Machine) pulumi.IntPtrOutput { return v.MinSecretsVersion }).(pulumi.IntPtrOutput)
 }
 
-// Name of the Machine. Generated when not provided at creation. Names are not required
-// to be unique.
+// Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+// best-effort basis). Generated when not provided at creation.
 func (o MachineOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Machine) pulumi.StringPtrOutput { return v.Name }).(pulumi.StringPtrOutput)
 }

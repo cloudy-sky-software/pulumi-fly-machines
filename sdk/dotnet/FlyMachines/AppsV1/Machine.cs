@@ -111,8 +111,8 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         public Output<int?> MinSecretsVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the Machine. Generated when not provided at creation. Names are not required
-        /// to be unique.
+        /// Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+        /// best-effort basis). Generated when not provided at creation.
         /// </summary>
         [Output("name")]
         public Output<string?> Name { get; private set; } = null!;
@@ -265,8 +265,8 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         public Input<int>? MinSecretsVersion { get; set; }
 
         /// <summary>
-        /// Name for this Machine. If omitted, one is generated for you. Names are not required to be
-        /// unique.
+        /// Unique name for this Machine within the app. If omitted, one is generated for you. Names of
+        /// destroyed Machines can be reused. Uniqueness is enforced on a best-effort basis.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

@@ -200,8 +200,8 @@ class GetMachineResult:
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name of the Machine. Generated when not provided at creation. Names are not required
-        to be unique.
+        Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+        best-effort basis). Generated when not provided at creation.
         """
         return pulumi.get(self, "name")
 

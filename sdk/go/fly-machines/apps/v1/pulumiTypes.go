@@ -15656,8 +15656,8 @@ type MachineType struct {
 	// The lease currently held on the Machine. Only returned when `include_leases=true`
 	// was requested and a lease is held.
 	Lease *MachineLease `pulumi:"lease"`
-	// Name of the Machine. Generated when not provided at creation. Names are not required
-	// to be unique.
+	// Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+	// best-effort basis). Generated when not provided at creation.
 	Name *string `pulumi:"name"`
 	// Nonce of the lease acquired on the Machine at creation. Only returned when creating a
 	// Machine with `lease_ttl` set. Pass it in the `fly-machine-lease-nonce` header to act on
@@ -15771,8 +15771,8 @@ func (o MachineTypeOutput) Lease() MachineLeasePtrOutput {
 	return o.ApplyT(func(v MachineType) *MachineLease { return v.Lease }).(MachineLeasePtrOutput)
 }
 
-// Name of the Machine. Generated when not provided at creation. Names are not required
-// to be unique.
+// Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+// best-effort basis). Generated when not provided at creation.
 func (o MachineTypeOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v MachineType) *string { return v.Name }).(pulumi.StringPtrOutput)
 }

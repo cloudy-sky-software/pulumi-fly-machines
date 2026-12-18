@@ -1961,8 +1961,8 @@ export namespace apps {
              */
             lease?: outputs.apps.v1.MachineLease;
             /**
-             * Name of the Machine. Generated when not provided at creation. Names are not required
-             * to be unique.
+             * Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+             * best-effort basis). Generated when not provided at creation.
              */
             name?: string;
             /**

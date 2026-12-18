@@ -6352,8 +6352,8 @@ class Machine(dict):
                Deprecated: use `version`.
         :param 'MachineLease' lease: The lease currently held on the Machine. Only returned when `include_leases=true`
                was requested and a lease is held.
-        :param _builtins.str name: Name of the Machine. Generated when not provided at creation. Names are not required
-               to be unique.
+        :param _builtins.str name: Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+               best-effort basis). Generated when not provided at creation.
         :param _builtins.str nonce: Nonce of the lease acquired on the Machine at creation. Only returned when creating a
                Machine with `lease_ttl` set. Pass it in the `fly-machine-lease-nonce` header to act on
                the Machine while the lease is held.
@@ -6524,8 +6524,8 @@ class Machine(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        Name of the Machine. Generated when not provided at creation. Names are not required
-        to be unique.
+        Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+        best-effort basis). Generated when not provided at creation.
         """
         return pulumi.get(self, "name")
 
