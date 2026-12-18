@@ -4897,8 +4897,8 @@ components:
         name:
           type: string
           description: |-
-            Name for this Machine. If omitted, one is generated for you. Names are not required to be
-            unique.
+            Unique name for this Machine within the app. If omitted, one is generated for you. Names of
+            destroyed Machines can be reused. Uniqueness is enforced on a best-effort basis.
         region:
           type: string
           description: |-
@@ -5488,8 +5488,8 @@ components:
         name:
           type: string
           description: |-
-            Name of the Machine. Generated when not provided at creation. Names are not required
-            to be unique.
+            Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+            best-effort basis). Generated when not provided at creation.
         nonce:
           type: string
           description: |-

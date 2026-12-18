@@ -43,8 +43,8 @@ class MachineArgs:
                returned by the endpoints that set or delete app secrets, so that the Machine is guaranteed
                to see those changes. This field belongs at the top level of the request body, not in
                `config`. If omitted, the app's current secrets version is looked up for you.
-        :param pulumi.Input[_builtins.str] name: Name for this Machine. If omitted, one is generated for you. Names are not required to be
-               unique.
+        :param pulumi.Input[_builtins.str] name: Unique name for this Machine within the app. If omitted, one is generated for you. Names of
+               destroyed Machines can be reused. Uniqueness is enforced on a best-effort basis.
         :param pulumi.Input['MachineQueryParamsArgs'] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] region: The region to create the Machine in, such as `iad`. Also accepts a comma-separated list
                of regions and region groups (`any`, `us`, `na`, `sa`, `eu`, `apac`, `africa`,
@@ -137,8 +137,8 @@ class MachineArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name for this Machine. If omitted, one is generated for you. Names are not required to be
-        unique.
+        Unique name for this Machine within the app. If omitted, one is generated for you. Names of
+        destroyed Machines can be reused. Uniqueness is enforced on a best-effort basis.
         """
         return pulumi.get(self, "name")
 
@@ -246,8 +246,8 @@ class Machine(pulumi.CustomResource):
                returned by the endpoints that set or delete app secrets, so that the Machine is guaranteed
                to see those changes. This field belongs at the top level of the request body, not in
                `config`. If omitted, the app's current secrets version is looked up for you.
-        :param pulumi.Input[_builtins.str] name: Name for this Machine. If omitted, one is generated for you. Names are not required to be
-               unique.
+        :param pulumi.Input[_builtins.str] name: Unique name for this Machine within the app. If omitted, one is generated for you. Names of
+               destroyed Machines can be reused. Uniqueness is enforced on a best-effort basis.
         :param pulumi.Input[Union['MachineQueryParamsArgs', 'MachineQueryParamsArgsDict', 'outputs.MachineQueryParams']] query_params: Query params to send with the API requests for this resource.
         :param pulumi.Input[_builtins.str] region: The region to create the Machine in, such as `iad`. Also accepts a comma-separated list
                of regions and region groups (`any`, `us`, `na`, `sa`, `eu`, `apac`, `africa`,
@@ -512,8 +512,8 @@ class Machine(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Name of the Machine. Generated when not provided at creation. Names are not required
-        to be unique.
+        Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+        best-effort basis). Generated when not provided at creation.
         """
         return pulumi.get(self, "name")
 

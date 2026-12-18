@@ -116,8 +116,8 @@ export class Machine extends pulumi.CustomResource {
      */
     declare public readonly minSecretsVersion: pulumi.Output<number | undefined>;
     /**
-     * Name of the Machine. Generated when not provided at creation. Names are not required
-     * to be unique.
+     * Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+     * best-effort basis). Generated when not provided at creation.
      */
     declare public readonly name: pulumi.Output<string | undefined>;
     /**
@@ -266,8 +266,8 @@ export interface MachineArgs {
      */
     minSecretsVersion?: pulumi.Input<number | undefined>;
     /**
-     * Name for this Machine. If omitted, one is generated for you. Names are not required to be
-     * unique.
+     * Unique name for this Machine within the app. If omitted, one is generated for you. Names of
+     * destroyed Machines can be reused. Uniqueness is enforced on a best-effort basis.
      */
     name?: pulumi.Input<string | undefined>;
     /**

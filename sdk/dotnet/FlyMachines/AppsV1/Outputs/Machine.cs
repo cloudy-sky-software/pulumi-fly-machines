@@ -78,8 +78,8 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1.Outputs
         /// </summary>
         public readonly Outputs.MachineLease? Lease;
         /// <summary>
-        /// Name of the Machine. Generated when not provided at creation. Names are not required
-        /// to be unique.
+        /// Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
+        /// best-effort basis). Generated when not provided at creation.
         /// </summary>
         public readonly string? Name;
         /// <summary>
