@@ -3980,6 +3980,20 @@ export namespace postgres {
              * Query params for the delete operation.
              */
             delete?: pulumi.Input<inputs.postgres.v1.PostgresUserDeleteQueryParamsArgs | undefined>;
+            /**
+             * Query params for the update operation.
+             */
+            update?: pulumi.Input<inputs.postgres.v1.PostgresUserUpdateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface PostgresUserUpdateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         }
 
         /**

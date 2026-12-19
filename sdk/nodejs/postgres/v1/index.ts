@@ -5,10 +5,6 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../../utilities";
 
 // Export members:
-export { ExecutePostgresUsersRoleArgs } from "./executePostgresUsersRole";
-export const executePostgresUsersRole: typeof import("./executePostgresUsersRole").executePostgresUsersRole = null as any;
-utilities.lazyLoad(exports, ["executePostgresUsersRole"], () => require("./executePostgresUsersRole"));
-
 export { GetPostgresArgs, GetPostgresResult, GetPostgresOutputArgs } from "./getPostgres";
 export const getPostgres: typeof import("./getPostgres").getPostgres = null as any;
 export const getPostgresOutput: typeof import("./getPostgres").getPostgresOutput = null as any;
