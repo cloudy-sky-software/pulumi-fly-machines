@@ -88,7 +88,6 @@
         "platform/v1/getPlatformRegion.ts",
         "platform/v1/index.ts",
         "postgres/index.ts",
-        "postgres/v1/executePostgresUsersRole.ts",
         "postgres/v1/getPostgres.ts",
         "postgres/v1/getPostgresMaintenanceWindow.ts",
         "postgres/v1/getPostgresQueriesActive.ts",

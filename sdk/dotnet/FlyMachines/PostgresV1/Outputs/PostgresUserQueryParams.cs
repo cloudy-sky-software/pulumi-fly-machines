@@ -25,15 +25,22 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.PostgresV1.Outputs
         /// Query params for the delete operation.
         /// </summary>
         public readonly Outputs.PostgresUserDeleteQueryParams? Delete;
+        /// <summary>
+        /// Query params for the update operation.
+        /// </summary>
+        public readonly Outputs.PostgresUserUpdateQueryParams? Update;
 
         [OutputConstructor]
         private PostgresUserQueryParams(
             Outputs.PostgresUserCreateQueryParams? create,
 
-            Outputs.PostgresUserDeleteQueryParams? delete)
+            Outputs.PostgresUserDeleteQueryParams? delete,
+
+            Outputs.PostgresUserUpdateQueryParams? update)
         {
             Create = create;
             Delete = delete;
+            Update = update;
         }
     }
 }
