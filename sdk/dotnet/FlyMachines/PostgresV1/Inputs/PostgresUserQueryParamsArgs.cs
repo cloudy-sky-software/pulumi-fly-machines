@@ -28,6 +28,12 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.PostgresV1.Inputs
         [Input("delete")]
         public Input<Inputs.PostgresUserDeleteQueryParamsArgs>? Delete { get; set; }
 
+        /// <summary>
+        /// Query params for the update operation.
+        /// </summary>
+        [Input("update")]
+        public Input<Inputs.PostgresUserUpdateQueryParamsArgs>? Update { get; set; }
+
         public PostgresUserQueryParamsArgs()
         {
         }

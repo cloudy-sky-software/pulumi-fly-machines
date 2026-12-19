@@ -4753,6 +4753,20 @@ export namespace postgres {
              * Query params for the delete operation.
              */
             delete?: outputs.postgres.v1.PostgresUserDeleteQueryParams;
+            /**
+             * Query params for the update operation.
+             */
+            update?: outputs.postgres.v1.PostgresUserUpdateQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface PostgresUserUpdateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**

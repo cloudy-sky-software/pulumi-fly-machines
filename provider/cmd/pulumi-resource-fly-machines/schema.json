@@ -7387,6 +7387,10 @@
                 "delete": {
                     "$ref": "#/types/fly-machines:postgres/v1:PostgresUserDeleteQueryParams",
                     "description": "Query params for the delete operation."
+                },
+                "update": {
+                    "$ref": "#/types/fly-machines:postgres/v1:PostgresUserUpdateQueryParams",
+                    "description": "Query params for the update operation."
                 }
             },
             "type": "object"
@@ -7408,6 +7412,19 @@
                     "value": "reader"
                 }
             ]
+        },
+        "fly-machines:postgres/v1:PostgresUserUpdateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
         },
         "fly-machines:postgres/v1:PostgresUsersRotatePasswordCreateQueryParams": {
             "description": "Query params for the API request.",
@@ -10995,25 +11012,6 @@
             "outputs": {
                 "$ref": "#/types/fly-machines:platform/v1:MainRegionResponse"
             }
-        },
-        "fly-machines:postgres/v1:executePostgresUsersRole": {
-            "inputs": {
-                "properties": {
-                    "postgresClusterId": {
-                        "type": "string",
-                        "description": "Managed Postgres Cluster ID"
-                    },
-                    "username": {
-                        "type": "string",
-                        "description": "Postgres User Name"
-                    }
-                },
-                "required": [
-                    "postgresClusterId",
-                    "username"
-                ]
-            },
-            "outputs": {}
         },
         "fly-machines:postgres/v1:getPostgres": {
             "inputs": {

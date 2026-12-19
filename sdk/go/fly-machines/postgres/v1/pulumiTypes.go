@@ -7217,6 +7217,8 @@ type PostgresUserQueryParams struct {
 	Create *PostgresUserCreateQueryParams `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete *PostgresUserDeleteQueryParams `pulumi:"delete"`
+	// Query params for the update operation.
+	Update *PostgresUserUpdateQueryParams `pulumi:"update"`
 }
 
 // PostgresUserQueryParamsInput is an input type that accepts PostgresUserQueryParamsArgs and PostgresUserQueryParamsOutput values.
@@ -7236,6 +7238,8 @@ type PostgresUserQueryParamsArgs struct {
 	Create PostgresUserCreateQueryParamsPtrInput `pulumi:"create"`
 	// Query params for the delete operation.
 	Delete PostgresUserDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the update operation.
+	Update PostgresUserUpdateQueryParamsPtrInput `pulumi:"update"`
 }
 
 func (PostgresUserQueryParamsArgs) ElementType() reflect.Type {
@@ -7326,6 +7330,11 @@ func (o PostgresUserQueryParamsOutput) Delete() PostgresUserDeleteQueryParamsPtr
 	return o.ApplyT(func(v PostgresUserQueryParams) *PostgresUserDeleteQueryParams { return v.Delete }).(PostgresUserDeleteQueryParamsPtrOutput)
 }
 
+// Query params for the update operation.
+func (o PostgresUserQueryParamsOutput) Update() PostgresUserUpdateQueryParamsPtrOutput {
+	return o.ApplyT(func(v PostgresUserQueryParams) *PostgresUserUpdateQueryParams { return v.Update }).(PostgresUserUpdateQueryParamsPtrOutput)
+}
+
 type PostgresUserQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
 func (PostgresUserQueryParamsPtrOutput) ElementType() reflect.Type {
@@ -7368,6 +7377,156 @@ func (o PostgresUserQueryParamsPtrOutput) Delete() PostgresUserDeleteQueryParams
 		}
 		return v.Delete
 	}).(PostgresUserDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the update operation.
+func (o PostgresUserQueryParamsPtrOutput) Update() PostgresUserUpdateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *PostgresUserQueryParams) *PostgresUserUpdateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(PostgresUserUpdateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type PostgresUserUpdateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// PostgresUserUpdateQueryParamsInput is an input type that accepts PostgresUserUpdateQueryParamsArgs and PostgresUserUpdateQueryParamsOutput values.
+// You can construct a concrete instance of `PostgresUserUpdateQueryParamsInput` via:
+//
+//	PostgresUserUpdateQueryParamsArgs{...}
+type PostgresUserUpdateQueryParamsInput interface {
+	pulumi.Input
+
+	ToPostgresUserUpdateQueryParamsOutput() PostgresUserUpdateQueryParamsOutput
+	ToPostgresUserUpdateQueryParamsOutputWithContext(context.Context) PostgresUserUpdateQueryParamsOutput
+}
+
+// Query params for the API request.
+type PostgresUserUpdateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (PostgresUserUpdateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresUserUpdateQueryParams)(nil)).Elem()
+}
+
+func (i PostgresUserUpdateQueryParamsArgs) ToPostgresUserUpdateQueryParamsOutput() PostgresUserUpdateQueryParamsOutput {
+	return i.ToPostgresUserUpdateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i PostgresUserUpdateQueryParamsArgs) ToPostgresUserUpdateQueryParamsOutputWithContext(ctx context.Context) PostgresUserUpdateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresUserUpdateQueryParamsOutput)
+}
+
+func (i PostgresUserUpdateQueryParamsArgs) ToPostgresUserUpdateQueryParamsPtrOutput() PostgresUserUpdateQueryParamsPtrOutput {
+	return i.ToPostgresUserUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i PostgresUserUpdateQueryParamsArgs) ToPostgresUserUpdateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresUserUpdateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresUserUpdateQueryParamsOutput).ToPostgresUserUpdateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// PostgresUserUpdateQueryParamsPtrInput is an input type that accepts PostgresUserUpdateQueryParamsArgs, PostgresUserUpdateQueryParamsPtr and PostgresUserUpdateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `PostgresUserUpdateQueryParamsPtrInput` via:
+//
+//	        PostgresUserUpdateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type PostgresUserUpdateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToPostgresUserUpdateQueryParamsPtrOutput() PostgresUserUpdateQueryParamsPtrOutput
+	ToPostgresUserUpdateQueryParamsPtrOutputWithContext(context.Context) PostgresUserUpdateQueryParamsPtrOutput
+}
+
+type postgresUserUpdateQueryParamsPtrType PostgresUserUpdateQueryParamsArgs
+
+func PostgresUserUpdateQueryParamsPtr(v *PostgresUserUpdateQueryParamsArgs) PostgresUserUpdateQueryParamsPtrInput {
+	return (*postgresUserUpdateQueryParamsPtrType)(v)
+}
+
+func (*postgresUserUpdateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresUserUpdateQueryParams)(nil)).Elem()
+}
+
+func (i *postgresUserUpdateQueryParamsPtrType) ToPostgresUserUpdateQueryParamsPtrOutput() PostgresUserUpdateQueryParamsPtrOutput {
+	return i.ToPostgresUserUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *postgresUserUpdateQueryParamsPtrType) ToPostgresUserUpdateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresUserUpdateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresUserUpdateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type PostgresUserUpdateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (PostgresUserUpdateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresUserUpdateQueryParams)(nil)).Elem()
+}
+
+func (o PostgresUserUpdateQueryParamsOutput) ToPostgresUserUpdateQueryParamsOutput() PostgresUserUpdateQueryParamsOutput {
+	return o
+}
+
+func (o PostgresUserUpdateQueryParamsOutput) ToPostgresUserUpdateQueryParamsOutputWithContext(ctx context.Context) PostgresUserUpdateQueryParamsOutput {
+	return o
+}
+
+func (o PostgresUserUpdateQueryParamsOutput) ToPostgresUserUpdateQueryParamsPtrOutput() PostgresUserUpdateQueryParamsPtrOutput {
+	return o.ToPostgresUserUpdateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresUserUpdateQueryParamsOutput) ToPostgresUserUpdateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresUserUpdateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresUserUpdateQueryParams) *PostgresUserUpdateQueryParams {
+		return &v
+	}).(PostgresUserUpdateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o PostgresUserUpdateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v PostgresUserUpdateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type PostgresUserUpdateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (PostgresUserUpdateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresUserUpdateQueryParams)(nil)).Elem()
+}
+
+func (o PostgresUserUpdateQueryParamsPtrOutput) ToPostgresUserUpdateQueryParamsPtrOutput() PostgresUserUpdateQueryParamsPtrOutput {
+	return o
+}
+
+func (o PostgresUserUpdateQueryParamsPtrOutput) ToPostgresUserUpdateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresUserUpdateQueryParamsPtrOutput {
+	return o
+}
+
+func (o PostgresUserUpdateQueryParamsPtrOutput) Elem() PostgresUserUpdateQueryParamsOutput {
+	return o.ApplyT(func(v *PostgresUserUpdateQueryParams) PostgresUserUpdateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret PostgresUserUpdateQueryParams
+		return ret
+	}).(PostgresUserUpdateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o PostgresUserUpdateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *PostgresUserUpdateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
 }
 
 // Query params for the API request.
@@ -7850,6 +8009,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresUserDeleteQueryParamsPtrInput)(nil)).Elem(), PostgresUserDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresUserQueryParamsInput)(nil)).Elem(), PostgresUserQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresUserQueryParamsPtrInput)(nil)).Elem(), PostgresUserQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresUserUpdateQueryParamsInput)(nil)).Elem(), PostgresUserUpdateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresUserUpdateQueryParamsPtrInput)(nil)).Elem(), PostgresUserUpdateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresUsersRotatePasswordCreateQueryParamsInput)(nil)).Elem(), PostgresUsersRotatePasswordCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresUsersRotatePasswordCreateQueryParamsPtrInput)(nil)).Elem(), PostgresUsersRotatePasswordCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresUsersRotatePasswordQueryParamsInput)(nil)).Elem(), PostgresUsersRotatePasswordQueryParamsArgs{})
@@ -7971,6 +8132,8 @@ func init() {
 	pulumi.RegisterOutputType(PostgresUserDeleteQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(PostgresUserQueryParamsOutput{})
 	pulumi.RegisterOutputType(PostgresUserQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(PostgresUserUpdateQueryParamsOutput{})
+	pulumi.RegisterOutputType(PostgresUserUpdateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(PostgresUsersRotatePasswordCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(PostgresUsersRotatePasswordCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(PostgresUsersRotatePasswordQueryParamsOutput{})
