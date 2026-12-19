@@ -5179,6 +5179,12 @@ paths:
                             schema:
                                 $ref: '#/components/schemas/LeaseErrorResponse'
                     description: Someone else holds a lease on the Machine.
+                "412":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/LeaseErrorResponse'
+                    description: The Machine or its lease changed during acquisition.
             summary: Create Lease
             tags:
                 - Machines
