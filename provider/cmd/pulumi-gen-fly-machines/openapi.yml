@@ -4888,6 +4888,15 @@ components:
           description: An object defining the Machine configuration
           allOf:
             - $ref: "#/components/schemas/fly.MachineConfig"
+        image_pins:
+          type: object
+          description: |-
+            Map exact image names in config to manifest digests for this request.
+            Without containers or volumes, an empty value for config.image
+            and any file aliases pins the digest returned in image_ref.
+            The original image names remain visible in FLY_IMAGE_REF.
+          allOf:
+            - $ref: "#/components/schemas/main.imagePins"
         lease_ttl:
           type: integer
           description: |-
@@ -6513,6 +6522,14 @@ components:
             get or a previous update. When set and it is no longer the Machine's current version,
             the update is rejected with 409 Conflict and nothing changes. Omit it to update
             unconditionally.
+        image_pins:
+          type: object
+          description: |-
+            Map exact image names in config to manifest digests for this request.
+            Without containers or volumes, an empty value for config.image
+            and any file aliases pins the digest returned in image_ref.
+          allOf:
+            - $ref: "#/components/schemas/main.imagePins"
         lease_ttl:
           type: integer
           description: Ignored. Use the lease endpoints to lease an existing Machine.
@@ -6719,7 +6736,9 @@ components:
           description: Always true.
         state:
           type: string
-          description: The state the Machine reached, one of the requested states.
+          description: |-
+            The state the Machine reached. If you specify a version and wait only for
+            `stopped`, the response can also report `replaced`.
         version:
           type: string
           description: ID of the Machine version that reached `state`.
@@ -8293,6 +8312,10 @@ components:
             organization's Machine limit in it.
           items:
             $ref: "#/components/schemas/placement.RegionPlacement"
+    main.imagePins:
+      type: object
+      additionalProperties:
+        type: string
     main.memoryResponse:
       type: object
       properties:

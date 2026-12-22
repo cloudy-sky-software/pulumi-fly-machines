@@ -146,6 +146,8 @@ __all__ = [
     'GetSecretkeyQueryParamsDict',
     'GetVolumeQueryParams',
     'GetVolumeQueryParamsDict',
+    'ImagePinsArgs',
+    'ImagePinsArgsDict',
     'ListAppCertificatesQueryParams',
     'ListAppCertificatesQueryParamsDict',
     'ListAppIPAssignmentsQueryParams',
@@ -6333,6 +6335,27 @@ class GetVolumeQueryParams:
     @additional_params.setter
     def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
         pulumi.set(self, "additional_params", value)
+
+
+class ImagePinsArgsDict(TypedDict):
+    """
+    Map exact image names in config to manifest digests for this request.
+    Without containers or volumes, an empty value for config.image
+    and any file aliases pins the digest returned in image_ref.
+    The original image names remain visible in FLY_IMAGE_REF.
+    """
+    pass
+
+@pulumi.input_type
+class ImagePinsArgs:
+    def __init__(__self__):
+        """
+        Map exact image names in config to manifest digests for this request.
+        Without containers or volumes, an empty value for config.image
+        and any file aliases pins the digest returned in image_ref.
+        The original image names remain visible in FLY_IMAGE_REF.
+        """
+        pass
 
 
 class ListAppCertificatesQueryParamsDict(TypedDict):

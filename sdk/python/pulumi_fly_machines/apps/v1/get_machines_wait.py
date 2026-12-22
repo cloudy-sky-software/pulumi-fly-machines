@@ -60,7 +60,8 @@ class GetMachinesWaitResult:
     @pulumi.getter
     def state(self) -> Optional[_builtins.str]:
         """
-        The state the Machine reached, one of the requested states.
+        The state the Machine reached. If you specify a version and wait only for
+        `stopped`, the response can also report `replaced`.
         """
         return pulumi.get(self, "state")
 

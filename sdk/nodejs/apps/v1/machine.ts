@@ -82,6 +82,13 @@ export class Machine extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly hostStatus: pulumi.Output<enums.apps.v1.HostStatus | undefined>;
     /**
+     * Map exact image names in config to manifest digests for this request.
+     * Without containers or volumes, an empty value for config.image
+     * and any file aliases pins the digest returned in image_ref.
+     * The original image names remain visible in FLY_IMAGE_REF.
+     */
+    declare public readonly imagePins: pulumi.Output<outputs.apps.v1.ImagePins | undefined>;
+    /**
      * The image the Machine runs, as resolved when it was last created or updated.
      */
     declare public /*out*/ readonly imageRef: pulumi.Output<outputs.apps.v1.MachineImageRef | undefined>;
@@ -187,6 +194,7 @@ export class Machine extends pulumi.CustomResource {
         if (!opts.id) {
             resourceInputs["appName"] = args?.appName;
             resourceInputs["config"] = args?.config;
+            resourceInputs["imagePins"] = args?.imagePins;
             resourceInputs["leaseTtl"] = args?.leaseTtl;
             resourceInputs["minSecretsVersion"] = args?.minSecretsVersion;
             resourceInputs["name"] = args?.name;
@@ -218,6 +226,7 @@ export class Machine extends pulumi.CustomResource {
             resourceInputs["events"] = undefined /*out*/;
             resourceInputs["hostFeatures"] = undefined /*out*/;
             resourceInputs["hostStatus"] = undefined /*out*/;
+            resourceInputs["imagePins"] = undefined /*out*/;
             resourceInputs["imageRef"] = undefined /*out*/;
             resourceInputs["incompleteConfig"] = undefined /*out*/;
             resourceInputs["instanceId"] = undefined /*out*/;
@@ -253,6 +262,13 @@ export interface MachineArgs {
      * An object defining the Machine configuration
      */
     config?: pulumi.Input<inputs.apps.v1.ConfigArgs | undefined>;
+    /**
+     * Map exact image names in config to manifest digests for this request.
+     * Without containers or volumes, an empty value for config.image
+     * and any file aliases pins the digest returned in image_ref.
+     * The original image names remain visible in FLY_IMAGE_REF.
+     */
+    imagePins?: pulumi.Input<inputs.apps.v1.ImagePinsArgs | undefined>;
     /**
      * Acquire a lease on the new Machine that lasts this many seconds. The response's `nonce`
      * field holds the lease nonce.

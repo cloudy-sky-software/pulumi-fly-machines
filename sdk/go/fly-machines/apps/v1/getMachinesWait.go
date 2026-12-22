@@ -36,7 +36,8 @@ type GetMachinesWaitResult struct {
 	EventId *string `pulumi:"eventId"`
 	// Always true.
 	Ok *bool `pulumi:"ok"`
-	// The state the Machine reached, one of the requested states.
+	// The state the Machine reached. If you specify a version and wait only for
+	// `stopped`, the response can also report `replaced`.
 	State *string `pulumi:"state"`
 	// ID of the Machine version that reached `state`.
 	Version *string `pulumi:"version"`
@@ -85,7 +86,8 @@ func (o GetMachinesWaitResultOutput) Ok() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetMachinesWaitResult) *bool { return v.Ok }).(pulumi.BoolPtrOutput)
 }
 
-// The state the Machine reached, one of the requested states.
+// The state the Machine reached. If you specify a version and wait only for
+// `stopped`, the response can also report `replaced`.
 func (o GetMachinesWaitResultOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetMachinesWaitResult) *string { return v.State }).(pulumi.StringPtrOutput)
 }

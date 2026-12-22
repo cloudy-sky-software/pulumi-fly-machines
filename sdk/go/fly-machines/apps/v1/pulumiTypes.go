@@ -12877,6 +12877,136 @@ func (o IPAssignmentNetworkPtrOutput) OrgSlug() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Map exact image names in config to manifest digests for this request.
+// Without containers or volumes, an empty value for config.image
+// and any file aliases pins the digest returned in image_ref.
+// The original image names remain visible in FLY_IMAGE_REF.
+type ImagePins struct {
+}
+
+// ImagePinsInput is an input type that accepts ImagePinsArgs and ImagePinsOutput values.
+// You can construct a concrete instance of `ImagePinsInput` via:
+//
+//	ImagePinsArgs{...}
+type ImagePinsInput interface {
+	pulumi.Input
+
+	ToImagePinsOutput() ImagePinsOutput
+	ToImagePinsOutputWithContext(context.Context) ImagePinsOutput
+}
+
+// Map exact image names in config to manifest digests for this request.
+// Without containers or volumes, an empty value for config.image
+// and any file aliases pins the digest returned in image_ref.
+// The original image names remain visible in FLY_IMAGE_REF.
+type ImagePinsArgs struct {
+}
+
+func (ImagePinsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagePins)(nil)).Elem()
+}
+
+func (i ImagePinsArgs) ToImagePinsOutput() ImagePinsOutput {
+	return i.ToImagePinsOutputWithContext(context.Background())
+}
+
+func (i ImagePinsArgs) ToImagePinsOutputWithContext(ctx context.Context) ImagePinsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagePinsOutput)
+}
+
+func (i ImagePinsArgs) ToImagePinsPtrOutput() ImagePinsPtrOutput {
+	return i.ToImagePinsPtrOutputWithContext(context.Background())
+}
+
+func (i ImagePinsArgs) ToImagePinsPtrOutputWithContext(ctx context.Context) ImagePinsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagePinsOutput).ToImagePinsPtrOutputWithContext(ctx)
+}
+
+// ImagePinsPtrInput is an input type that accepts ImagePinsArgs, ImagePinsPtr and ImagePinsPtrOutput values.
+// You can construct a concrete instance of `ImagePinsPtrInput` via:
+//
+//	        ImagePinsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImagePinsPtrInput interface {
+	pulumi.Input
+
+	ToImagePinsPtrOutput() ImagePinsPtrOutput
+	ToImagePinsPtrOutputWithContext(context.Context) ImagePinsPtrOutput
+}
+
+type imagePinsPtrType ImagePinsArgs
+
+func ImagePinsPtr(v *ImagePinsArgs) ImagePinsPtrInput {
+	return (*imagePinsPtrType)(v)
+}
+
+func (*imagePinsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagePins)(nil)).Elem()
+}
+
+func (i *imagePinsPtrType) ToImagePinsPtrOutput() ImagePinsPtrOutput {
+	return i.ToImagePinsPtrOutputWithContext(context.Background())
+}
+
+func (i *imagePinsPtrType) ToImagePinsPtrOutputWithContext(ctx context.Context) ImagePinsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImagePinsPtrOutput)
+}
+
+// Map exact image names in config to manifest digests for this request.
+// Without containers or volumes, an empty value for config.image
+// and any file aliases pins the digest returned in image_ref.
+// The original image names remain visible in FLY_IMAGE_REF.
+type ImagePinsOutput struct{ *pulumi.OutputState }
+
+func (ImagePinsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImagePins)(nil)).Elem()
+}
+
+func (o ImagePinsOutput) ToImagePinsOutput() ImagePinsOutput {
+	return o
+}
+
+func (o ImagePinsOutput) ToImagePinsOutputWithContext(ctx context.Context) ImagePinsOutput {
+	return o
+}
+
+func (o ImagePinsOutput) ToImagePinsPtrOutput() ImagePinsPtrOutput {
+	return o.ToImagePinsPtrOutputWithContext(context.Background())
+}
+
+func (o ImagePinsOutput) ToImagePinsPtrOutputWithContext(ctx context.Context) ImagePinsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImagePins) *ImagePins {
+		return &v
+	}).(ImagePinsPtrOutput)
+}
+
+type ImagePinsPtrOutput struct{ *pulumi.OutputState }
+
+func (ImagePinsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImagePins)(nil)).Elem()
+}
+
+func (o ImagePinsPtrOutput) ToImagePinsPtrOutput() ImagePinsPtrOutput {
+	return o
+}
+
+func (o ImagePinsPtrOutput) ToImagePinsPtrOutputWithContext(ctx context.Context) ImagePinsPtrOutput {
+	return o
+}
+
+func (o ImagePinsPtrOutput) Elem() ImagePinsOutput {
+	return o.ApplyT(func(v *ImagePins) ImagePins {
+		if v != nil {
+			return *v
+		}
+		var ret ImagePins
+		return ret
+	}).(ImagePinsOutput)
+}
+
 // Last known configuration, returned in place of `config` when the host could not be
 // reached (`host_status` is not `ok`) or when listing Machines with `summary=true`. It
 // comes from Fly.io's replicated state rather than the host, so it may be stale or lack
@@ -29363,7 +29493,8 @@ type WaitMachineResponse struct {
 	EventId *string `pulumi:"eventId"`
 	// Always true.
 	Ok *bool `pulumi:"ok"`
-	// The state the Machine reached, one of the requested states.
+	// The state the Machine reached. If you specify a version and wait only for
+	// `stopped`, the response can also report `replaced`.
 	State *string `pulumi:"state"`
 	// ID of the Machine version that reached `state`.
 	Version *string `pulumi:"version"`
@@ -29500,6 +29631,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretkeyQueryParamsPtrInput)(nil)).Elem(), GetSecretkeyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVolumeQueryParamsInput)(nil)).Elem(), GetVolumeQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVolumeQueryParamsPtrInput)(nil)).Elem(), GetVolumeQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagePinsInput)(nil)).Elem(), ImagePinsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImagePinsPtrInput)(nil)).Elem(), ImagePinsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppCertificatesQueryParamsInput)(nil)).Elem(), ListAppCertificatesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppCertificatesQueryParamsPtrInput)(nil)).Elem(), ListAppCertificatesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListAppIPAssignmentsQueryParamsInput)(nil)).Elem(), ListAppIPAssignmentsQueryParamsArgs{})
@@ -29825,6 +29958,8 @@ func init() {
 	pulumi.RegisterOutputType(IPAssignmentArrayOutput{})
 	pulumi.RegisterOutputType(IPAssignmentNetworkOutput{})
 	pulumi.RegisterOutputType(IPAssignmentNetworkPtrOutput{})
+	pulumi.RegisterOutputType(ImagePinsOutput{})
+	pulumi.RegisterOutputType(ImagePinsPtrOutput{})
 	pulumi.RegisterOutputType(IncompleteConfigOutput{})
 	pulumi.RegisterOutputType(IncompleteConfigPtrOutput{})
 	pulumi.RegisterOutputType(IpPairOutput{})

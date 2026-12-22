@@ -1601,6 +1601,15 @@ export namespace apps {
         }
 
         /**
+         * Map exact image names in config to manifest digests for this request.
+         * Without containers or volumes, an empty value for config.image
+         * and any file aliases pins the digest returned in image_ref.
+         * The original image names remain visible in FLY_IMAGE_REF.
+         */
+        export interface ImagePinsArgs {
+        }
+
+        /**
          * Query params for the API request.
          */
         export interface ListAppCertificatesQueryParams {
