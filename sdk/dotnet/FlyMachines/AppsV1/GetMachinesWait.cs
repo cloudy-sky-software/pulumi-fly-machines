@@ -89,7 +89,8 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         /// </summary>
         public readonly bool? Ok;
         /// <summary>
-        /// The state the Machine reached, one of the requested states.
+        /// The state the Machine reached. If you specify a version and wait only for
+        /// `stopped`, the response can also report `replaced`.
         /// </summary>
         public readonly string? State;
         /// <summary>

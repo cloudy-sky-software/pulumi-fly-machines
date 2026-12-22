@@ -37,6 +37,11 @@ type Machine struct {
 	// could not, in which case the response is built from last known state. `unknown` if the
 	// host's status was not reported.
 	HostStatus HostStatusPtrOutput `pulumi:"hostStatus"`
+	// Map exact image names in config to manifest digests for this request.
+	// Without containers or volumes, an empty value for config.image
+	// and any file aliases pins the digest returned in image_ref.
+	// The original image names remain visible in FLY_IMAGE_REF.
+	ImagePins ImagePinsPtrOutput `pulumi:"imagePins"`
 	// The image the Machine runs, as resolved when it was last created or updated.
 	ImageRef MachineImageRefPtrOutput `pulumi:"imageRef"`
 	// Last known configuration, returned in place of `config` when the host could not be
@@ -147,6 +152,11 @@ type machineArgs struct {
 	AppName *string `pulumi:"appName"`
 	// An object defining the Machine configuration
 	Config *Config `pulumi:"config"`
+	// Map exact image names in config to manifest digests for this request.
+	// Without containers or volumes, an empty value for config.image
+	// and any file aliases pins the digest returned in image_ref.
+	// The original image names remain visible in FLY_IMAGE_REF.
+	ImagePins *ImagePins `pulumi:"imagePins"`
 	// Acquire a lease on the new Machine that lasts this many seconds. The response's `nonce`
 	// field holds the lease nonce.
 	LeaseTtl *int `pulumi:"leaseTtl"`
@@ -185,6 +195,11 @@ type MachineArgs struct {
 	AppName pulumi.StringPtrInput
 	// An object defining the Machine configuration
 	Config ConfigPtrInput
+	// Map exact image names in config to manifest digests for this request.
+	// Without containers or volumes, an empty value for config.image
+	// and any file aliases pins the digest returned in image_ref.
+	// The original image names remain visible in FLY_IMAGE_REF.
+	ImagePins ImagePinsPtrInput
 	// Acquire a lease on the new Machine that lasts this many seconds. The response's `nonce`
 	// field holds the lease nonce.
 	LeaseTtl pulumi.IntPtrInput
@@ -296,6 +311,14 @@ func (o MachineOutput) HostFeatures() pulumi.StringArrayOutput {
 // host's status was not reported.
 func (o MachineOutput) HostStatus() HostStatusPtrOutput {
 	return o.ApplyT(func(v *Machine) HostStatusPtrOutput { return v.HostStatus }).(HostStatusPtrOutput)
+}
+
+// Map exact image names in config to manifest digests for this request.
+// Without containers or volumes, an empty value for config.image
+// and any file aliases pins the digest returned in image_ref.
+// The original image names remain visible in FLY_IMAGE_REF.
+func (o MachineOutput) ImagePins() ImagePinsPtrOutput {
+	return o.ApplyT(func(v *Machine) ImagePinsPtrOutput { return v.ImagePins }).(ImagePinsPtrOutput)
 }
 
 // The image the Machine runs, as resolved when it was last created or updated.

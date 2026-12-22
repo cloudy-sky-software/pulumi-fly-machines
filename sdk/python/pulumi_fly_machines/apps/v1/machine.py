@@ -24,6 +24,7 @@ class MachineArgs:
     def __init__(__self__, *,
                  app_name: pulumi.Input[Optional[_builtins.str]] = None,
                  config: pulumi.Input[Optional['ConfigArgs']] = None,
+                 image_pins: pulumi.Input[Optional['ImagePinsArgs']] = None,
                  lease_ttl: pulumi.Input[Optional[_builtins.int]] = None,
                  min_secrets_version: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -37,6 +38,10 @@ class MachineArgs:
 
         :param pulumi.Input[_builtins.str] app_name: Fly App Name
         :param pulumi.Input['ConfigArgs'] config: An object defining the Machine configuration
+        :param pulumi.Input['ImagePinsArgs'] image_pins: Map exact image names in config to manifest digests for this request.
+               Without containers or volumes, an empty value for config.image
+               and any file aliases pins the digest returned in image_ref.
+               The original image names remain visible in FLY_IMAGE_REF.
         :param pulumi.Input[_builtins.int] lease_ttl: Acquire a lease on the new Machine that lasts this many seconds. The response's `nonce`
                field holds the lease nonce.
         :param pulumi.Input[_builtins.int] min_secrets_version: The minimum version of the app's secrets the Machine must run with. Set it to the `version`
@@ -64,6 +69,8 @@ class MachineArgs:
             pulumi.set(__self__, "app_name", app_name)
         if config is not None:
             pulumi.set(__self__, "config", config)
+        if image_pins is not None:
+            pulumi.set(__self__, "image_pins", image_pins)
         if lease_ttl is not None:
             pulumi.set(__self__, "lease_ttl", lease_ttl)
         if min_secrets_version is not None:
@@ -104,6 +111,21 @@ class MachineArgs:
     @config.setter
     def config(self, value: pulumi.Input[Optional['ConfigArgs']]):
         pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imagePins")
+    def image_pins(self) -> pulumi.Input[Optional['ImagePinsArgs']]:
+        """
+        Map exact image names in config to manifest digests for this request.
+        Without containers or volumes, an empty value for config.image
+        and any file aliases pins the digest returned in image_ref.
+        The original image names remain visible in FLY_IMAGE_REF.
+        """
+        return pulumi.get(self, "image_pins")
+
+    @image_pins.setter
+    def image_pins(self, value: pulumi.Input[Optional['ImagePinsArgs']]):
+        pulumi.set(self, "image_pins", value)
 
     @_builtins.property
     @pulumi.getter(name="leaseTtl")
@@ -224,6 +246,7 @@ class Machine(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  app_name: pulumi.Input[Optional[_builtins.str]] = None,
                  config: pulumi.Input[Optional[Union['ConfigArgs', 'ConfigArgsDict', 'outputs.Config']]] = None,
+                 image_pins: pulumi.Input[Optional[Union['ImagePinsArgs', 'ImagePinsArgsDict', 'outputs.ImagePins']]] = None,
                  lease_ttl: pulumi.Input[Optional[_builtins.int]] = None,
                  min_secrets_version: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -240,6 +263,10 @@ class Machine(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_name: Fly App Name
         :param pulumi.Input[Union['ConfigArgs', 'ConfigArgsDict', 'outputs.Config']] config: An object defining the Machine configuration
+        :param pulumi.Input[Union['ImagePinsArgs', 'ImagePinsArgsDict', 'outputs.ImagePins']] image_pins: Map exact image names in config to manifest digests for this request.
+               Without containers or volumes, an empty value for config.image
+               and any file aliases pins the digest returned in image_ref.
+               The original image names remain visible in FLY_IMAGE_REF.
         :param pulumi.Input[_builtins.int] lease_ttl: Acquire a lease on the new Machine that lasts this many seconds. The response's `nonce`
                field holds the lease nonce.
         :param pulumi.Input[_builtins.int] min_secrets_version: The minimum version of the app's secrets the Machine must run with. Set it to the `version`
@@ -289,6 +316,7 @@ class Machine(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  app_name: pulumi.Input[Optional[_builtins.str]] = None,
                  config: pulumi.Input[Optional[Union['ConfigArgs', 'ConfigArgsDict', 'outputs.Config']]] = None,
+                 image_pins: pulumi.Input[Optional[Union['ImagePinsArgs', 'ImagePinsArgsDict', 'outputs.ImagePins']]] = None,
                  lease_ttl: pulumi.Input[Optional[_builtins.int]] = None,
                  min_secrets_version: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -308,6 +336,7 @@ class Machine(pulumi.CustomResource):
 
             __props__.__dict__["app_name"] = app_name
             __props__.__dict__["config"] = config
+            __props__.__dict__["image_pins"] = image_pins
             __props__.__dict__["lease_ttl"] = lease_ttl
             __props__.__dict__["min_secrets_version"] = min_secrets_version
             __props__.__dict__["name"] = name
@@ -360,6 +389,7 @@ class Machine(pulumi.CustomResource):
         __props__.__dict__["events"] = None
         __props__.__dict__["host_features"] = None
         __props__.__dict__["host_status"] = None
+        __props__.__dict__["image_pins"] = None
         __props__.__dict__["image_ref"] = None
         __props__.__dict__["incomplete_config"] = None
         __props__.__dict__["instance_id"] = None
@@ -449,6 +479,17 @@ class Machine(pulumi.CustomResource):
         host's status was not reported.
         """
         return pulumi.get(self, "host_status")
+
+    @_builtins.property
+    @pulumi.getter(name="imagePins")
+    def image_pins(self) -> pulumi.Output[Optional['outputs.ImagePins']]:
+        """
+        Map exact image names in config to manifest digests for this request.
+        Without containers or volumes, an empty value for config.image
+        and any file aliases pins the digest returned in image_ref.
+        The original image names remain visible in FLY_IMAGE_REF.
+        """
+        return pulumi.get(self, "image_pins")
 
     @_builtins.property
     @pulumi.getter(name="imageRef")

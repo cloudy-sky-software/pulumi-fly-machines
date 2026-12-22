@@ -87,6 +87,7 @@ __all__ = [
     'FlyStatic',
     'IPAssignment',
     'IPAssignmentNetwork',
+    'ImagePins',
     'IncompleteConfig',
     'IpPair',
     'IssuedCertificate',
@@ -5732,6 +5733,24 @@ class IPAssignmentNetwork(dict):
         Slug of the organization the network belongs to.
         """
         return pulumi.get(self, "org_slug")
+
+
+@pulumi.output_type
+class ImagePins(dict):
+    """
+    Map exact image names in config to manifest digests for this request.
+    Without containers or volumes, an empty value for config.image
+    and any file aliases pins the digest returned in image_ref.
+    The original image names remain visible in FLY_IMAGE_REF.
+    """
+    def __init__(__self__):
+        """
+        Map exact image names in config to manifest digests for this request.
+        Without containers or volumes, an empty value for config.image
+        and any file aliases pins the digest returned in image_ref.
+        The original image names remain visible in FLY_IMAGE_REF.
+        """
+        pass
 
 
 @pulumi.output_type

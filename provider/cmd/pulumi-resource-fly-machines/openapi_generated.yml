@@ -452,6 +452,15 @@ components:
                         - $ref: '#/components/schemas/fly.MachineConfig'
                     description: An object defining the Machine configuration
                     type: object
+                image_pins:
+                    allOf:
+                        - $ref: '#/components/schemas/main.imagePins'
+                    description: |-
+                        Map exact image names in config to manifest digests for this request.
+                        Without containers or volumes, an empty value for config.image
+                        and any file aliases pins the digest returned in image_ref.
+                        The original image names remain visible in FLY_IMAGE_REF.
+                    type: object
                 lease_ttl:
                     description: |-
                         Acquire a lease on the new Machine that lasts this many seconds. The response's `nonce`
@@ -2047,6 +2056,14 @@ components:
                         the update is rejected with 409 Conflict and nothing changes. Omit it to update
                         unconditionally.
                     type: string
+                image_pins:
+                    allOf:
+                        - $ref: '#/components/schemas/main.imagePins'
+                    description: |-
+                        Map exact image names in config to manifest digests for this request.
+                        Without containers or volumes, an empty value for config.image
+                        and any file aliases pins the digest returned in image_ref.
+                    type: object
                 lease_ttl:
                     description: Ignored. Use the lease endpoints to lease an existing Machine.
                     type: integer
@@ -2252,7 +2269,9 @@ components:
                     description: Always true.
                     type: boolean
                 state:
-                    description: The state the Machine reached, one of the requested states.
+                    description: |-
+                        The state the Machine reached. If you specify a version and wait only for
+                        `stopped`, the response can also report `replaced`.
                     type: string
                 version:
                     description: ID of the Machine version that reached `state`.
@@ -3800,6 +3819,10 @@ components:
                     items:
                         $ref: '#/components/schemas/placement.RegionPlacement'
                     type: array
+            type: object
+        main.imagePins:
+            additionalProperties:
+                type: string
             type: object
         main.memoryResponse:
             properties:

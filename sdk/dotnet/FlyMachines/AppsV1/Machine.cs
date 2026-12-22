@@ -65,6 +65,15 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         public Output<CloudySkySoftware.Pulumi.FlyMachines.AppsV1.HostStatus?> HostStatus { get; private set; } = null!;
 
         /// <summary>
+        /// Map exact image names in config to manifest digests for this request.
+        /// Without containers or volumes, an empty value for config.image
+        /// and any file aliases pins the digest returned in image_ref.
+        /// The original image names remain visible in FLY_IMAGE_REF.
+        /// </summary>
+        [Output("imagePins")]
+        public Output<Outputs.ImagePins?> ImagePins { get; private set; } = null!;
+
+        /// <summary>
         /// The image the Machine runs, as resolved when it was last created or updated.
         /// </summary>
         [Output("imageRef")]
@@ -247,6 +256,15 @@ namespace CloudySkySoftware.Pulumi.FlyMachines.AppsV1
         /// </summary>
         [Input("config")]
         public Input<Inputs.ConfigArgs>? Config { get; set; }
+
+        /// <summary>
+        /// Map exact image names in config to manifest digests for this request.
+        /// Without containers or volumes, an empty value for config.image
+        /// and any file aliases pins the digest returned in image_ref.
+        /// The original image names remain visible in FLY_IMAGE_REF.
+        /// </summary>
+        [Input("imagePins")]
+        public Input<Inputs.ImagePinsArgs>? ImagePins { get; set; }
 
         /// <summary>
         /// Acquire a lease on the new Machine that lasts this many seconds. The response's `nonce`

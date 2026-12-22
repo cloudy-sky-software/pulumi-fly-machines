@@ -2562,6 +2562,10 @@
             },
             "type": "object"
         },
+        "fly-machines:apps/v1:ImagePins": {
+            "description": "Map exact image names in config to manifest digests for this request.\nWithout containers or volumes, an empty value for config.image\nand any file aliases pins the digest returned in image_ref.\nThe original image names remain visible in FLY_IMAGE_REF.",
+            "type": "object"
+        },
         "fly-machines:apps/v1:IncompleteConfig": {
             "description": "Last known configuration, returned in place of `config` when the host could not be\nreached (`host_status` is not `ok`) or when listing Machines with `summary=true`. It\ncomes from Fly.io's replicated state rather than the host, so it may be stale or lack\nfields.",
             "properties": {
@@ -5318,7 +5322,7 @@
                 },
                 "state": {
                     "type": "string",
-                    "description": "The state the Machine reached, one of the requested states."
+                    "description": "The state the Machine reached. If you specify a version and wait only for\n`stopped`, the response can also report `replaced`."
                 },
                 "version": {
                     "type": "string",
@@ -8341,6 +8345,10 @@
                     "$ref": "#/types/fly-machines:apps/v1:HostStatus",
                     "description": "Whether Fly.io could reach the Machine's host: `ok` if it could, `unreachable` if it\ncould not, in which case the response is built from last known state. `unknown` if the\nhost's status was not reported."
                 },
+                "imagePins": {
+                    "$ref": "#/types/fly-machines:apps/v1:ImagePins",
+                    "description": "Map exact image names in config to manifest digests for this request.\nWithout containers or volumes, an empty value for config.image\nand any file aliases pins the digest returned in image_ref.\nThe original image names remain visible in FLY_IMAGE_REF."
+                },
                 "imageRef": {
                     "$ref": "#/types/fly-machines:apps/v1:MachineImageRef",
                     "description": "The image the Machine runs, as resolved when it was last created or updated."
@@ -8419,6 +8427,10 @@
                 "config": {
                     "$ref": "#/types/fly-machines:apps/v1:Config",
                     "description": "An object defining the Machine configuration"
+                },
+                "imagePins": {
+                    "$ref": "#/types/fly-machines:apps/v1:ImagePins",
+                    "description": "Map exact image names in config to manifest digests for this request.\nWithout containers or volumes, an empty value for config.image\nand any file aliases pins the digest returned in image_ref.\nThe original image names remain visible in FLY_IMAGE_REF."
                 },
                 "leaseTtl": {
                     "type": "integer",

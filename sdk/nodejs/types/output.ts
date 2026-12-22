@@ -1710,6 +1710,15 @@ export namespace apps {
         }
 
         /**
+         * Map exact image names in config to manifest digests for this request.
+         * Without containers or volumes, an empty value for config.image
+         * and any file aliases pins the digest returned in image_ref.
+         * The original image names remain visible in FLY_IMAGE_REF.
+         */
+        export interface ImagePins {
+        }
+
+        /**
          * Last known configuration, returned in place of `config` when the host could not be
          * reached (`host_status` is not `ok`) or when listing Machines with `summary=true`. It
          * comes from Fly.io's replicated state rather than the host, so it may be stale or lack
