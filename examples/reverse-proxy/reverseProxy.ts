@@ -140,7 +140,10 @@ const openrestyMachine = new fly.apps.v1.Machine(
                     // installed. You may also use your own image
                     // and install the bouncer yourself.
                     // https://hub.docker.com/r/crowdsecurity/openresty
-                    image: "crowdsecurity/openresty:v1.2.5",
+                    //
+                    // Since December 2026 the image tag uses the format:
+                    // v{original-openresty-version}-v{crowdsec-openresty-bouncer-version}.
+                    image: "crowdsecurity/openresty:v1.31.9.1-2-v1.2.5",
                     env: {
                         API_URL: defaultCrowdSecUrl,
                     },
