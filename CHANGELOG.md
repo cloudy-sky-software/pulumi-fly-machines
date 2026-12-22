@@ -1,3 +1,8 @@
+## 0.0.23
+
+- Sync with latest OpenAPI spec.
+- `fly-machines:postgres/v1:PostgresUser` resource can now be updated in-place.
+
 ## 0.0.22
 
 - Sync with latest OpenAPI spec. No resource changes.
