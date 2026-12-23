@@ -84,7 +84,7 @@ def get_machines_memory(app_name: Optional[_builtins.str] = None,
         limit_mb=pulumi.get(__ret__, 'limit_mb'))
 def get_machines_memory_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
                                machine_id: pulumi.Input[Optional[_builtins.str]] = None,
-                               query_params: pulumi.Input[Optional[Optional[Union['GetMachinesMemoryQueryParams', 'GetMachinesMemoryQueryParamsDict']]]] = None,
+                               query_params: pulumi.Input[Optional[Union['GetMachinesMemoryQueryParams', 'GetMachinesMemoryQueryParamsDict']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMachinesMemoryResult]:
     """
     Use this data source to access information about an existing resource.

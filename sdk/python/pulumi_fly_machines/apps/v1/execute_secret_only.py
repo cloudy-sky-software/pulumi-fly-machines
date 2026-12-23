@@ -152,9 +152,9 @@ def execute_secret_only(app_name: Optional[_builtins.str] = None,
         value=pulumi.get(__ret__, 'value'),
         version=pulumi.get(__ret__, 'version'))
 def execute_secret_only_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                               query_params: pulumi.Input[Optional[Optional[Union['SecretOnlyQueryParams', 'SecretOnlyQueryParamsDict', 'outputs.SecretOnlyQueryParams']]]] = None,
+                               query_params: pulumi.Input[Optional[Union['SecretOnlyQueryParams', 'SecretOnlyQueryParamsDict', 'outputs.SecretOnlyQueryParams']]] = None,
                                secret_name: pulumi.Input[Optional[_builtins.str]] = None,
-                               value: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                               value: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSecretOnlyResult]:
     """
     Use this data source to access information about an existing resource.

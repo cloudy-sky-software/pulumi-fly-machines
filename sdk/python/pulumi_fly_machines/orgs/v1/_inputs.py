@@ -26,35 +26,35 @@ class ListMachinesOrgQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    cursor: NotRequired[_builtins.str]
+    cursor: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Pagination cursor from previous response (takes precedence over updated_after). Note that there is no guarantee that all machines returned by this endpoint are sorted by their updated_at fields. Pagination may reveal machines older than the last updated_at.
     """
-    include_deleted: NotRequired[_builtins.bool]
+    include_deleted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Include deleted machines
     """
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of machines to fetch (max of 1000). This limit is advisory. Responses may be shorter, or even empty, even when more machines remain. If omitted, the maximum is used
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Region filter
     """
-    state: NotRequired[_builtins.str]
+    state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
     """
-    summary: NotRequired[_builtins.bool]
+    summary: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Omit config from responses
     """
-    updated_after: NotRequired[_builtins.str]
+    updated_after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Only return machines updated after this time. Timestamp must be in the RFC 3339 format
     """
@@ -62,25 +62,25 @@ class ListMachinesOrgQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListMachinesOrgQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 cursor: Optional[_builtins.str] = None,
-                 include_deleted: Optional[_builtins.bool] = None,
-                 limit: Optional[_builtins.int] = None,
-                 region: Optional[_builtins.str] = None,
-                 state: Optional[_builtins.str] = None,
-                 summary: Optional[_builtins.bool] = None,
-                 updated_after: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 cursor: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_deleted: pulumi.Input[Optional[_builtins.bool]] = None,
+                 limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                 summary: pulumi.Input[Optional[_builtins.bool]] = None,
+                 updated_after: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str cursor: Pagination cursor from previous response (takes precedence over updated_after). Note that there is no guarantee that all machines returned by this endpoint are sorted by their updated_at fields. Pagination may reveal machines older than the last updated_at.
-        :param _builtins.bool include_deleted: Include deleted machines
-        :param _builtins.int limit: The number of machines to fetch (max of 1000). This limit is advisory. Responses may be shorter, or even empty, even when more machines remain. If omitted, the maximum is used
-        :param _builtins.str region: Region filter
-        :param _builtins.str state: Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
-        :param _builtins.bool summary: Omit config from responses
-        :param _builtins.str updated_after: Only return machines updated after this time. Timestamp must be in the RFC 3339 format
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] cursor: Pagination cursor from previous response (takes precedence over updated_after). Note that there is no guarantee that all machines returned by this endpoint are sorted by their updated_at fields. Pagination may reveal machines older than the last updated_at.
+        :param pulumi.Input[_builtins.bool] include_deleted: Include deleted machines
+        :param pulumi.Input[_builtins.int] limit: The number of machines to fetch (max of 1000). This limit is advisory. Responses may be shorter, or even empty, even when more machines remain. If omitted, the maximum is used
+        :param pulumi.Input[_builtins.str] region: Region filter
+        :param pulumi.Input[_builtins.str] state: Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
+        :param pulumi.Input[_builtins.bool] summary: Omit config from responses
+        :param pulumi.Input[_builtins.str] updated_after: Only return machines updated after this time. Timestamp must be in the RFC 3339 format
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -101,98 +101,98 @@ class ListMachinesOrgQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def cursor(self) -> Optional[_builtins.str]:
+    def cursor(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Pagination cursor from previous response (takes precedence over updated_after). Note that there is no guarantee that all machines returned by this endpoint are sorted by their updated_at fields. Pagination may reveal machines older than the last updated_at.
         """
         return pulumi.get(self, "cursor")
 
     @cursor.setter
-    def cursor(self, value: Optional[_builtins.str]):
+    def cursor(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cursor", value)
 
     @_builtins.property
     @pulumi.getter(name="includeDeleted")
-    def include_deleted(self) -> Optional[_builtins.bool]:
+    def include_deleted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Include deleted machines
         """
         return pulumi.get(self, "include_deleted")
 
     @include_deleted.setter
-    def include_deleted(self, value: Optional[_builtins.bool]):
+    def include_deleted(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_deleted", value)
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of machines to fetch (max of 1000). This limit is advisory. Responses may be shorter, or even empty, even when more machines remain. If omitted, the maximum is used
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Region filter
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> Optional[_builtins.str]:
+    def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma separated list of states to filter, such as started,stopped,suspended,archived. Any Machine state is accepted.
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: Optional[_builtins.str]):
+    def state(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "state", value)
 
     @_builtins.property
     @pulumi.getter
-    def summary(self) -> Optional[_builtins.bool]:
+    def summary(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Omit config from responses
         """
         return pulumi.get(self, "summary")
 
     @summary.setter
-    def summary(self, value: Optional[_builtins.bool]):
+    def summary(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "summary", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAfter")
-    def updated_after(self) -> Optional[_builtins.str]:
+    def updated_after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only return machines updated after this time. Timestamp must be in the RFC 3339 format
         """
         return pulumi.get(self, "updated_after")
 
     @updated_after.setter
-    def updated_after(self, value: Optional[_builtins.str]):
+    def updated_after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "updated_after", value)
 
 
@@ -200,35 +200,35 @@ class ListVolumesOrgQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    cursor: NotRequired[_builtins.str]
+    cursor: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Pagination cursor from previous response (takes precedence over updated_after)
     """
-    include_deleted: NotRequired[_builtins.bool]
+    include_deleted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Include deleted volumes
     """
-    limit: NotRequired[_builtins.int]
+    limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     The number of volumes to fetch (max of 1000). This limit is advisory. Responses may be shorter, even when more volumes remain. If omitted, the maximum is used
     """
-    region: NotRequired[_builtins.str]
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Region filter
     """
-    state: NotRequired[_builtins.str]
+    state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Comma separated list of volume states to filter
     """
-    summary: NotRequired[_builtins.bool]
+    summary: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Only return summary info about volumes (omit blocks, block size, etc)
     """
-    updated_after: NotRequired[_builtins.str]
+    updated_after: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Only return volumes updated after this time. Timestamp must be in the RFC 3339 format
     """
@@ -236,25 +236,25 @@ class ListVolumesOrgQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListVolumesOrgQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 cursor: Optional[_builtins.str] = None,
-                 include_deleted: Optional[_builtins.bool] = None,
-                 limit: Optional[_builtins.int] = None,
-                 region: Optional[_builtins.str] = None,
-                 state: Optional[_builtins.str] = None,
-                 summary: Optional[_builtins.bool] = None,
-                 updated_after: Optional[_builtins.str] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 cursor: pulumi.Input[Optional[_builtins.str]] = None,
+                 include_deleted: pulumi.Input[Optional[_builtins.bool]] = None,
+                 limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 region: pulumi.Input[Optional[_builtins.str]] = None,
+                 state: pulumi.Input[Optional[_builtins.str]] = None,
+                 summary: pulumi.Input[Optional[_builtins.bool]] = None,
+                 updated_after: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.str cursor: Pagination cursor from previous response (takes precedence over updated_after)
-        :param _builtins.bool include_deleted: Include deleted volumes
-        :param _builtins.int limit: The number of volumes to fetch (max of 1000). This limit is advisory. Responses may be shorter, even when more volumes remain. If omitted, the maximum is used
-        :param _builtins.str region: Region filter
-        :param _builtins.str state: Comma separated list of volume states to filter
-        :param _builtins.bool summary: Only return summary info about volumes (omit blocks, block size, etc)
-        :param _builtins.str updated_after: Only return volumes updated after this time. Timestamp must be in the RFC 3339 format
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] cursor: Pagination cursor from previous response (takes precedence over updated_after)
+        :param pulumi.Input[_builtins.bool] include_deleted: Include deleted volumes
+        :param pulumi.Input[_builtins.int] limit: The number of volumes to fetch (max of 1000). This limit is advisory. Responses may be shorter, even when more volumes remain. If omitted, the maximum is used
+        :param pulumi.Input[_builtins.str] region: Region filter
+        :param pulumi.Input[_builtins.str] state: Comma separated list of volume states to filter
+        :param pulumi.Input[_builtins.bool] summary: Only return summary info about volumes (omit blocks, block size, etc)
+        :param pulumi.Input[_builtins.str] updated_after: Only return volumes updated after this time. Timestamp must be in the RFC 3339 format
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -275,98 +275,98 @@ class ListVolumesOrgQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def cursor(self) -> Optional[_builtins.str]:
+    def cursor(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Pagination cursor from previous response (takes precedence over updated_after)
         """
         return pulumi.get(self, "cursor")
 
     @cursor.setter
-    def cursor(self, value: Optional[_builtins.str]):
+    def cursor(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cursor", value)
 
     @_builtins.property
     @pulumi.getter(name="includeDeleted")
-    def include_deleted(self) -> Optional[_builtins.bool]:
+    def include_deleted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Include deleted volumes
         """
         return pulumi.get(self, "include_deleted")
 
     @include_deleted.setter
-    def include_deleted(self, value: Optional[_builtins.bool]):
+    def include_deleted(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_deleted", value)
 
     @_builtins.property
     @pulumi.getter
-    def limit(self) -> Optional[_builtins.int]:
+    def limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         The number of volumes to fetch (max of 1000). This limit is advisory. Responses may be shorter, even when more volumes remain. If omitted, the maximum is used
         """
         return pulumi.get(self, "limit")
 
     @limit.setter
-    def limit(self, value: Optional[_builtins.int]):
+    def limit(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "limit", value)
 
     @_builtins.property
     @pulumi.getter
-    def region(self) -> Optional[_builtins.str]:
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Region filter
         """
         return pulumi.get(self, "region")
 
     @region.setter
-    def region(self, value: Optional[_builtins.str]):
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
 
     @_builtins.property
     @pulumi.getter
-    def state(self) -> Optional[_builtins.str]:
+    def state(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Comma separated list of volume states to filter
         """
         return pulumi.get(self, "state")
 
     @state.setter
-    def state(self, value: Optional[_builtins.str]):
+    def state(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "state", value)
 
     @_builtins.property
     @pulumi.getter
-    def summary(self) -> Optional[_builtins.bool]:
+    def summary(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Only return summary info about volumes (omit blocks, block size, etc)
         """
         return pulumi.get(self, "summary")
 
     @summary.setter
-    def summary(self, value: Optional[_builtins.bool]):
+    def summary(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "summary", value)
 
     @_builtins.property
     @pulumi.getter(name="updatedAfter")
-    def updated_after(self) -> Optional[_builtins.str]:
+    def updated_after(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Only return volumes updated after this time. Timestamp must be in the RFC 3339 format
         """
         return pulumi.get(self, "updated_after")
 
     @updated_after.setter
-    def updated_after(self, value: Optional[_builtins.str]):
+    def updated_after(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "updated_after", value)
 
 

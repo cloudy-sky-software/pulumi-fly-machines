@@ -78,8 +78,8 @@ def execute_tokens_authenticate(header: Optional[_builtins.str] = None,
     return AwaitableExecuteTokensAuthenticateResult(
         header=pulumi.get(__ret__, 'header'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_tokens_authenticate_output(header: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['TokensAuthenticateQueryParams', 'TokensAuthenticateQueryParamsDict', 'outputs.TokensAuthenticateQueryParams']]]] = None,
+def execute_tokens_authenticate_output(header: pulumi.Input[Optional[_builtins.str]] = None,
+                                       query_params: pulumi.Input[Optional[Union['TokensAuthenticateQueryParams', 'TokensAuthenticateQueryParamsDict', 'outputs.TokensAuthenticateQueryParams']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteTokensAuthenticateResult]:
     """
     Use this data source to access information about an existing resource.

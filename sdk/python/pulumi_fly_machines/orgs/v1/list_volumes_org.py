@@ -106,7 +106,7 @@ def list_volumes_org(org_slug: Optional[_builtins.str] = None,
         next_cursor=pulumi.get(__ret__, 'next_cursor'),
         volumes=pulumi.get(__ret__, 'volumes'))
 def list_volumes_org_output(org_slug: pulumi.Input[Optional[_builtins.str]] = None,
-                            query_params: pulumi.Input[Optional[Optional[Union['ListVolumesOrgQueryParams', 'ListVolumesOrgQueryParamsDict']]]] = None,
+                            query_params: pulumi.Input[Optional[Union['ListVolumesOrgQueryParams', 'ListVolumesOrgQueryParamsDict']]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVolumesOrgResult]:
     """
     Use this data source to access information about an existing resource.

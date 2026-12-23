@@ -66,7 +66,7 @@ def list_app_ipassignments(app_name: Optional[_builtins.str] = None,
     return AwaitableListAppIPAssignmentsResult(
         ips=pulumi.get(__ret__, 'ips'))
 def list_app_ipassignments_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['ListAppIPAssignmentsQueryParams', 'ListAppIPAssignmentsQueryParamsDict']]]] = None,
+                                  query_params: pulumi.Input[Optional[Union['ListAppIPAssignmentsQueryParams', 'ListAppIPAssignmentsQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAppIPAssignmentsResult]:
     """
     Use this data source to access information about an existing resource.

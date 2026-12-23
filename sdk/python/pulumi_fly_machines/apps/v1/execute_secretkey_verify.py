@@ -101,10 +101,10 @@ def execute_secretkey_verify(app_name: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         signature=pulumi.get(__ret__, 'signature'))
 def execute_secretkey_verify_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                    plaintext: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    query_params: pulumi.Input[Optional[Optional[Union['SecretkeyVerifyQueryParams', 'SecretkeyVerifyQueryParamsDict', 'outputs.SecretkeyVerifyQueryParams']]]] = None,
+                                    plaintext: pulumi.Input[Optional[_builtins.str]] = None,
+                                    query_params: pulumi.Input[Optional[Union['SecretkeyVerifyQueryParams', 'SecretkeyVerifyQueryParamsDict', 'outputs.SecretkeyVerifyQueryParams']]] = None,
                                     secret_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                    signature: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                    signature: pulumi.Input[Optional[_builtins.str]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSecretkeyVerifyResult]:
     """
     Use this data source to access information about an existing resource.

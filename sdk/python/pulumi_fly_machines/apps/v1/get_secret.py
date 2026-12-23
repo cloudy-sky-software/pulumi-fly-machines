@@ -121,7 +121,7 @@ def get_secret(app_name: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         value=pulumi.get(__ret__, 'value'))
 def get_secret_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                      query_params: pulumi.Input[Optional[Optional[Union['GetSecretQueryParams', 'GetSecretQueryParamsDict']]]] = None,
+                      query_params: pulumi.Input[Optional[Union['GetSecretQueryParams', 'GetSecretQueryParamsDict']]] = None,
                       secret_name: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretResult]:
     """

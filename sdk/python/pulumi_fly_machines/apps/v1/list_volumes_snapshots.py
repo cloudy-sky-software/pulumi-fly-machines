@@ -66,7 +66,7 @@ def list_volumes_snapshots(app_name: Optional[_builtins.str] = None,
     return AwaitableListVolumesSnapshotsResult(
         items=pulumi.get(__ret__, 'items'))
 def list_volumes_snapshots_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['ListVolumesSnapshotsQueryParams', 'ListVolumesSnapshotsQueryParamsDict']]]] = None,
+                                  query_params: pulumi.Input[Optional[Union['ListVolumesSnapshotsQueryParams', 'ListVolumesSnapshotsQueryParamsDict']]] = None,
                                   volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVolumesSnapshotsResult]:
     """

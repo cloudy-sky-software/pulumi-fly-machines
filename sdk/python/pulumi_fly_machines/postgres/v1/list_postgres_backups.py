@@ -64,7 +64,7 @@ def list_postgres_backups(postgres_cluster_id: Optional[_builtins.str] = None,
     return AwaitableListPostgresBackupsResult(
         data=pulumi.get(__ret__, 'data'))
 def list_postgres_backups_output(postgres_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['ListPostgresBackupsQueryParams', 'ListPostgresBackupsQueryParamsDict']]]] = None,
+                                 query_params: pulumi.Input[Optional[Union['ListPostgresBackupsQueryParams', 'ListPostgresBackupsQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListPostgresBackupsResult]:
     """
     Use this data source to access information about an existing resource.

@@ -99,8 +99,8 @@ def execute_app_deploy_token(app_name: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         token=pulumi.get(__ret__, 'token'))
 def execute_app_deploy_token_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                    expiry: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    query_params: pulumi.Input[Optional[Optional[Union['AppDeployTokenQueryParams', 'AppDeployTokenQueryParamsDict', 'outputs.AppDeployTokenQueryParams']]]] = None,
+                                    expiry: pulumi.Input[Optional[_builtins.str]] = None,
+                                    query_params: pulumi.Input[Optional[Union['AppDeployTokenQueryParams', 'AppDeployTokenQueryParamsDict', 'outputs.AppDeployTokenQueryParams']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteAppDeployTokenResult]:
     """
     Use this data source to access information about an existing resource.

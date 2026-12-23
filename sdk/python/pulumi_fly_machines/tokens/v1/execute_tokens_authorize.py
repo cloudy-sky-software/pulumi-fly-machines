@@ -108,9 +108,9 @@ def execute_tokens_authorize(access: Optional[Union['Access', 'AccessDict', 'out
         header=pulumi.get(__ret__, 'header'),
         query_params=pulumi.get(__ret__, 'query_params'),
         verified_token=pulumi.get(__ret__, 'verified_token'))
-def execute_tokens_authorize_output(access: pulumi.Input[Optional[Optional[Union['Access', 'AccessDict', 'outputs.Access']]]] = None,
-                                    header: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                    query_params: pulumi.Input[Optional[Optional[Union['TokensAuthorizeQueryParams', 'TokensAuthorizeQueryParamsDict', 'outputs.TokensAuthorizeQueryParams']]]] = None,
+def execute_tokens_authorize_output(access: pulumi.Input[Optional[Union['Access', 'AccessDict', 'outputs.Access']]] = None,
+                                    header: pulumi.Input[Optional[_builtins.str]] = None,
+                                    query_params: pulumi.Input[Optional[Union['TokensAuthorizeQueryParams', 'TokensAuthorizeQueryParamsDict', 'outputs.TokensAuthorizeQueryParams']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteTokensAuthorizeResult]:
     """
     Use this data source to access information about an existing resource.

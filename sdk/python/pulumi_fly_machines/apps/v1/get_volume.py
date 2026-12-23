@@ -384,7 +384,7 @@ def get_volume(app_name: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         zone=pulumi.get(__ret__, 'zone'))
 def get_volume_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                      query_params: pulumi.Input[Optional[Optional[Union['GetVolumeQueryParams', 'GetVolumeQueryParamsDict']]]] = None,
+                      query_params: pulumi.Input[Optional[Union['GetVolumeQueryParams', 'GetVolumeQueryParamsDict']]] = None,
                       volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVolumeResult]:
     """

@@ -63,7 +63,7 @@ def list_postgres_databases(postgres_cluster_id: Optional[_builtins.str] = None,
     return AwaitableListPostgresDatabasesResult(
         data=pulumi.get(__ret__, 'data'))
 def list_postgres_databases_output(postgres_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                   query_params: pulumi.Input[Optional[Optional[Union['ListPostgresDatabasesQueryParams', 'ListPostgresDatabasesQueryParamsDict']]]] = None,
+                                   query_params: pulumi.Input[Optional[Union['ListPostgresDatabasesQueryParams', 'ListPostgresDatabasesQueryParamsDict']]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListPostgresDatabasesResult]:
     """
     Use this data source to access information about an existing resource.

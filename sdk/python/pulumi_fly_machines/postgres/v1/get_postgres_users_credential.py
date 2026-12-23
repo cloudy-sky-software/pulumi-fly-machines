@@ -66,7 +66,7 @@ def get_postgres_users_credential(postgres_cluster_id: Optional[_builtins.str] =
     return AwaitableGetPostgresUsersCredentialResult(
         data=pulumi.get(__ret__, 'data'))
 def get_postgres_users_credential_output(postgres_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                         query_params: pulumi.Input[Optional[Optional[Union['GetPostgresUsersCredentialQueryParams', 'GetPostgresUsersCredentialQueryParamsDict']]]] = None,
+                                         query_params: pulumi.Input[Optional[Union['GetPostgresUsersCredentialQueryParams', 'GetPostgresUsersCredentialQueryParamsDict']]] = None,
                                          username: pulumi.Input[Optional[_builtins.str]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPostgresUsersCredentialResult]:
     """

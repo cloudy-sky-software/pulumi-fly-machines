@@ -67,7 +67,7 @@ def list_postgres_extensions(database_name: Optional[_builtins.str] = None,
         data=pulumi.get(__ret__, 'data'))
 def list_postgres_extensions_output(database_name: pulumi.Input[Optional[_builtins.str]] = None,
                                     postgres_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                    query_params: pulumi.Input[Optional[Optional[Union['ListPostgresExtensionsQueryParams', 'ListPostgresExtensionsQueryParamsDict']]]] = None,
+                                    query_params: pulumi.Input[Optional[Union['ListPostgresExtensionsQueryParams', 'ListPostgresExtensionsQueryParamsDict']]] = None,
                                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListPostgresExtensionsResult]:
     """
     Use this data source to access information about an existing resource.

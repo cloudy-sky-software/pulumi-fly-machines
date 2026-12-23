@@ -92,7 +92,7 @@ def list_app_certificates(app_name: Optional[_builtins.str] = None,
         next_cursor=pulumi.get(__ret__, 'next_cursor'),
         total_count=pulumi.get(__ret__, 'total_count'))
 def list_app_certificates_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['ListAppCertificatesQueryParams', 'ListAppCertificatesQueryParamsDict']]]] = None,
+                                 query_params: pulumi.Input[Optional[Union['ListAppCertificatesQueryParams', 'ListAppCertificatesQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListAppCertificatesResult]:
     """
     Use this data source to access information about an existing resource.

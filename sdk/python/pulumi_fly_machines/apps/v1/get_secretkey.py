@@ -120,7 +120,7 @@ def get_secretkey(app_name: Optional[_builtins.str] = None,
         type=pulumi.get(__ret__, 'type'),
         updated_at=pulumi.get(__ret__, 'updated_at'))
 def get_secretkey_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                         query_params: pulumi.Input[Optional[Optional[Union['GetSecretkeyQueryParams', 'GetSecretkeyQueryParamsDict']]]] = None,
+                         query_params: pulumi.Input[Optional[Union['GetSecretkeyQueryParams', 'GetSecretkeyQueryParamsDict']]] = None,
                          secret_name: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSecretkeyResult]:
     """

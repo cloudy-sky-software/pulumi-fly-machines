@@ -77,7 +77,7 @@ def get_platform_region(query_params: Optional[Union['GetPlatformRegionQueryPara
     return AwaitableGetPlatformRegionResult(
         regions=pulumi.get(__ret__, 'regions'),
         nearest=pulumi.get(__ret__, 'nearest'))
-def get_platform_region_output(query_params: pulumi.Input[Optional[Optional[Union['GetPlatformRegionQueryParams', 'GetPlatformRegionQueryParamsDict']]]] = None,
+def get_platform_region_output(query_params: pulumi.Input[Optional[Union['GetPlatformRegionQueryParams', 'GetPlatformRegionQueryParamsDict']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPlatformRegionResult]:
     """
     Use this data source to access information about an existing resource.
