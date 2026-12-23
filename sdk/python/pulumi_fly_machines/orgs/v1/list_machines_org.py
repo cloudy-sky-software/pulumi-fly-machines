@@ -120,7 +120,7 @@ def list_machines_org(org_slug: Optional[_builtins.str] = None,
         machines=pulumi.get(__ret__, 'machines'),
         next_cursor=pulumi.get(__ret__, 'next_cursor'))
 def list_machines_org_output(org_slug: pulumi.Input[Optional[_builtins.str]] = None,
-                             query_params: pulumi.Input[Optional[Optional[Union['ListMachinesOrgQueryParams', 'ListMachinesOrgQueryParamsDict']]]] = None,
+                             query_params: pulumi.Input[Optional[Union['ListMachinesOrgQueryParams', 'ListMachinesOrgQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMachinesOrgResult]:
     """
     Use this data source to access information about an existing resource.

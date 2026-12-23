@@ -84,7 +84,7 @@ def get_machines_lease(app_name: Optional[_builtins.str] = None,
         status=pulumi.get(__ret__, 'status'))
 def get_machines_lease_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
                               machine_id: pulumi.Input[Optional[_builtins.str]] = None,
-                              query_params: pulumi.Input[Optional[Optional[Union['GetMachinesLeaseQueryParams', 'GetMachinesLeaseQueryParamsDict']]]] = None,
+                              query_params: pulumi.Input[Optional[Union['GetMachinesLeaseQueryParams', 'GetMachinesLeaseQueryParamsDict']]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMachinesLeaseResult]:
     """
     Use this data source to access information about an existing resource.

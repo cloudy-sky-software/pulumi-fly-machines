@@ -67,7 +67,7 @@ def list_machines_events(app_name: Optional[_builtins.str] = None,
         items=pulumi.get(__ret__, 'items'))
 def list_machines_events_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
                                 machine_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                query_params: pulumi.Input[Optional[Optional[Union['ListMachinesEventsQueryParams', 'ListMachinesEventsQueryParamsDict']]]] = None,
+                                query_params: pulumi.Input[Optional[Union['ListMachinesEventsQueryParams', 'ListMachinesEventsQueryParamsDict']]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMachinesEventsResult]:
     """
     Use this data source to access information about an existing resource.

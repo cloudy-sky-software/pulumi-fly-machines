@@ -64,7 +64,7 @@ def list_volumes(app_name: Optional[_builtins.str] = None,
     return AwaitableListVolumesResult(
         items=pulumi.get(__ret__, 'items'))
 def list_volumes_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                        query_params: pulumi.Input[Optional[Optional[Union['ListVolumesQueryParams', 'ListVolumesQueryParamsDict']]]] = None,
+                        query_params: pulumi.Input[Optional[Union['ListVolumesQueryParams', 'ListVolumesQueryParamsDict']]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListVolumesResult]:
     """
     Use this data source to access information about an existing resource.

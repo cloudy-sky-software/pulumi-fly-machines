@@ -227,14 +227,14 @@ def execute_machines_exec(app_name: Optional[_builtins.str] = None,
         stdout=pulumi.get(__ret__, 'stdout'),
         timeout=pulumi.get(__ret__, 'timeout'))
 def execute_machines_exec_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                 cmd: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 command: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
-                                 container: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 machine: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
+                                 cmd: pulumi.Input[Optional[_builtins.str]] = None,
+                                 command: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                                 container: pulumi.Input[Optional[_builtins.str]] = None,
+                                 machine: pulumi.Input[Optional[_builtins.bool]] = None,
                                  machine_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['MachinesExecQueryParams', 'MachinesExecQueryParamsDict', 'outputs.MachinesExecQueryParams']]]] = None,
-                                 stdin: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                 timeout: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                                 query_params: pulumi.Input[Optional[Union['MachinesExecQueryParams', 'MachinesExecQueryParamsDict', 'outputs.MachinesExecQueryParams']]] = None,
+                                 stdin: pulumi.Input[Optional[_builtins.str]] = None,
+                                 timeout: pulumi.Input[Optional[_builtins.int]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteMachinesExecResult]:
     """
     Use this data source to access information about an existing resource.

@@ -62,7 +62,7 @@ def execute_tokens_request_kms(query_params: Optional[Union['TokensRequestKmsQue
 
     return AwaitableExecuteTokensRequestKmsResult(
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_tokens_request_kms_output(query_params: pulumi.Input[Optional[Optional[Union['TokensRequestKmsQueryParams', 'TokensRequestKmsQueryParamsDict', 'outputs.TokensRequestKmsQueryParams']]]] = None,
+def execute_tokens_request_kms_output(query_params: pulumi.Input[Optional[Union['TokensRequestKmsQueryParams', 'TokensRequestKmsQueryParamsDict', 'outputs.TokensRequestKmsQueryParams']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteTokensRequestKmsResult]:
     """
     Use this data source to access information about an existing resource.

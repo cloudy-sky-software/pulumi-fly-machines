@@ -41,7 +41,7 @@ def get_machines_metadata(app_name: Optional[_builtins.str] = None,
     return __ret__
 def get_machines_metadata_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  machine_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                 query_params: pulumi.Input[Optional[Optional[Union['GetMachinesMetadataQueryParams', 'GetMachinesMetadataQueryParamsDict']]]] = None,
+                                 query_params: pulumi.Input[Optional[Union['GetMachinesMetadataQueryParams', 'GetMachinesMetadataQueryParamsDict']]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[dict]:
     """
     Use this data source to access information about an existing resource.

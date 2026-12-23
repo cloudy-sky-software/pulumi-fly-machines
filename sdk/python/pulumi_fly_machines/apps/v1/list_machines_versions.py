@@ -68,7 +68,7 @@ def list_machines_versions(app_name: Optional[_builtins.str] = None,
         items=pulumi.get(__ret__, 'items'))
 def list_machines_versions_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
                                   machine_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['ListMachinesVersionsQueryParams', 'ListMachinesVersionsQueryParamsDict']]]] = None,
+                                  query_params: pulumi.Input[Optional[Union['ListMachinesVersionsQueryParams', 'ListMachinesVersionsQueryParamsDict']]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMachinesVersionsResult]:
     """
     Use this data source to access information about an existing resource.

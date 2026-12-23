@@ -197,14 +197,14 @@ def execute_platform_placement(compute: Optional[Union['Compute', 'ComputeDict',
         volume_name=pulumi.get(__ret__, 'volume_name'),
         volume_size_bytes=pulumi.get(__ret__, 'volume_size_bytes'),
         weights=pulumi.get(__ret__, 'weights'))
-def execute_platform_placement_output(compute: pulumi.Input[Optional[Optional[Union['Compute', 'ComputeDict', 'outputs.Compute']]]] = None,
-                                      count: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+def execute_platform_placement_output(compute: pulumi.Input[Optional[Union['Compute', 'ComputeDict', 'outputs.Compute']]] = None,
+                                      count: pulumi.Input[Optional[_builtins.int]] = None,
                                       org_slug: pulumi.Input[Optional[_builtins.str]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['PlatformPlacementQueryParams', 'PlatformPlacementQueryParamsDict', 'outputs.PlatformPlacementQueryParams']]]] = None,
-                                      region: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      volume_name: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      volume_size_bytes: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
-                                      weights: pulumi.Input[Optional[Optional[Union['Weights', 'WeightsDict', 'outputs.Weights']]]] = None,
+                                      query_params: pulumi.Input[Optional[Union['PlatformPlacementQueryParams', 'PlatformPlacementQueryParamsDict', 'outputs.PlatformPlacementQueryParams']]] = None,
+                                      region: pulumi.Input[Optional[_builtins.str]] = None,
+                                      volume_name: pulumi.Input[Optional[_builtins.str]] = None,
+                                      volume_size_bytes: pulumi.Input[Optional[_builtins.int]] = None,
+                                      weights: pulumi.Input[Optional[Union['Weights', 'WeightsDict', 'outputs.Weights']]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecutePlatformPlacementResult]:
     """
     Use this data source to access information about an existing resource.

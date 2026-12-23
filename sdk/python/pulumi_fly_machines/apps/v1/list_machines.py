@@ -64,7 +64,7 @@ def list_machines(app_name: Optional[_builtins.str] = None,
     return AwaitableListMachinesResult(
         items=pulumi.get(__ret__, 'items'))
 def list_machines_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                         query_params: pulumi.Input[Optional[Optional[Union['ListMachinesQueryParams', 'ListMachinesQueryParamsDict']]]] = None,
+                         query_params: pulumi.Input[Optional[Union['ListMachinesQueryParams', 'ListMachinesQueryParamsDict']]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListMachinesResult]:
     """
     Use this data source to access information about an existing resource.

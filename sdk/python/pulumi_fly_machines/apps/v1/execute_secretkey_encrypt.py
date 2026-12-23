@@ -116,9 +116,9 @@ def execute_secretkey_encrypt(app_name: Optional[_builtins.str] = None,
         plaintext=pulumi.get(__ret__, 'plaintext'),
         query_params=pulumi.get(__ret__, 'query_params'))
 def execute_secretkey_encrypt_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                     associated_data: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     plaintext: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                     query_params: pulumi.Input[Optional[Optional[Union['SecretkeyEncryptQueryParams', 'SecretkeyEncryptQueryParamsDict', 'outputs.SecretkeyEncryptQueryParams']]]] = None,
+                                     associated_data: pulumi.Input[Optional[_builtins.str]] = None,
+                                     plaintext: pulumi.Input[Optional[_builtins.str]] = None,
+                                     query_params: pulumi.Input[Optional[Union['SecretkeyEncryptQueryParams', 'SecretkeyEncryptQueryParamsDict', 'outputs.SecretkeyEncryptQueryParams']]] = None,
                                      secret_name: pulumi.Input[Optional[_builtins.str]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSecretkeyEncryptResult]:
     """
