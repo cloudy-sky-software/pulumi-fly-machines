@@ -98,8 +98,8 @@ def execute_secretkey_sign(app_name: Optional[_builtins.str] = None,
         query_params=pulumi.get(__ret__, 'query_params'),
         signature=pulumi.get(__ret__, 'signature'))
 def execute_secretkey_sign_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                  plaintext: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                  query_params: pulumi.Input[Optional[Optional[Union['SecretkeySignQueryParams', 'SecretkeySignQueryParamsDict', 'outputs.SecretkeySignQueryParams']]]] = None,
+                                  plaintext: pulumi.Input[Optional[_builtins.str]] = None,
+                                  query_params: pulumi.Input[Optional[Union['SecretkeySignQueryParams', 'SecretkeySignQueryParamsDict', 'outputs.SecretkeySignQueryParams']]] = None,
                                   secret_name: pulumi.Input[Optional[_builtins.str]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSecretkeySignResult]:
     """

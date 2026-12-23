@@ -330,7 +330,7 @@ def get_machine(app_name: Optional[_builtins.str] = None,
         version=pulumi.get(__ret__, 'version'))
 def get_machine_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
                        machine_id: pulumi.Input[Optional[_builtins.str]] = None,
-                       query_params: pulumi.Input[Optional[Optional[Union['GetMachineQueryParams', 'GetMachineQueryParamsDict']]]] = None,
+                       query_params: pulumi.Input[Optional[Union['GetMachineQueryParams', 'GetMachineQueryParamsDict']]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetMachineResult]:
     """
     Use this data source to access information about an existing resource.

@@ -63,7 +63,7 @@ def get_postgres_queries_slow(postgres_cluster_id: Optional[_builtins.str] = Non
     return AwaitableGetPostgresQueriesSlowResult(
         data=pulumi.get(__ret__, 'data'))
 def get_postgres_queries_slow_output(postgres_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                     query_params: pulumi.Input[Optional[Optional[Union['GetPostgresQueriesSlowQueryParams', 'GetPostgresQueriesSlowQueryParamsDict']]]] = None,
+                                     query_params: pulumi.Input[Optional[Union['GetPostgresQueriesSlowQueryParams', 'GetPostgresQueriesSlowQueryParamsDict']]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPostgresQueriesSlowResult]:
     """
     Use this data source to access information about an existing resource.

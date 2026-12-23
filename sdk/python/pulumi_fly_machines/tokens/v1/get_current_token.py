@@ -64,7 +64,7 @@ def get_current_token(query_params: Optional[Union['GetCurrentTokenQueryParams',
 
     return AwaitableGetCurrentTokenResult(
         tokens=pulumi.get(__ret__, 'tokens'))
-def get_current_token_output(query_params: pulumi.Input[Optional[Optional[Union['GetCurrentTokenQueryParams', 'GetCurrentTokenQueryParamsDict']]]] = None,
+def get_current_token_output(query_params: pulumi.Input[Optional[Union['GetCurrentTokenQueryParams', 'GetCurrentTokenQueryParamsDict']]] = None,
                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCurrentTokenResult]:
     """
     Use this data source to access information about an existing resource.

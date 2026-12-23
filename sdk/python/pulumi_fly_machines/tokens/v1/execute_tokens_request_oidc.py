@@ -96,9 +96,9 @@ def execute_tokens_request_oidc(aud: Optional[_builtins.str] = None,
         aud=pulumi.get(__ret__, 'aud'),
         aws_principal_tags=pulumi.get(__ret__, 'aws_principal_tags'),
         query_params=pulumi.get(__ret__, 'query_params'))
-def execute_tokens_request_oidc_output(aud: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                       aws_principal_tags: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
-                                       query_params: pulumi.Input[Optional[Optional[Union['TokensRequestOidcQueryParams', 'TokensRequestOidcQueryParamsDict', 'outputs.TokensRequestOidcQueryParams']]]] = None,
+def execute_tokens_request_oidc_output(aud: pulumi.Input[Optional[_builtins.str]] = None,
+                                       aws_principal_tags: pulumi.Input[Optional[_builtins.bool]] = None,
+                                       query_params: pulumi.Input[Optional[Union['TokensRequestOidcQueryParams', 'TokensRequestOidcQueryParamsDict', 'outputs.TokensRequestOidcQueryParams']]] = None,
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteTokensRequestOidcResult]:
     """
     Optional parameters

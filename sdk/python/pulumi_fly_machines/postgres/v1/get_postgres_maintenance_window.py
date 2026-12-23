@@ -67,7 +67,7 @@ def get_postgres_maintenance_window(postgres_cluster_id: Optional[_builtins.str]
     return AwaitableGetPostgresMaintenanceWindowResult(
         data=pulumi.get(__ret__, 'data'))
 def get_postgres_maintenance_window_output(postgres_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
-                                           query_params: pulumi.Input[Optional[Optional[Union['GetPostgresMaintenanceWindowQueryParams', 'GetPostgresMaintenanceWindowQueryParamsDict']]]] = None,
+                                           query_params: pulumi.Input[Optional[Union['GetPostgresMaintenanceWindowQueryParams', 'GetPostgresMaintenanceWindowQueryParamsDict']]] = None,
                                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPostgresMaintenanceWindowResult]:
     """
     Use this data source to access information about an existing resource.

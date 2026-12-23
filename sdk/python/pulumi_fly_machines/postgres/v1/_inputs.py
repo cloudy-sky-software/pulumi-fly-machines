@@ -106,7 +106,7 @@ class GetPostgresMaintenanceWindowQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -114,25 +114,25 @@ class GetPostgresMaintenanceWindowQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetPostgresMaintenanceWindowQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -140,11 +140,11 @@ class GetPostgresQueriesActiveQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    database: _builtins.str
+    database: pulumi.Input[_builtins.str]
     """
     Database to inspect (must not be empty or whitespace-only)
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -152,13 +152,13 @@ class GetPostgresQueriesActiveQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetPostgresQueriesActiveQueryParams:
     def __init__(__self__, *,
-                 database: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 database: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str database: Database to inspect (must not be empty or whitespace-only)
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] database: Database to inspect (must not be empty or whitespace-only)
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "database", database)
         if additional_params is not None:
@@ -166,26 +166,26 @@ class GetPostgresQueriesActiveQueryParams:
 
     @_builtins.property
     @pulumi.getter
-    def database(self) -> _builtins.str:
+    def database(self) -> pulumi.Input[_builtins.str]:
         """
         Database to inspect (must not be empty or whitespace-only)
         """
         return pulumi.get(self, "database")
 
     @database.setter
-    def database(self, value: _builtins.str):
+    def database(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "database", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -193,11 +193,11 @@ class GetPostgresQueriesSlowQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    range: NotRequired[_builtins.int]
+    range: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
     Metrics lookback in seconds
     """
@@ -205,13 +205,13 @@ class GetPostgresQueriesSlowQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetPostgresQueriesSlowQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 range: Optional[_builtins.int] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 range: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.int range: Metrics lookback in seconds
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.int] range: Metrics lookback in seconds
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
@@ -222,26 +222,26 @@ class GetPostgresQueriesSlowQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter
-    def range(self) -> Optional[_builtins.int]:
+    def range(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Metrics lookback in seconds
         """
         return pulumi.get(self, "range")
 
     @range.setter
-    def range(self, value: Optional[_builtins.int]):
+    def range(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "range", value)
 
 
@@ -249,7 +249,7 @@ class GetPostgresQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -257,25 +257,25 @@ class GetPostgresQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetPostgresQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -283,7 +283,7 @@ class GetPostgresUsersCredentialQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -291,25 +291,25 @@ class GetPostgresUsersCredentialQueryParamsDict(TypedDict):
 @pulumi.input_type
 class GetPostgresUsersCredentialQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -317,7 +317,7 @@ class ListPostgresBackupsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -325,25 +325,25 @@ class ListPostgresBackupsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListPostgresBackupsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -351,7 +351,7 @@ class ListPostgresDatabasesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -359,25 +359,25 @@ class ListPostgresDatabasesQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListPostgresDatabasesQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -385,7 +385,7 @@ class ListPostgresExtensionsQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -393,25 +393,25 @@ class ListPostgresExtensionsQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListPostgresExtensionsQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -419,11 +419,11 @@ class ListPostgresPlansQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    org_slug: _builtins.str
+    org_slug: pulumi.Input[_builtins.str]
     """
     Fly Organization Slug, or 'personal' for the caller's personal organization
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -431,13 +431,13 @@ class ListPostgresPlansQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListPostgresPlansQueryParams:
     def __init__(__self__, *,
-                 org_slug: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 org_slug: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str org_slug: Fly Organization Slug, or 'personal' for the caller's personal organization
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.str] org_slug: Fly Organization Slug, or 'personal' for the caller's personal organization
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         pulumi.set(__self__, "org_slug", org_slug)
         if additional_params is not None:
@@ -445,26 +445,26 @@ class ListPostgresPlansQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="orgSlug")
-    def org_slug(self) -> _builtins.str:
+    def org_slug(self) -> pulumi.Input[_builtins.str]:
         """
         Fly Organization Slug, or 'personal' for the caller's personal organization
         """
         return pulumi.get(self, "org_slug")
 
     @org_slug.setter
-    def org_slug(self, value: _builtins.str):
+    def org_slug(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "org_slug", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 
@@ -472,15 +472,15 @@ class ListPostgresQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    org_slug: _builtins.str
+    org_slug: pulumi.Input[_builtins.str]
     """
     Fly Organization Slug, or 'personal' for the caller's personal organization
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
-    include_deleted: NotRequired[_builtins.bool]
+    include_deleted: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Include deleted clusters
     """
@@ -488,15 +488,15 @@ class ListPostgresQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListPostgresQueryParams:
     def __init__(__self__, *,
-                 org_slug: _builtins.str,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 include_deleted: Optional[_builtins.bool] = None):
+                 org_slug: pulumi.Input[_builtins.str],
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 include_deleted: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Query params for the API request.
 
-        :param _builtins.str org_slug: Fly Organization Slug, or 'personal' for the caller's personal organization
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool include_deleted: Include deleted clusters
+        :param pulumi.Input[_builtins.str] org_slug: Fly Organization Slug, or 'personal' for the caller's personal organization
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] include_deleted: Include deleted clusters
         """
         pulumi.set(__self__, "org_slug", org_slug)
         if additional_params is not None:
@@ -506,38 +506,38 @@ class ListPostgresQueryParams:
 
     @_builtins.property
     @pulumi.getter(name="orgSlug")
-    def org_slug(self) -> _builtins.str:
+    def org_slug(self) -> pulumi.Input[_builtins.str]:
         """
         Fly Organization Slug, or 'personal' for the caller's personal organization
         """
         return pulumi.get(self, "org_slug")
 
     @org_slug.setter
-    def org_slug(self, value: _builtins.str):
+    def org_slug(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "org_slug", value)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
     @_builtins.property
     @pulumi.getter(name="includeDeleted")
-    def include_deleted(self) -> Optional[_builtins.bool]:
+    def include_deleted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Include deleted clusters
         """
         return pulumi.get(self, "include_deleted")
 
     @include_deleted.setter
-    def include_deleted(self, value: Optional[_builtins.bool]):
+    def include_deleted(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_deleted", value)
 
 
@@ -545,7 +545,7 @@ class ListPostgresUsersQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
-    additional_params: NotRequired[Mapping[str, _builtins.str]]
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
     Additional query params to send with the request that are not defined in the API spec.
     """
@@ -553,25 +553,25 @@ class ListPostgresUsersQueryParamsDict(TypedDict):
 @pulumi.input_type
 class ListPostgresUsersQueryParams:
     def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         Query params for the API request.
 
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
         """
         if additional_params is not None:
             pulumi.set(__self__, "additional_params", additional_params)
 
     @_builtins.property
     @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
 
     @additional_params.setter
-    def additional_params(self, value: Optional[Mapping[str, _builtins.str]]):
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
 
 

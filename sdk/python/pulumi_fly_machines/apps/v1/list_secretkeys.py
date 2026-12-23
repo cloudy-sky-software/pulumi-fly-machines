@@ -66,7 +66,7 @@ def list_secretkeys(app_name: Optional[_builtins.str] = None,
     return AwaitableListSecretkeysResult(
         secret_keys=pulumi.get(__ret__, 'secret_keys'))
 def list_secretkeys_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                           query_params: pulumi.Input[Optional[Optional[Union['ListSecretkeysQueryParams', 'ListSecretkeysQueryParamsDict']]]] = None,
+                           query_params: pulumi.Input[Optional[Union['ListSecretkeysQueryParams', 'ListSecretkeysQueryParamsDict']]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ListSecretkeysResult]:
     """
     Use this data source to access information about an existing resource.

@@ -203,7 +203,7 @@ def get_app_certificate(app_name: Optional[_builtins.str] = None,
         validation_errors=pulumi.get(__ret__, 'validation_errors'))
 def get_app_certificate_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
                                hostname: pulumi.Input[Optional[_builtins.str]] = None,
-                               query_params: pulumi.Input[Optional[Optional[Union['GetAppCertificateQueryParams', 'GetAppCertificateQueryParamsDict']]]] = None,
+                               query_params: pulumi.Input[Optional[Union['GetAppCertificateQueryParams', 'GetAppCertificateQueryParamsDict']]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppCertificateResult]:
     """
     Use this data source to access information about an existing resource.

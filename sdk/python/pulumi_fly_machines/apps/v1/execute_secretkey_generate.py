@@ -167,10 +167,10 @@ def execute_secretkey_generate(app_name: Optional[_builtins.str] = None,
         value=pulumi.get(__ret__, 'value'),
         version=pulumi.get(__ret__, 'version'))
 def execute_secretkey_generate_output(app_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                      query_params: pulumi.Input[Optional[Optional[Union['SecretkeyGenerateQueryParams', 'SecretkeyGenerateQueryParamsDict', 'outputs.SecretkeyGenerateQueryParams']]]] = None,
+                                      query_params: pulumi.Input[Optional[Union['SecretkeyGenerateQueryParams', 'SecretkeyGenerateQueryParamsDict', 'outputs.SecretkeyGenerateQueryParams']]] = None,
                                       secret_name: pulumi.Input[Optional[_builtins.str]] = None,
-                                      type: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
-                                      value: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
+                                      type: pulumi.Input[Optional[_builtins.str]] = None,
+                                      value: pulumi.Input[Optional[_builtins.str]] = None,
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[ExecuteSecretkeyGenerateResult]:
     """
     Use this data source to access information about an existing resource.
