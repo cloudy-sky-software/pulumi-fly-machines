@@ -11,9 +11,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-func LookupVolume(ctx *pulumi.Context, args *LookupVolumeArgs, opts ...pulumi.InvokeOption) (*LookupVolumeResult, error) {
+func GetVolume(ctx *pulumi.Context, args *GetVolumeArgs, opts ...pulumi.InvokeOption) (*GetVolumeResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
-	var rv LookupVolumeResult
+	var rv GetVolumeResult
 	err := ctx.Invoke("fly-machines:apps/v1:getVolume", args, &rv, opts...)
 	if err != nil {
 		return nil, err
@@ -21,7 +21,7 @@ func LookupVolume(ctx *pulumi.Context, args *LookupVolumeArgs, opts ...pulumi.In
 	return &rv, nil
 }
 
-type LookupVolumeArgs struct {
+type GetVolumeArgs struct {
 	// Fly App Name
 	AppName string `pulumi:"appName"`
 	// Query params to send with the API request.
@@ -30,7 +30,7 @@ type LookupVolumeArgs struct {
 	VolumeId string `pulumi:"volumeId"`
 }
 
-type LookupVolumeResult struct {
+type GetVolumeResult struct {
 	// Always null.
 	//
 	// Deprecated: volumes are no longer attached to Nomad allocations.
@@ -91,18 +91,18 @@ type LookupVolumeResult struct {
 	State *string `pulumi:"state"`
 	// Kind of volume: `local` for regular volumes, or `cache` for volumes that hold
 	// disposable data and support neither snapshots nor restores.
-	Type *VolumeTypeEnum `pulumi:"type"`
+	Type *VolumeType `pulumi:"type"`
 	// Identifies the host the volume is on. Volumes with different zones are on different
 	// hosts.
 	Zone *string `pulumi:"zone"`
 }
 
-func LookupVolumeOutput(ctx *pulumi.Context, args LookupVolumeOutputArgs, opts ...pulumi.InvokeOption) LookupVolumeResultOutput {
+func GetVolumeOutput(ctx *pulumi.Context, args GetVolumeOutputArgs, opts ...pulumi.InvokeOption) GetVolumeResultOutput {
 	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-	return ctx.InvokeOutput("fly-machines:apps/v1:getVolume", args, LookupVolumeResultOutput{}, options).(LookupVolumeResultOutput)
+	return ctx.InvokeOutput("fly-machines:apps/v1:getVolume", args, GetVolumeResultOutput{}, options).(GetVolumeResultOutput)
 }
 
-type LookupVolumeOutputArgs struct {
+type GetVolumeOutputArgs struct {
 	// Fly App Name
 	AppName pulumi.StringInput `pulumi:"appName"`
 	// Query params to send with the API request.
@@ -111,160 +111,160 @@ type LookupVolumeOutputArgs struct {
 	VolumeId pulumi.StringInput `pulumi:"volumeId"`
 }
 
-func (LookupVolumeOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*LookupVolumeArgs)(nil)).Elem()
+func (GetVolumeOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVolumeArgs)(nil)).Elem()
 }
 
-type LookupVolumeResultOutput struct{ *pulumi.OutputState }
+type GetVolumeResultOutput struct{ *pulumi.OutputState }
 
-func (LookupVolumeResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*LookupVolumeResult)(nil)).Elem()
+func (GetVolumeResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVolumeResult)(nil)).Elem()
 }
 
-func (o LookupVolumeResultOutput) ToLookupVolumeResultOutput() LookupVolumeResultOutput {
+func (o GetVolumeResultOutput) ToGetVolumeResultOutput() GetVolumeResultOutput {
 	return o
 }
 
-func (o LookupVolumeResultOutput) ToLookupVolumeResultOutputWithContext(ctx context.Context) LookupVolumeResultOutput {
+func (o GetVolumeResultOutput) ToGetVolumeResultOutputWithContext(ctx context.Context) GetVolumeResultOutput {
 	return o
 }
 
 // Always null.
 //
 // Deprecated: volumes are no longer attached to Nomad allocations.
-func (o LookupVolumeResultOutput) AttachedAllocId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *string { return v.AttachedAllocId }).(pulumi.StringPtrOutput)
+func (o GetVolumeResultOutput) AttachedAllocId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *string { return v.AttachedAllocId }).(pulumi.StringPtrOutput)
 }
 
 // ID of the Machine the volume is attached to, or null if it is not attached.
-func (o LookupVolumeResultOutput) AttachedMachineId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *string { return v.AttachedMachineId }).(pulumi.StringPtrOutput)
+func (o GetVolumeResultOutput) AttachedMachineId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *string { return v.AttachedMachineId }).(pulumi.StringPtrOutput)
 }
 
 // Whether daily automatic snapshots are taken.
-func (o LookupVolumeResultOutput) AutoBackupEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *bool { return v.AutoBackupEnabled }).(pulumi.BoolPtrOutput)
+func (o GetVolumeResultOutput) AutoBackupEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *bool { return v.AutoBackupEnabled }).(pulumi.BoolPtrOutput)
 }
 
 // Size of a filesystem block, in bytes. See `blocks`.
-func (o LookupVolumeResultOutput) BlockSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *int { return v.BlockSize }).(pulumi.IntPtrOutput)
+func (o GetVolumeResultOutput) BlockSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *int { return v.BlockSize }).(pulumi.IntPtrOutput)
 }
 
 // Size of the volume's filesystem, in blocks of `block_size` bytes, as last reported by a
 // Machine that mounted the volume. 0 if never reported, if the host could not be reached,
 // or with `summary=true`.
-func (o LookupVolumeResultOutput) Blocks() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *int { return v.Blocks }).(pulumi.IntPtrOutput)
+func (o GetVolumeResultOutput) Blocks() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *int { return v.Blocks }).(pulumi.IntPtrOutput)
 }
 
 // Number of filesystem blocks available to unprivileged users. See `blocks`.
-func (o LookupVolumeResultOutput) BlocksAvail() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *int { return v.BlocksAvail }).(pulumi.IntPtrOutput)
+func (o GetVolumeResultOutput) BlocksAvail() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *int { return v.BlocksAvail }).(pulumi.IntPtrOutput)
 }
 
 // Number of free filesystem blocks, including blocks reserved for the root user. See
 // `blocks`.
-func (o LookupVolumeResultOutput) BlocksFree() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *int { return v.BlocksFree }).(pulumi.IntPtrOutput)
+func (o GetVolumeResultOutput) BlocksFree() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *int { return v.BlocksFree }).(pulumi.IntPtrOutput)
 }
 
 // Size of the volume, in bytes. 0 if the host could not be reached or with `summary=true`.
-func (o LookupVolumeResultOutput) BytesTotal() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *int { return v.BytesTotal }).(pulumi.IntPtrOutput)
+func (o GetVolumeResultOutput) BytesTotal() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *int { return v.BytesTotal }).(pulumi.IntPtrOutput)
 }
 
 // Bytes of storage the volume occupies on its host. Volumes are thinly provisioned, so this
 // grows as blocks are written and does not shrink when files are deleted. It is not the
 // filesystem's usage; use `blocks` and `blocks_free` for that. 0 if the host could not be
 // reached or with `summary=true`.
-func (o LookupVolumeResultOutput) BytesUsed() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *int { return v.BytesUsed }).(pulumi.IntPtrOutput)
+func (o GetVolumeResultOutput) BytesUsed() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *int { return v.BytesUsed }).(pulumi.IntPtrOutput)
 }
 
 // When the volume was created.
-func (o LookupVolumeResultOutput) CreatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+func (o GetVolumeResultOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
 // Whether the volume is encrypted at rest.
-func (o LookupVolumeResultOutput) Encrypted() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *bool { return v.Encrypted }).(pulumi.BoolPtrOutput)
+func (o GetVolumeResultOutput) Encrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *bool { return v.Encrypted }).(pulumi.BoolPtrOutput)
 }
 
 // Filesystem the volume was formatted with: `ext4`, or `raw` for an unformatted block
 // device.
-func (o LookupVolumeResultOutput) Fstype() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *string { return v.Fstype }).(pulumi.StringPtrOutput)
+func (o GetVolumeResultOutput) Fstype() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *string { return v.Fstype }).(pulumi.StringPtrOutput)
 }
 
 // Features of the volume's host. Only returned when the request sets the
 // `fly-include-host-features: true` header.
-func (o LookupVolumeResultOutput) HostFeatures() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v LookupVolumeResult) []string { return v.HostFeatures }).(pulumi.StringArrayOutput)
+func (o GetVolumeResultOutput) HostFeatures() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetVolumeResult) []string { return v.HostFeatures }).(pulumi.StringArrayOutput)
 }
 
 // Whether Fly.io could reach the volume's host: `ok` if it could, `unreachable` or
 // `unknown` if it could not, in which case host-reported fields are missing.
-func (o LookupVolumeResultOutput) HostStatus() VolumeHostStatusPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *VolumeHostStatus { return v.HostStatus }).(VolumeHostStatusPtrOutput)
+func (o GetVolumeResultOutput) HostStatus() VolumeHostStatusPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *VolumeHostStatus { return v.HostStatus }).(VolumeHostStatusPtrOutput)
 }
 
 // Unique ID of the volume, such as `vol_1234567890abcdef`.
-func (o LookupVolumeResultOutput) Id() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *string { return v.Id }).(pulumi.StringPtrOutput)
+func (o GetVolumeResultOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
 // Name of the volume. Several volumes of an app can share a name.
-func (o LookupVolumeResultOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *string { return v.Name }).(pulumi.StringPtrOutput)
+func (o GetVolumeResultOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // Set on create when an authorized host preference was evaluated.
-func (o LookupVolumeResultOutput) PreferredHostFeaturesMatched() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *bool { return v.PreferredHostFeaturesMatched }).(pulumi.BoolPtrOutput)
+func (o GetVolumeResultOutput) PreferredHostFeaturesMatched() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *bool { return v.PreferredHostFeaturesMatched }).(pulumi.BoolPtrOutput)
 }
 
 // Code of the region the volume is in.
-func (o LookupVolumeResultOutput) Region() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *string { return v.Region }).(pulumi.StringPtrOutput)
+func (o GetVolumeResultOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *string { return v.Region }).(pulumi.StringPtrOutput)
 }
 
 // Host features the volume's host was required to have; see `compute.required_host_features`
 // in the create request.
-func (o LookupVolumeResultOutput) RequiredHostFeatures() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v LookupVolumeResult) []string { return v.RequiredHostFeatures }).(pulumi.StringArrayOutput)
+func (o GetVolumeResultOutput) RequiredHostFeatures() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetVolumeResult) []string { return v.RequiredHostFeatures }).(pulumi.StringArrayOutput)
 }
 
 // Size of the volume, in GiB.
-func (o LookupVolumeResultOutput) SizeGb() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *int { return v.SizeGb }).(pulumi.IntPtrOutput)
+func (o GetVolumeResultOutput) SizeGb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *int { return v.SizeGb }).(pulumi.IntPtrOutput)
 }
 
 // Number of days snapshots of the volume are kept.
-func (o LookupVolumeResultOutput) SnapshotRetention() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *int { return v.SnapshotRetention }).(pulumi.IntPtrOutput)
+func (o GetVolumeResultOutput) SnapshotRetention() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *int { return v.SnapshotRetention }).(pulumi.IntPtrOutput)
 }
 
 // State of the volume, such as `creating`, `created`, `extending`, `restoring`,
 // `hydrating`, `scheduling_destroy`, `pending_destroy`, `destroying`, `destroyed`, or
 // `failed`.
-func (o LookupVolumeResultOutput) State() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *string { return v.State }).(pulumi.StringPtrOutput)
+func (o GetVolumeResultOutput) State() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *string { return v.State }).(pulumi.StringPtrOutput)
 }
 
 // Kind of volume: `local` for regular volumes, or `cache` for volumes that hold
 // disposable data and support neither snapshots nor restores.
-func (o LookupVolumeResultOutput) Type() VolumeTypeEnumPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *VolumeTypeEnum { return v.Type }).(VolumeTypeEnumPtrOutput)
+func (o GetVolumeResultOutput) Type() VolumeTypePtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *VolumeType { return v.Type }).(VolumeTypePtrOutput)
 }
 
 // Identifies the host the volume is on. Volumes with different zones are on different
 // hosts.
-func (o LookupVolumeResultOutput) Zone() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v LookupVolumeResult) *string { return v.Zone }).(pulumi.StringPtrOutput)
+func (o GetVolumeResultOutput) Zone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetVolumeResult) *string { return v.Zone }).(pulumi.StringPtrOutput)
 }
 
 func init() {
-	pulumi.RegisterOutputType(LookupVolumeResultOutput{})
+	pulumi.RegisterOutputType(GetVolumeResultOutput{})
 }

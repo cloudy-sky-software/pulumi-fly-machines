@@ -2281,7 +2281,7 @@
                 }
             ]
         },
-        "fly-machines:apps/v1:GetAppCertificateQueryParams": {
+        "fly-machines:apps/v1:GetAppCertificatesQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -2303,27 +2303,6 @@
                         "type": "string"
                     },
                     "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
-        },
-        "fly-machines:apps/v1:GetMachineQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                },
-                "includeLeases": {
-                    "type": "boolean",
-                    "description": "Include machine lease"
-                },
-                "version": {
-                    "type": "string",
-                    "description": "26-character Machine version ID; returns that version of the Machine instead of the current one"
                 }
             },
             "type": "object"
@@ -2376,6 +2355,27 @@
                         "type": "string"
                     },
                     "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "fly-machines:apps/v1:GetMachinesQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                },
+                "includeLeases": {
+                    "type": "boolean",
+                    "description": "Include machine lease"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "26-character Machine version ID; returns that version of the Machine instead of the current one"
                 }
             },
             "type": "object"
@@ -3406,36 +3406,6 @@
             },
             "type": "object"
         },
-        "fly-machines:apps/v1:MachineCreateQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
-        },
-        "fly-machines:apps/v1:MachineDeleteQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                },
-                "force": {
-                    "type": "boolean",
-                    "description": "Kill the Machine first if it's not stopped, suspended, failed, pending or archived"
-                }
-            },
-            "type": "object"
-        },
         "fly-machines:apps/v1:MachineEvent": {
             "properties": {
                 "id": {
@@ -3662,62 +3632,6 @@
             },
             "type": "object"
         },
-        "fly-machines:apps/v1:MachinePutQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
-        },
-        "fly-machines:apps/v1:MachineQueryParams": {
-            "description": "Query params for each of the operations of the resource.",
-            "properties": {
-                "create": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachineCreateQueryParams",
-                    "description": "Query params for the create operation."
-                },
-                "delete": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachineDeleteQueryParams",
-                    "description": "Query params for the delete operation."
-                },
-                "put": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachinePutQueryParams",
-                    "description": "Query params for the put operation."
-                },
-                "read": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachineReadQueryParams",
-                    "description": "Query params for the read operation."
-                }
-            },
-            "type": "object"
-        },
-        "fly-machines:apps/v1:MachineReadQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                },
-                "includeLeases": {
-                    "type": "boolean",
-                    "description": "Include machine lease"
-                },
-                "version": {
-                    "type": "string",
-                    "description": "26-character Machine version ID; returns that version of the Machine instead of the current one"
-                }
-            },
-            "type": "object"
-        },
         "fly-machines:apps/v1:MachineVersion": {
             "properties": {
                 "userConfig": {
@@ -3886,6 +3800,36 @@
             },
             "type": "object"
         },
+        "fly-machines:apps/v1:MachinesCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "fly-machines:apps/v1:MachinesDeleteQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                },
+                "force": {
+                    "type": "boolean",
+                    "description": "Kill the Machine first if it's not stopped, suspended, failed, pending or archived"
+                }
+            },
+            "type": "object"
+        },
         "fly-machines:apps/v1:MachinesExecCreateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
@@ -3923,6 +3867,53 @@
                 "type": {
                     "type": "string",
                     "description": "What to count: `connections` (default) or `requests`"
+                }
+            },
+            "type": "object"
+        },
+        "fly-machines:apps/v1:MachinesImageRef": {
+            "description": "The image the Machine runs, as resolved when it was last created or updated.",
+            "properties": {
+                "digest": {
+                    "type": "string",
+                    "description": "Content digest of the image (`sha256:...`)."
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "The image's OCI labels."
+                },
+                "registry": {
+                    "type": "string",
+                    "description": "Registry host of the image, such as `registry.fly.io`."
+                },
+                "repository": {
+                    "type": "string",
+                    "description": "Repository of the image within the registry, such as `library/nginx`."
+                },
+                "tag": {
+                    "type": "string",
+                    "description": "Tag the image was referenced by, if any."
+                }
+            },
+            "type": "object"
+        },
+        "fly-machines:apps/v1:MachinesLease": {
+            "description": "The lease currently held on the Machine. Only returned when `include_leases=true`\nwas requested and a lease is held.",
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "Description given when the lease was acquired."
+                },
+                "expiresAt": {
+                    "type": "integer",
+                    "description": "When the lease expires, in Unix seconds."
+                },
+                "owner": {
+                    "type": "string",
+                    "description": "Email address of the user who acquired the lease."
                 }
             },
             "type": "object"
@@ -4121,6 +4112,45 @@
                         "type": "string"
                     },
                     "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "fly-machines:apps/v1:MachinesQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/fly-machines:apps/v1:MachinesCreateQueryParams",
+                    "description": "Query params for the create operation."
+                },
+                "delete": {
+                    "$ref": "#/types/fly-machines:apps/v1:MachinesDeleteQueryParams",
+                    "description": "Query params for the delete operation."
+                },
+                "read": {
+                    "$ref": "#/types/fly-machines:apps/v1:MachinesReadQueryParams",
+                    "description": "Query params for the read operation."
+                }
+            },
+            "type": "object"
+        },
+        "fly-machines:apps/v1:MachinesReadQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                },
+                "includeLeases": {
+                    "type": "boolean",
+                    "description": "Include machine lease"
+                },
+                "version": {
+                    "type": "string",
+                    "description": "26-character Machine version ID; returns that version of the Machine instead of the current one"
                 }
             },
             "type": "object"
@@ -5000,32 +5030,6 @@
             },
             "type": "object"
         },
-        "fly-machines:apps/v1:VolumeCreateQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
-        },
-        "fly-machines:apps/v1:VolumeDeleteQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
-        },
         "fly-machines:apps/v1:VolumeHostStatus": {
             "description": "Whether Fly.io could reach the volume's host: `ok` if it could, `unreachable` or\n`unknown` if it could not, in which case host-reported fields are missing.",
             "type": "string",
@@ -5043,54 +5047,6 @@
                     "value": "unreachable"
                 }
             ]
-        },
-        "fly-machines:apps/v1:VolumePutQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
-        },
-        "fly-machines:apps/v1:VolumeQueryParams": {
-            "description": "Query params for each of the operations of the resource.",
-            "properties": {
-                "create": {
-                    "$ref": "#/types/fly-machines:apps/v1:VolumeCreateQueryParams",
-                    "description": "Query params for the create operation."
-                },
-                "delete": {
-                    "$ref": "#/types/fly-machines:apps/v1:VolumeDeleteQueryParams",
-                    "description": "Query params for the delete operation."
-                },
-                "put": {
-                    "$ref": "#/types/fly-machines:apps/v1:VolumePutQueryParams",
-                    "description": "Query params for the put operation."
-                },
-                "read": {
-                    "$ref": "#/types/fly-machines:apps/v1:VolumeReadQueryParams",
-                    "description": "Query params for the read operation."
-                }
-            },
-            "type": "object"
-        },
-        "fly-machines:apps/v1:VolumeReadQueryParams": {
-            "description": "Query params for the API request.",
-            "properties": {
-                "additionalParams": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "string"
-                    },
-                    "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
         },
         "fly-machines:apps/v1:VolumeSnapshot": {
             "properties": {
@@ -5161,6 +5117,19 @@
                     "value": "cache"
                 }
             ]
+        },
+        "fly-machines:apps/v1:VolumesCreateQueryParams": {
+            "description": "Query params for the API request.",
+            "properties": {
+                "additionalParams": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
         },
         "fly-machines:apps/v1:VolumesExtendCreateQueryParams": {
             "description": "Query params for the API request.",
@@ -5306,6 +5275,16 @@
                 "zone": {
                     "type": "string",
                     "description": "Identifies the host the volume is on. Volumes with different zones are on different\nhosts."
+                }
+            },
+            "type": "object"
+        },
+        "fly-machines:apps/v1:VolumesQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/fly-machines:apps/v1:VolumesCreateQueryParams",
+                    "description": "Query params for the create operation."
                 }
             },
             "type": "object"
@@ -6879,7 +6858,7 @@
             },
             "type": "object"
         },
-        "fly-machines:postgres/v1:PostgresDatabaseCreateQueryParams": {
+        "fly-machines:postgres/v1:PostgresDatabasesCreateQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -6892,7 +6871,7 @@
             },
             "type": "object"
         },
-        "fly-machines:postgres/v1:PostgresDatabaseDeleteQueryParams": {
+        "fly-machines:postgres/v1:PostgresDatabasesDeleteQueryParams": {
             "description": "Query params for the API request.",
             "properties": {
                 "additionalParams": {
@@ -6901,20 +6880,6 @@
                         "type": "string"
                     },
                     "description": "Additional query params to send with the request that are not defined in the API spec."
-                }
-            },
-            "type": "object"
-        },
-        "fly-machines:postgres/v1:PostgresDatabaseQueryParams": {
-            "description": "Query params for each of the operations of the resource.",
-            "properties": {
-                "create": {
-                    "$ref": "#/types/fly-machines:postgres/v1:PostgresDatabaseCreateQueryParams",
-                    "description": "Query params for the create operation."
-                },
-                "delete": {
-                    "$ref": "#/types/fly-machines:postgres/v1:PostgresDatabaseDeleteQueryParams",
-                    "description": "Query params for the delete operation."
                 }
             },
             "type": "object"
@@ -6928,6 +6893,20 @@
                         "type": "string"
                     },
                     "description": "Additional query params to send with the request that are not defined in the API spec."
+                }
+            },
+            "type": "object"
+        },
+        "fly-machines:postgres/v1:PostgresDatabasesQueryParams": {
+            "description": "Query params for each of the operations of the resource.",
+            "properties": {
+                "create": {
+                    "$ref": "#/types/fly-machines:postgres/v1:PostgresDatabasesCreateQueryParams",
+                    "description": "Query params for the create operation."
+                },
+                "delete": {
+                    "$ref": "#/types/fly-machines:postgres/v1:PostgresDatabasesDeleteQueryParams",
+                    "description": "Query params for the delete operation."
                 }
             },
             "type": "object"
@@ -8306,7 +8285,7 @@
                 }
             }
         },
-        "fly-machines:apps/v1:Machine": {
+        "fly-machines:apps/v1:Machines": {
             "properties": {
                 "checks": {
                     "type": "array",
@@ -8350,7 +8329,7 @@
                     "description": "Map exact image names in config to manifest digests for this request.\nWithout containers or volumes, an empty value for config.image\nand any file aliases pins the digest returned in image_ref.\nThe original image names remain visible in FLY_IMAGE_REF."
                 },
                 "imageRef": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachineImageRef",
+                    "$ref": "#/types/fly-machines:apps/v1:MachinesImageRef",
                     "description": "The image the Machine runs, as resolved when it was last created or updated."
                 },
                 "incompleteConfig": {
@@ -8362,7 +8341,7 @@
                     "description": "Same value as `version`.\n\nDeprecated: use `version`."
                 },
                 "lease": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachineLease",
+                    "$ref": "#/types/fly-machines:apps/v1:MachinesLease",
                     "description": "The lease currently held on the Machine. Only returned when `include_leases=true`\nwas requested and a lease is held."
                 },
                 "leaseTtl": {
@@ -8386,7 +8365,7 @@
                     "description": "The Machine's address on the organization's private (6PN) IPv6 network."
                 },
                 "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachineQueryParams",
+                    "$ref": "#/types/fly-machines:apps/v1:MachinesQueryParams",
                     "description": "Query params to send with the API requests for this resource."
                 },
                 "region": {
@@ -8445,7 +8424,7 @@
                     "description": "Unique name for this Machine within the app. If omitted, one is generated for you. Names of\ndestroyed Machines can be reused. Uniqueness is enforced on a best-effort basis."
                 },
                 "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:MachineQueryParams",
+                    "$ref": "#/types/fly-machines:apps/v1:MachinesQueryParams",
                     "description": "Query params to send with the API requests for this resource."
                 },
                 "region": {
@@ -9028,213 +9007,6 @@
                 }
             }
         },
-        "fly-machines:apps/v1:Volume": {
-            "properties": {
-                "attachedAllocId": {
-                    "type": "string",
-                    "description": "Always null.\n\nDeprecated: volumes are no longer attached to Nomad allocations."
-                },
-                "attachedMachineId": {
-                    "type": "string",
-                    "description": "ID of the Machine the volume is attached to, or null if it is not attached."
-                },
-                "autoBackupEnabled": {
-                    "type": "boolean",
-                    "description": "Whether daily automatic snapshots are taken."
-                },
-                "blockSize": {
-                    "type": "integer",
-                    "description": "Size of a filesystem block, in bytes. See `blocks`."
-                },
-                "blocks": {
-                    "type": "integer",
-                    "description": "Size of the volume's filesystem, in blocks of `block_size` bytes, as last reported by a\nMachine that mounted the volume. 0 if never reported, if the host could not be reached,\nor with `summary=true`."
-                },
-                "blocksAvail": {
-                    "type": "integer",
-                    "description": "Number of filesystem blocks available to unprivileged users. See `blocks`."
-                },
-                "blocksFree": {
-                    "type": "integer",
-                    "description": "Number of free filesystem blocks, including blocks reserved for the root user. See\n`blocks`."
-                },
-                "bytesTotal": {
-                    "type": "integer",
-                    "description": "Size of the volume, in bytes. 0 if the host could not be reached or with `summary=true`."
-                },
-                "bytesUsed": {
-                    "type": "integer",
-                    "description": "Bytes of storage the volume occupies on its host. Volumes are thinly provisioned, so this\ngrows as blocks are written and does not shrink when files are deleted. It is not the\nfilesystem's usage; use `blocks` and `blocks_free` for that. 0 if the host could not be\nreached or with `summary=true`."
-                },
-                "compute": {
-                    "$ref": "#/types/fly-machines:apps/v1:Compute",
-                    "description": "Requirements of the Machine that will use the volume, so that the volume is placed on a\nhost that can run it. Uses `cpus`, `memory_mb`, `cpu_kind`, `host_dedication_id`, and\n`required_host_features`."
-                },
-                "computeImage": {
-                    "type": "string",
-                    "description": "Ignored."
-                },
-                "createdAt": {
-                    "type": "string",
-                    "description": "When the volume was created."
-                },
-                "encrypted": {
-                    "type": "boolean",
-                    "description": "Whether the volume is encrypted at rest."
-                },
-                "fstype": {
-                    "type": "string",
-                    "description": "Filesystem the volume was formatted with: `ext4`, or `raw` for an unformatted block\ndevice."
-                },
-                "hostFeatures": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    },
-                    "description": "Features of the volume's host. Only returned when the request sets the\n`fly-include-host-features: true` header."
-                },
-                "hostStatus": {
-                    "$ref": "#/types/fly-machines:apps/v1:HostStatus",
-                    "description": "Whether Fly.io could reach the volume's host: `ok` if it could, `unreachable` or\n`unknown` if it could not, in which case host-reported fields are missing."
-                },
-                "name": {
-                    "type": "string",
-                    "description": "Name of the volume. Several volumes of an app can share a name."
-                },
-                "preferHostFeatures": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    },
-                    "description": "Prefer eligible hosts reporting all these features for this create only.\nIf any feature is not enabled for the organization, the preference is ignored."
-                },
-                "preferredHostFeaturesMatched": {
-                    "type": "boolean",
-                    "description": "Set on create when an authorized host preference was evaluated."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:VolumeQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "region": {
-                    "type": "string",
-                    "description": "Code of the region the volume is in."
-                },
-                "requireUniqueZone": {
-                    "type": "boolean",
-                    "description": "Place the volume on a host that has no other volume of the app with the same name in the\nregion, so that Machines using these volumes don't share a host. Fails with 400 if no\nsuch host is available."
-                },
-                "requiredHostFeatures": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    },
-                    "description": "Host features the volume's host was required to have; see `compute.required_host_features`\nin the create request."
-                },
-                "sizeGb": {
-                    "type": "integer",
-                    "description": "Size of the volume, in GiB."
-                },
-                "snapshotId": {
-                    "type": "string",
-                    "description": "ID of a snapshot to restore into the new volume. Mutually exclusive with\n`source_volume_id`."
-                },
-                "snapshotRetention": {
-                    "type": "integer",
-                    "description": "Number of days snapshots of the volume are kept."
-                },
-                "sourceVolumeId": {
-                    "type": "string",
-                    "description": "ID of a volume to fork: the new volume starts as a copy of it. The volume must belong to\nan app in the same organization."
-                },
-                "state": {
-                    "type": "string",
-                    "description": "State of the volume, such as `creating`, `created`, `extending`, `restoring`,\n`hydrating`, `scheduling_destroy`, `pending_destroy`, `destroying`, `destroyed`, or\n`failed`."
-                },
-                "type": {
-                    "$ref": "#/types/fly-machines:apps/v1:Type",
-                    "description": "Kind of volume: `local` for regular volumes, or `cache` for volumes that hold\ndisposable data and support neither snapshots nor restores."
-                },
-                "uniqueZoneAppWide": {
-                    "type": "boolean",
-                    "description": "With `require_unique_zone`, avoid hosts with any volume of the app in the region, not\njust volumes with the same name."
-                },
-                "zone": {
-                    "type": "string",
-                    "description": "Identifies the host the volume is on. Volumes with different zones are on different\nhosts."
-                }
-            },
-            "type": "object",
-            "inputProperties": {
-                "appName": {
-                    "type": "string",
-                    "description": "Fly App Name"
-                },
-                "autoBackupEnabled": {
-                    "type": "boolean",
-                    "description": "Take daily automatic snapshots of the volume. Defaults to `true`."
-                },
-                "compute": {
-                    "$ref": "#/types/fly-machines:apps/v1:Compute",
-                    "description": "Requirements of the Machine that will use the volume, so that the volume is placed on a\nhost that can run it. Uses `cpus`, `memory_mb`, `cpu_kind`, `host_dedication_id`, and\n`required_host_features`."
-                },
-                "computeImage": {
-                    "type": "string",
-                    "description": "Ignored."
-                },
-                "encrypted": {
-                    "type": "boolean",
-                    "description": "Encrypt the volume at rest. Defaults to true. When forking, the source volume's setting\nis used."
-                },
-                "fstype": {
-                    "$ref": "#/types/fly-machines:apps/v1:Fstype",
-                    "description": "Filesystem to format the volume with: `ext4`, or `raw` for an unformatted block device."
-                },
-                "name": {
-                    "type": "string",
-                    "description": "Name of the volume: at most 30 lowercase letters, digits, and underscores. Required."
-                },
-                "preferHostFeatures": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    },
-                    "description": "Prefer eligible hosts reporting all these features for this create only.\nIf any feature is not enabled for the organization, the preference is ignored."
-                },
-                "queryParams": {
-                    "$ref": "#/types/fly-machines:apps/v1:VolumeQueryParams",
-                    "description": "Query params to send with the API requests for this resource."
-                },
-                "region": {
-                    "type": "string",
-                    "description": "Region to create the volume in. Accepts the same values as the `region` of Create\nMachine. When forking, defaults to the source volume's region; otherwise defaults to the\nregion of the API server handling the request."
-                },
-                "requireUniqueZone": {
-                    "type": "boolean",
-                    "description": "Place the volume on a host that has no other volume of the app with the same name in the\nregion, so that Machines using these volumes don't share a host. Fails with 400 if no\nsuch host is available."
-                },
-                "sizeGb": {
-                    "type": "integer",
-                    "description": "Size of the volume in GiB, from 1 to the organization's maximum (500 by default).\nRequired unless forking, in which case it must be omitted and the source volume's size\nis used."
-                },
-                "snapshotId": {
-                    "type": "string",
-                    "description": "ID of a snapshot to restore into the new volume. Mutually exclusive with\n`source_volume_id`."
-                },
-                "snapshotRetention": {
-                    "type": "integer",
-                    "description": "Number of days to keep snapshots of the volume, from 1 to 60. Defaults to 5."
-                },
-                "sourceVolumeId": {
-                    "type": "string",
-                    "description": "ID of a volume to fork: the new volume starts as a copy of it. The volume must belong to\nan app in the same organization."
-                },
-                "uniqueZoneAppWide": {
-                    "type": "boolean",
-                    "description": "With `require_unique_zone`, avoid hosts with any volume of the app in the region, not\njust volumes with the same name."
-                }
-            }
-        },
         "fly-machines:apps/v1:VolumeSnapshot": {
             "properties": {
                 "queryParams": {
@@ -9458,7 +9230,7 @@
                 "type"
             ]
         },
-        "fly-machines:postgres/v1:PostgresDatabase": {
+        "fly-machines:postgres/v1:PostgresDatabases": {
             "properties": {
                 "data": {
                     "$ref": "#/types/fly-machines:postgres/v1:PostgresDatabase"
@@ -9468,7 +9240,7 @@
                     "description": "Name of the database to create. Must start and end with an alphanumeric\ncharacter and may contain hyphens and underscores, up to 63 characters."
                 },
                 "queryParams": {
-                    "$ref": "#/types/fly-machines:postgres/v1:PostgresDatabaseQueryParams",
+                    "$ref": "#/types/fly-machines:postgres/v1:PostgresDatabasesQueryParams",
                     "description": "Query params to send with the API requests for this resource."
                 }
             },
@@ -9486,7 +9258,7 @@
                     "description": "Managed Postgres Cluster ID"
                 },
                 "queryParams": {
-                    "$ref": "#/types/fly-machines:postgres/v1:PostgresDatabaseQueryParams",
+                    "$ref": "#/types/fly-machines:postgres/v1:PostgresDatabasesQueryParams",
                     "description": "Query params to send with the API requests for this resource."
                 }
             }
@@ -9848,6 +9620,25 @@
                     }
                 }
             }
+        },
+        "fly-machines:apps/v1:executeMachine": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "machineId": {
+                        "type": "string",
+                        "description": "Machine ID"
+                    }
+                },
+                "required": [
+                    "appName",
+                    "machineId"
+                ]
+            },
+            "outputs": {}
         },
         "fly-machines:apps/v1:executeMachinesCordon": {
             "inputs": {
@@ -10314,6 +10105,219 @@
                 }
             }
         },
+        "fly-machines:apps/v1:executeVolumes": {
+            "inputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string",
+                        "description": "Fly App Name"
+                    },
+                    "autoBackupEnabled": {
+                        "type": "boolean",
+                        "description": "Take daily automatic snapshots of the volume. Defaults to `true`."
+                    },
+                    "compute": {
+                        "$ref": "#/types/fly-machines:apps/v1:Compute",
+                        "description": "Requirements of the Machine that will use the volume, so that the volume is placed on a\nhost that can run it. Uses `cpus`, `memory_mb`, `cpu_kind`, `host_dedication_id`, and\n`required_host_features`."
+                    },
+                    "computeImage": {
+                        "type": "string",
+                        "description": "Ignored."
+                    },
+                    "encrypted": {
+                        "type": "boolean",
+                        "description": "Encrypt the volume at rest. Defaults to true. When forking, the source volume's setting\nis used."
+                    },
+                    "fstype": {
+                        "$ref": "#/types/fly-machines:apps/v1:Fstype",
+                        "description": "Filesystem to format the volume with: `ext4`, or `raw` for an unformatted block device."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Name of the volume: at most 30 lowercase letters, digits, and underscores. Required."
+                    },
+                    "preferHostFeatures": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Prefer eligible hosts reporting all these features for this create only.\nIf any feature is not enabled for the organization, the preference is ignored."
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:VolumesQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "region": {
+                        "type": "string",
+                        "description": "Region to create the volume in. Accepts the same values as the `region` of Create\nMachine. When forking, defaults to the source volume's region; otherwise defaults to the\nregion of the API server handling the request."
+                    },
+                    "requireUniqueZone": {
+                        "type": "boolean",
+                        "description": "Place the volume on a host that has no other volume of the app with the same name in the\nregion, so that Machines using these volumes don't share a host. Fails with 400 if no\nsuch host is available."
+                    },
+                    "sizeGb": {
+                        "type": "integer",
+                        "description": "Size of the volume in GiB, from 1 to the organization's maximum (500 by default).\nRequired unless forking, in which case it must be omitted and the source volume's size\nis used."
+                    },
+                    "snapshotId": {
+                        "type": "string",
+                        "description": "ID of a snapshot to restore into the new volume. Mutually exclusive with\n`source_volume_id`."
+                    },
+                    "snapshotRetention": {
+                        "type": "integer",
+                        "description": "Number of days to keep snapshots of the volume, from 1 to 60. Defaults to 5."
+                    },
+                    "sourceVolumeId": {
+                        "type": "string",
+                        "description": "ID of a volume to fork: the new volume starts as a copy of it. The volume must belong to\nan app in the same organization."
+                    },
+                    "uniqueZoneAppWide": {
+                        "type": "boolean",
+                        "description": "With `require_unique_zone`, avoid hosts with any volume of the app in the region, not\njust volumes with the same name."
+                    }
+                },
+                "required": [
+                    "appName"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "attachedAllocId": {
+                        "description": "Always null.\n\nDeprecated: volumes are no longer attached to Nomad allocations.",
+                        "type": "string"
+                    },
+                    "attachedMachineId": {
+                        "description": "ID of the Machine the volume is attached to, or null if it is not attached.",
+                        "type": "string"
+                    },
+                    "autoBackupEnabled": {
+                        "description": "Whether daily automatic snapshots are taken.",
+                        "type": "boolean"
+                    },
+                    "blockSize": {
+                        "description": "Size of a filesystem block, in bytes. See `blocks`.",
+                        "type": "integer"
+                    },
+                    "blocks": {
+                        "description": "Size of the volume's filesystem, in blocks of `block_size` bytes, as last reported by a\nMachine that mounted the volume. 0 if never reported, if the host could not be reached,\nor with `summary=true`.",
+                        "type": "integer"
+                    },
+                    "blocksAvail": {
+                        "description": "Number of filesystem blocks available to unprivileged users. See `blocks`.",
+                        "type": "integer"
+                    },
+                    "blocksFree": {
+                        "description": "Number of free filesystem blocks, including blocks reserved for the root user. See\n`blocks`.",
+                        "type": "integer"
+                    },
+                    "bytesTotal": {
+                        "description": "Size of the volume, in bytes. 0 if the host could not be reached or with `summary=true`.",
+                        "type": "integer"
+                    },
+                    "bytesUsed": {
+                        "description": "Bytes of storage the volume occupies on its host. Volumes are thinly provisioned, so this\ngrows as blocks are written and does not shrink when files are deleted. It is not the\nfilesystem's usage; use `blocks` and `blocks_free` for that. 0 if the host could not be\nreached or with `summary=true`.",
+                        "type": "integer"
+                    },
+                    "compute": {
+                        "$ref": "#/types/fly-machines:apps/v1:Compute",
+                        "description": "Requirements of the Machine that will use the volume, so that the volume is placed on a\nhost that can run it. Uses `cpus`, `memory_mb`, `cpu_kind`, `host_dedication_id`, and\n`required_host_features`."
+                    },
+                    "computeImage": {
+                        "description": "Ignored.",
+                        "type": "string"
+                    },
+                    "createdAt": {
+                        "description": "When the volume was created.",
+                        "type": "string"
+                    },
+                    "encrypted": {
+                        "description": "Whether the volume is encrypted at rest.",
+                        "type": "boolean"
+                    },
+                    "fstype": {
+                        "description": "Filesystem the volume was formatted with: `ext4`, or `raw` for an unformatted block\ndevice.",
+                        "type": "string"
+                    },
+                    "hostFeatures": {
+                        "description": "Features of the volume's host. Only returned when the request sets the\n`fly-include-host-features: true` header.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "hostStatus": {
+                        "$ref": "#/types/fly-machines:apps/v1:HostStatus",
+                        "description": "Whether Fly.io could reach the volume's host: `ok` if it could, `unreachable` or\n`unknown` if it could not, in which case host-reported fields are missing."
+                    },
+                    "name": {
+                        "description": "Name of the volume. Several volumes of an app can share a name.",
+                        "type": "string"
+                    },
+                    "preferHostFeatures": {
+                        "description": "Prefer eligible hosts reporting all these features for this create only.\nIf any feature is not enabled for the organization, the preference is ignored.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "preferredHostFeaturesMatched": {
+                        "description": "Set on create when an authorized host preference was evaluated.",
+                        "type": "boolean"
+                    },
+                    "queryParams": {
+                        "$ref": "#/types/fly-machines:apps/v1:VolumesQueryParams",
+                        "description": "Query params to send with the API requests for this resource."
+                    },
+                    "region": {
+                        "description": "Code of the region the volume is in.",
+                        "type": "string"
+                    },
+                    "requireUniqueZone": {
+                        "description": "Place the volume on a host that has no other volume of the app with the same name in the\nregion, so that Machines using these volumes don't share a host. Fails with 400 if no\nsuch host is available.",
+                        "type": "boolean"
+                    },
+                    "requiredHostFeatures": {
+                        "description": "Host features the volume's host was required to have; see `compute.required_host_features`\nin the create request.",
+                        "items": {
+                            "type": "string"
+                        },
+                        "type": "array"
+                    },
+                    "sizeGb": {
+                        "description": "Size of the volume, in GiB.",
+                        "type": "integer"
+                    },
+                    "snapshotId": {
+                        "description": "ID of a snapshot to restore into the new volume. Mutually exclusive with\n`source_volume_id`.",
+                        "type": "string"
+                    },
+                    "snapshotRetention": {
+                        "description": "Number of days snapshots of the volume are kept.",
+                        "type": "integer"
+                    },
+                    "sourceVolumeId": {
+                        "description": "ID of a volume to fork: the new volume starts as a copy of it. The volume must belong to\nan app in the same organization.",
+                        "type": "string"
+                    },
+                    "state": {
+                        "description": "State of the volume, such as `creating`, `created`, `extending`, `restoring`,\n`hydrating`, `scheduling_destroy`, `pending_destroy`, `destroying`, `destroyed`, or\n`failed`.",
+                        "type": "string"
+                    },
+                    "type": {
+                        "$ref": "#/types/fly-machines:apps/v1:Type",
+                        "description": "Kind of volume: `local` for regular volumes, or `cache` for volumes that hold\ndisposable data and support neither snapshots nor restores."
+                    },
+                    "uniqueZoneAppWide": {
+                        "description": "With `require_unique_zone`, avoid hosts with any volume of the app in the region, not\njust volumes with the same name.",
+                        "type": "boolean"
+                    },
+                    "zone": {
+                        "description": "Identifies the host the volume is on. Volumes with different zones are on different\nhosts.",
+                        "type": "string"
+                    }
+                }
+            }
+        },
         "fly-machines:apps/v1:getApp": {
             "inputs": {
                 "properties": {
@@ -10334,7 +10338,7 @@
                 "$ref": "#/types/fly-machines:apps/v1:App"
             }
         },
-        "fly-machines:apps/v1:getAppCertificate": {
+        "fly-machines:apps/v1:getAppCertificates": {
             "inputs": {
                 "properties": {
                     "appName": {
@@ -10346,7 +10350,7 @@
                         "description": "Certificate Hostname"
                     },
                     "queryParams": {
-                        "$ref": "#/types/fly-machines:apps/v1:GetAppCertificateQueryParams",
+                        "$ref": "#/types/fly-machines:apps/v1:GetAppCertificatesQueryParams",
                         "description": "Query params to send with the API request."
                     }
                 },
@@ -10359,7 +10363,7 @@
                 "$ref": "#/types/fly-machines:apps/v1:CertificateDetail"
             }
         },
-        "fly-machines:apps/v1:getMachine": {
+        "fly-machines:apps/v1:getMachines": {
             "inputs": {
                 "properties": {
                     "appName": {
@@ -10371,7 +10375,7 @@
                         "description": "Machine ID"
                     },
                     "queryParams": {
-                        "$ref": "#/types/fly-machines:apps/v1:GetMachineQueryParams",
+                        "$ref": "#/types/fly-machines:apps/v1:GetMachinesQueryParams",
                         "description": "Query params to send with the API request."
                     }
                 },

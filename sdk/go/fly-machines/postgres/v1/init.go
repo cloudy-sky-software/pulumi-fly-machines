@@ -27,8 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &PostgresAttachment{}
 	case "fly-machines:postgres/v1:PostgresBackup":
 		r = &PostgresBackup{}
-	case "fly-machines:postgres/v1:PostgresDatabase":
-		r = &PostgresDatabase{}
+	case "fly-machines:postgres/v1:PostgresDatabases":
+		r = &PostgresDatabases{}
 	case "fly-machines:postgres/v1:PostgresDatabasesQuery":
 		r = &PostgresDatabasesQuery{}
 	case "fly-machines:postgres/v1:PostgresExtension":

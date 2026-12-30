@@ -29,7 +29,7 @@ type ListMachinesArgs struct {
 }
 
 type ListMachinesResult struct {
-	Items []MachineType `pulumi:"items"`
+	Items []Machine `pulumi:"items"`
 }
 
 func ListMachinesOutput(ctx *pulumi.Context, args ListMachinesOutputArgs, opts ...pulumi.InvokeOption) ListMachinesResultOutput {
@@ -62,8 +62,8 @@ func (o ListMachinesResultOutput) ToListMachinesResultOutputWithContext(ctx cont
 	return o
 }
 
-func (o ListMachinesResultOutput) Items() MachineTypeArrayOutput {
-	return o.ApplyT(func(v ListMachinesResult) []MachineType { return v.Items }).(MachineTypeArrayOutput)
+func (o ListMachinesResultOutput) Items() MachineArrayOutput {
+	return o.ApplyT(func(v ListMachinesResult) []Machine { return v.Items }).(MachineArrayOutput)
 }
 
 func init() {

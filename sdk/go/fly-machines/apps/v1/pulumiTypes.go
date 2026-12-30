@@ -10979,138 +10979,138 @@ func (o FlyStaticArrayOutput) Index(i pulumi.IntInput) FlyStaticOutput {
 }
 
 // Query params for the API request.
-type GetAppCertificateQueryParams struct {
+type GetAppCertificatesQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
 }
 
-// GetAppCertificateQueryParamsInput is an input type that accepts GetAppCertificateQueryParamsArgs and GetAppCertificateQueryParamsOutput values.
-// You can construct a concrete instance of `GetAppCertificateQueryParamsInput` via:
+// GetAppCertificatesQueryParamsInput is an input type that accepts GetAppCertificatesQueryParamsArgs and GetAppCertificatesQueryParamsOutput values.
+// You can construct a concrete instance of `GetAppCertificatesQueryParamsInput` via:
 //
-//	GetAppCertificateQueryParamsArgs{...}
-type GetAppCertificateQueryParamsInput interface {
+//	GetAppCertificatesQueryParamsArgs{...}
+type GetAppCertificatesQueryParamsInput interface {
 	pulumi.Input
 
-	ToGetAppCertificateQueryParamsOutput() GetAppCertificateQueryParamsOutput
-	ToGetAppCertificateQueryParamsOutputWithContext(context.Context) GetAppCertificateQueryParamsOutput
+	ToGetAppCertificatesQueryParamsOutput() GetAppCertificatesQueryParamsOutput
+	ToGetAppCertificatesQueryParamsOutputWithContext(context.Context) GetAppCertificatesQueryParamsOutput
 }
 
 // Query params for the API request.
-type GetAppCertificateQueryParamsArgs struct {
+type GetAppCertificatesQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
 }
 
-func (GetAppCertificateQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppCertificateQueryParams)(nil)).Elem()
+func (GetAppCertificatesQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppCertificatesQueryParams)(nil)).Elem()
 }
 
-func (i GetAppCertificateQueryParamsArgs) ToGetAppCertificateQueryParamsOutput() GetAppCertificateQueryParamsOutput {
-	return i.ToGetAppCertificateQueryParamsOutputWithContext(context.Background())
+func (i GetAppCertificatesQueryParamsArgs) ToGetAppCertificatesQueryParamsOutput() GetAppCertificatesQueryParamsOutput {
+	return i.ToGetAppCertificatesQueryParamsOutputWithContext(context.Background())
 }
 
-func (i GetAppCertificateQueryParamsArgs) ToGetAppCertificateQueryParamsOutputWithContext(ctx context.Context) GetAppCertificateQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppCertificateQueryParamsOutput)
+func (i GetAppCertificatesQueryParamsArgs) ToGetAppCertificatesQueryParamsOutputWithContext(ctx context.Context) GetAppCertificatesQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppCertificatesQueryParamsOutput)
 }
 
-func (i GetAppCertificateQueryParamsArgs) ToGetAppCertificateQueryParamsPtrOutput() GetAppCertificateQueryParamsPtrOutput {
-	return i.ToGetAppCertificateQueryParamsPtrOutputWithContext(context.Background())
+func (i GetAppCertificatesQueryParamsArgs) ToGetAppCertificatesQueryParamsPtrOutput() GetAppCertificatesQueryParamsPtrOutput {
+	return i.ToGetAppCertificatesQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i GetAppCertificateQueryParamsArgs) ToGetAppCertificateQueryParamsPtrOutputWithContext(ctx context.Context) GetAppCertificateQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppCertificateQueryParamsOutput).ToGetAppCertificateQueryParamsPtrOutputWithContext(ctx)
+func (i GetAppCertificatesQueryParamsArgs) ToGetAppCertificatesQueryParamsPtrOutputWithContext(ctx context.Context) GetAppCertificatesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppCertificatesQueryParamsOutput).ToGetAppCertificatesQueryParamsPtrOutputWithContext(ctx)
 }
 
-// GetAppCertificateQueryParamsPtrInput is an input type that accepts GetAppCertificateQueryParamsArgs, GetAppCertificateQueryParamsPtr and GetAppCertificateQueryParamsPtrOutput values.
-// You can construct a concrete instance of `GetAppCertificateQueryParamsPtrInput` via:
+// GetAppCertificatesQueryParamsPtrInput is an input type that accepts GetAppCertificatesQueryParamsArgs, GetAppCertificatesQueryParamsPtr and GetAppCertificatesQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetAppCertificatesQueryParamsPtrInput` via:
 //
-//	        GetAppCertificateQueryParamsArgs{...}
+//	        GetAppCertificatesQueryParamsArgs{...}
 //
 //	or:
 //
 //	        nil
-type GetAppCertificateQueryParamsPtrInput interface {
+type GetAppCertificatesQueryParamsPtrInput interface {
 	pulumi.Input
 
-	ToGetAppCertificateQueryParamsPtrOutput() GetAppCertificateQueryParamsPtrOutput
-	ToGetAppCertificateQueryParamsPtrOutputWithContext(context.Context) GetAppCertificateQueryParamsPtrOutput
+	ToGetAppCertificatesQueryParamsPtrOutput() GetAppCertificatesQueryParamsPtrOutput
+	ToGetAppCertificatesQueryParamsPtrOutputWithContext(context.Context) GetAppCertificatesQueryParamsPtrOutput
 }
 
-type getAppCertificateQueryParamsPtrType GetAppCertificateQueryParamsArgs
+type getAppCertificatesQueryParamsPtrType GetAppCertificatesQueryParamsArgs
 
-func GetAppCertificateQueryParamsPtr(v *GetAppCertificateQueryParamsArgs) GetAppCertificateQueryParamsPtrInput {
-	return (*getAppCertificateQueryParamsPtrType)(v)
+func GetAppCertificatesQueryParamsPtr(v *GetAppCertificatesQueryParamsArgs) GetAppCertificatesQueryParamsPtrInput {
+	return (*getAppCertificatesQueryParamsPtrType)(v)
 }
 
-func (*getAppCertificateQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppCertificateQueryParams)(nil)).Elem()
+func (*getAppCertificatesQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppCertificatesQueryParams)(nil)).Elem()
 }
 
-func (i *getAppCertificateQueryParamsPtrType) ToGetAppCertificateQueryParamsPtrOutput() GetAppCertificateQueryParamsPtrOutput {
-	return i.ToGetAppCertificateQueryParamsPtrOutputWithContext(context.Background())
+func (i *getAppCertificatesQueryParamsPtrType) ToGetAppCertificatesQueryParamsPtrOutput() GetAppCertificatesQueryParamsPtrOutput {
+	return i.ToGetAppCertificatesQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i *getAppCertificateQueryParamsPtrType) ToGetAppCertificateQueryParamsPtrOutputWithContext(ctx context.Context) GetAppCertificateQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAppCertificateQueryParamsPtrOutput)
+func (i *getAppCertificatesQueryParamsPtrType) ToGetAppCertificatesQueryParamsPtrOutputWithContext(ctx context.Context) GetAppCertificatesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAppCertificatesQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
-type GetAppCertificateQueryParamsOutput struct{ *pulumi.OutputState }
+type GetAppCertificatesQueryParamsOutput struct{ *pulumi.OutputState }
 
-func (GetAppCertificateQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAppCertificateQueryParams)(nil)).Elem()
+func (GetAppCertificatesQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAppCertificatesQueryParams)(nil)).Elem()
 }
 
-func (o GetAppCertificateQueryParamsOutput) ToGetAppCertificateQueryParamsOutput() GetAppCertificateQueryParamsOutput {
+func (o GetAppCertificatesQueryParamsOutput) ToGetAppCertificatesQueryParamsOutput() GetAppCertificatesQueryParamsOutput {
 	return o
 }
 
-func (o GetAppCertificateQueryParamsOutput) ToGetAppCertificateQueryParamsOutputWithContext(ctx context.Context) GetAppCertificateQueryParamsOutput {
+func (o GetAppCertificatesQueryParamsOutput) ToGetAppCertificatesQueryParamsOutputWithContext(ctx context.Context) GetAppCertificatesQueryParamsOutput {
 	return o
 }
 
-func (o GetAppCertificateQueryParamsOutput) ToGetAppCertificateQueryParamsPtrOutput() GetAppCertificateQueryParamsPtrOutput {
-	return o.ToGetAppCertificateQueryParamsPtrOutputWithContext(context.Background())
+func (o GetAppCertificatesQueryParamsOutput) ToGetAppCertificatesQueryParamsPtrOutput() GetAppCertificatesQueryParamsPtrOutput {
+	return o.ToGetAppCertificatesQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (o GetAppCertificateQueryParamsOutput) ToGetAppCertificateQueryParamsPtrOutputWithContext(ctx context.Context) GetAppCertificateQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppCertificateQueryParams) *GetAppCertificateQueryParams {
+func (o GetAppCertificatesQueryParamsOutput) ToGetAppCertificatesQueryParamsPtrOutputWithContext(ctx context.Context) GetAppCertificatesQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetAppCertificatesQueryParams) *GetAppCertificatesQueryParams {
 		return &v
-	}).(GetAppCertificateQueryParamsPtrOutput)
+	}).(GetAppCertificatesQueryParamsPtrOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o GetAppCertificateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetAppCertificateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+func (o GetAppCertificatesQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetAppCertificatesQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-type GetAppCertificateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+type GetAppCertificatesQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
-func (GetAppCertificateQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetAppCertificateQueryParams)(nil)).Elem()
+func (GetAppCertificatesQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetAppCertificatesQueryParams)(nil)).Elem()
 }
 
-func (o GetAppCertificateQueryParamsPtrOutput) ToGetAppCertificateQueryParamsPtrOutput() GetAppCertificateQueryParamsPtrOutput {
+func (o GetAppCertificatesQueryParamsPtrOutput) ToGetAppCertificatesQueryParamsPtrOutput() GetAppCertificatesQueryParamsPtrOutput {
 	return o
 }
 
-func (o GetAppCertificateQueryParamsPtrOutput) ToGetAppCertificateQueryParamsPtrOutputWithContext(ctx context.Context) GetAppCertificateQueryParamsPtrOutput {
+func (o GetAppCertificatesQueryParamsPtrOutput) ToGetAppCertificatesQueryParamsPtrOutputWithContext(ctx context.Context) GetAppCertificatesQueryParamsPtrOutput {
 	return o
 }
 
-func (o GetAppCertificateQueryParamsPtrOutput) Elem() GetAppCertificateQueryParamsOutput {
-	return o.ApplyT(func(v *GetAppCertificateQueryParams) GetAppCertificateQueryParams {
+func (o GetAppCertificatesQueryParamsPtrOutput) Elem() GetAppCertificatesQueryParamsOutput {
+	return o.ApplyT(func(v *GetAppCertificatesQueryParams) GetAppCertificatesQueryParams {
 		if v != nil {
 			return *v
 		}
-		var ret GetAppCertificateQueryParams
+		var ret GetAppCertificatesQueryParams
 		return ret
-	}).(GetAppCertificateQueryParamsOutput)
+	}).(GetAppCertificatesQueryParamsOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o GetAppCertificateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *GetAppCertificateQueryParams) map[string]string {
+func (o GetAppCertificatesQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetAppCertificatesQueryParams) map[string]string {
 		if v == nil {
 			return nil
 		}
@@ -11256,184 +11256,6 @@ func (o GetAppQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
-}
-
-// Query params for the API request.
-type GetMachineQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Include machine lease
-	IncludeLeases *bool `pulumi:"includeLeases"`
-	// 26-character Machine version ID; returns that version of the Machine instead of the current one
-	Version *string `pulumi:"version"`
-}
-
-// GetMachineQueryParamsInput is an input type that accepts GetMachineQueryParamsArgs and GetMachineQueryParamsOutput values.
-// You can construct a concrete instance of `GetMachineQueryParamsInput` via:
-//
-//	GetMachineQueryParamsArgs{...}
-type GetMachineQueryParamsInput interface {
-	pulumi.Input
-
-	ToGetMachineQueryParamsOutput() GetMachineQueryParamsOutput
-	ToGetMachineQueryParamsOutputWithContext(context.Context) GetMachineQueryParamsOutput
-}
-
-// Query params for the API request.
-type GetMachineQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Include machine lease
-	IncludeLeases pulumi.BoolPtrInput `pulumi:"includeLeases"`
-	// 26-character Machine version ID; returns that version of the Machine instead of the current one
-	Version pulumi.StringPtrInput `pulumi:"version"`
-}
-
-func (GetMachineQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetMachineQueryParams)(nil)).Elem()
-}
-
-func (i GetMachineQueryParamsArgs) ToGetMachineQueryParamsOutput() GetMachineQueryParamsOutput {
-	return i.ToGetMachineQueryParamsOutputWithContext(context.Background())
-}
-
-func (i GetMachineQueryParamsArgs) ToGetMachineQueryParamsOutputWithContext(ctx context.Context) GetMachineQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetMachineQueryParamsOutput)
-}
-
-func (i GetMachineQueryParamsArgs) ToGetMachineQueryParamsPtrOutput() GetMachineQueryParamsPtrOutput {
-	return i.ToGetMachineQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i GetMachineQueryParamsArgs) ToGetMachineQueryParamsPtrOutputWithContext(ctx context.Context) GetMachineQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetMachineQueryParamsOutput).ToGetMachineQueryParamsPtrOutputWithContext(ctx)
-}
-
-// GetMachineQueryParamsPtrInput is an input type that accepts GetMachineQueryParamsArgs, GetMachineQueryParamsPtr and GetMachineQueryParamsPtrOutput values.
-// You can construct a concrete instance of `GetMachineQueryParamsPtrInput` via:
-//
-//	        GetMachineQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type GetMachineQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToGetMachineQueryParamsPtrOutput() GetMachineQueryParamsPtrOutput
-	ToGetMachineQueryParamsPtrOutputWithContext(context.Context) GetMachineQueryParamsPtrOutput
-}
-
-type getMachineQueryParamsPtrType GetMachineQueryParamsArgs
-
-func GetMachineQueryParamsPtr(v *GetMachineQueryParamsArgs) GetMachineQueryParamsPtrInput {
-	return (*getMachineQueryParamsPtrType)(v)
-}
-
-func (*getMachineQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetMachineQueryParams)(nil)).Elem()
-}
-
-func (i *getMachineQueryParamsPtrType) ToGetMachineQueryParamsPtrOutput() GetMachineQueryParamsPtrOutput {
-	return i.ToGetMachineQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *getMachineQueryParamsPtrType) ToGetMachineQueryParamsPtrOutputWithContext(ctx context.Context) GetMachineQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetMachineQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type GetMachineQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (GetMachineQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetMachineQueryParams)(nil)).Elem()
-}
-
-func (o GetMachineQueryParamsOutput) ToGetMachineQueryParamsOutput() GetMachineQueryParamsOutput {
-	return o
-}
-
-func (o GetMachineQueryParamsOutput) ToGetMachineQueryParamsOutputWithContext(ctx context.Context) GetMachineQueryParamsOutput {
-	return o
-}
-
-func (o GetMachineQueryParamsOutput) ToGetMachineQueryParamsPtrOutput() GetMachineQueryParamsPtrOutput {
-	return o.ToGetMachineQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o GetMachineQueryParamsOutput) ToGetMachineQueryParamsPtrOutputWithContext(ctx context.Context) GetMachineQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMachineQueryParams) *GetMachineQueryParams {
-		return &v
-	}).(GetMachineQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o GetMachineQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetMachineQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-// Include machine lease
-func (o GetMachineQueryParamsOutput) IncludeLeases() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v GetMachineQueryParams) *bool { return v.IncludeLeases }).(pulumi.BoolPtrOutput)
-}
-
-// 26-character Machine version ID; returns that version of the Machine instead of the current one
-func (o GetMachineQueryParamsOutput) Version() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetMachineQueryParams) *string { return v.Version }).(pulumi.StringPtrOutput)
-}
-
-type GetMachineQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (GetMachineQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**GetMachineQueryParams)(nil)).Elem()
-}
-
-func (o GetMachineQueryParamsPtrOutput) ToGetMachineQueryParamsPtrOutput() GetMachineQueryParamsPtrOutput {
-	return o
-}
-
-func (o GetMachineQueryParamsPtrOutput) ToGetMachineQueryParamsPtrOutputWithContext(ctx context.Context) GetMachineQueryParamsPtrOutput {
-	return o
-}
-
-func (o GetMachineQueryParamsPtrOutput) Elem() GetMachineQueryParamsOutput {
-	return o.ApplyT(func(v *GetMachineQueryParams) GetMachineQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret GetMachineQueryParams
-		return ret
-	}).(GetMachineQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o GetMachineQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *GetMachineQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
-}
-
-// Include machine lease
-func (o GetMachineQueryParamsPtrOutput) IncludeLeases() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *GetMachineQueryParams) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.IncludeLeases
-	}).(pulumi.BoolPtrOutput)
-}
-
-// 26-character Machine version ID; returns that version of the Machine instead of the current one
-func (o GetMachineQueryParamsPtrOutput) Version() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *GetMachineQueryParams) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Version
-	}).(pulumi.StringPtrOutput)
 }
 
 // Query params for the API request.
@@ -11994,6 +11816,184 @@ func (o GetMachinesMetadataQueryParamsPtrOutput) AdditionalParams() pulumi.Strin
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type GetMachinesQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Include machine lease
+	IncludeLeases *bool `pulumi:"includeLeases"`
+	// 26-character Machine version ID; returns that version of the Machine instead of the current one
+	Version *string `pulumi:"version"`
+}
+
+// GetMachinesQueryParamsInput is an input type that accepts GetMachinesQueryParamsArgs and GetMachinesQueryParamsOutput values.
+// You can construct a concrete instance of `GetMachinesQueryParamsInput` via:
+//
+//	GetMachinesQueryParamsArgs{...}
+type GetMachinesQueryParamsInput interface {
+	pulumi.Input
+
+	ToGetMachinesQueryParamsOutput() GetMachinesQueryParamsOutput
+	ToGetMachinesQueryParamsOutputWithContext(context.Context) GetMachinesQueryParamsOutput
+}
+
+// Query params for the API request.
+type GetMachinesQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Include machine lease
+	IncludeLeases pulumi.BoolPtrInput `pulumi:"includeLeases"`
+	// 26-character Machine version ID; returns that version of the Machine instead of the current one
+	Version pulumi.StringPtrInput `pulumi:"version"`
+}
+
+func (GetMachinesQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMachinesQueryParams)(nil)).Elem()
+}
+
+func (i GetMachinesQueryParamsArgs) ToGetMachinesQueryParamsOutput() GetMachinesQueryParamsOutput {
+	return i.ToGetMachinesQueryParamsOutputWithContext(context.Background())
+}
+
+func (i GetMachinesQueryParamsArgs) ToGetMachinesQueryParamsOutputWithContext(ctx context.Context) GetMachinesQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMachinesQueryParamsOutput)
+}
+
+func (i GetMachinesQueryParamsArgs) ToGetMachinesQueryParamsPtrOutput() GetMachinesQueryParamsPtrOutput {
+	return i.ToGetMachinesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i GetMachinesQueryParamsArgs) ToGetMachinesQueryParamsPtrOutputWithContext(ctx context.Context) GetMachinesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMachinesQueryParamsOutput).ToGetMachinesQueryParamsPtrOutputWithContext(ctx)
+}
+
+// GetMachinesQueryParamsPtrInput is an input type that accepts GetMachinesQueryParamsArgs, GetMachinesQueryParamsPtr and GetMachinesQueryParamsPtrOutput values.
+// You can construct a concrete instance of `GetMachinesQueryParamsPtrInput` via:
+//
+//	        GetMachinesQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetMachinesQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToGetMachinesQueryParamsPtrOutput() GetMachinesQueryParamsPtrOutput
+	ToGetMachinesQueryParamsPtrOutputWithContext(context.Context) GetMachinesQueryParamsPtrOutput
+}
+
+type getMachinesQueryParamsPtrType GetMachinesQueryParamsArgs
+
+func GetMachinesQueryParamsPtr(v *GetMachinesQueryParamsArgs) GetMachinesQueryParamsPtrInput {
+	return (*getMachinesQueryParamsPtrType)(v)
+}
+
+func (*getMachinesQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMachinesQueryParams)(nil)).Elem()
+}
+
+func (i *getMachinesQueryParamsPtrType) ToGetMachinesQueryParamsPtrOutput() GetMachinesQueryParamsPtrOutput {
+	return i.ToGetMachinesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *getMachinesQueryParamsPtrType) ToGetMachinesQueryParamsPtrOutputWithContext(ctx context.Context) GetMachinesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetMachinesQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type GetMachinesQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (GetMachinesQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetMachinesQueryParams)(nil)).Elem()
+}
+
+func (o GetMachinesQueryParamsOutput) ToGetMachinesQueryParamsOutput() GetMachinesQueryParamsOutput {
+	return o
+}
+
+func (o GetMachinesQueryParamsOutput) ToGetMachinesQueryParamsOutputWithContext(ctx context.Context) GetMachinesQueryParamsOutput {
+	return o
+}
+
+func (o GetMachinesQueryParamsOutput) ToGetMachinesQueryParamsPtrOutput() GetMachinesQueryParamsPtrOutput {
+	return o.ToGetMachinesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o GetMachinesQueryParamsOutput) ToGetMachinesQueryParamsPtrOutputWithContext(ctx context.Context) GetMachinesQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetMachinesQueryParams) *GetMachinesQueryParams {
+		return &v
+	}).(GetMachinesQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMachinesQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetMachinesQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Include machine lease
+func (o GetMachinesQueryParamsOutput) IncludeLeases() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetMachinesQueryParams) *bool { return v.IncludeLeases }).(pulumi.BoolPtrOutput)
+}
+
+// 26-character Machine version ID; returns that version of the Machine instead of the current one
+func (o GetMachinesQueryParamsOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetMachinesQueryParams) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+type GetMachinesQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetMachinesQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetMachinesQueryParams)(nil)).Elem()
+}
+
+func (o GetMachinesQueryParamsPtrOutput) ToGetMachinesQueryParamsPtrOutput() GetMachinesQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetMachinesQueryParamsPtrOutput) ToGetMachinesQueryParamsPtrOutputWithContext(ctx context.Context) GetMachinesQueryParamsPtrOutput {
+	return o
+}
+
+func (o GetMachinesQueryParamsPtrOutput) Elem() GetMachinesQueryParamsOutput {
+	return o.ApplyT(func(v *GetMachinesQueryParams) GetMachinesQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret GetMachinesQueryParams
+		return ret
+	}).(GetMachinesQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o GetMachinesQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *GetMachinesQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Include machine lease
+func (o GetMachinesQueryParamsPtrOutput) IncludeLeases() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *GetMachinesQueryParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IncludeLeases
+	}).(pulumi.BoolPtrOutput)
+}
+
+// 26-character Machine version ID; returns that version of the Machine instead of the current one
+func (o GetMachinesQueryParamsPtrOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetMachinesQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Version
+	}).(pulumi.StringPtrOutput)
 }
 
 // Query params for the API request.
@@ -15746,7 +15746,7 @@ func (o ListenSocketArrayOutput) Index(i pulumi.IntInput) ListenSocketOutput {
 	}).(ListenSocketOutput)
 }
 
-type MachineType struct {
+type Machine struct {
 	// Status of each health check: the Machine's top-level `checks` and its services'
 	// checks.
 	Checks []CheckStatus `pulumi:"checks"`
@@ -15812,158 +15812,158 @@ type MachineType struct {
 	Version *string `pulumi:"version"`
 }
 
-type MachineTypeOutput struct{ *pulumi.OutputState }
+type MachineOutput struct{ *pulumi.OutputState }
 
-func (MachineTypeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachineType)(nil)).Elem()
+func (MachineOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*Machine)(nil)).Elem()
 }
 
-func (o MachineTypeOutput) ToMachineTypeOutput() MachineTypeOutput {
+func (o MachineOutput) ToMachineOutput() MachineOutput {
 	return o
 }
 
-func (o MachineTypeOutput) ToMachineTypeOutputWithContext(ctx context.Context) MachineTypeOutput {
+func (o MachineOutput) ToMachineOutputWithContext(ctx context.Context) MachineOutput {
 	return o
 }
 
 // Status of each health check: the Machine's top-level `checks` and its services'
 // checks.
-func (o MachineTypeOutput) Checks() CheckStatusArrayOutput {
-	return o.ApplyT(func(v MachineType) []CheckStatus { return v.Checks }).(CheckStatusArrayOutput)
+func (o MachineOutput) Checks() CheckStatusArrayOutput {
+	return o.ApplyT(func(v Machine) []CheckStatus { return v.Checks }).(CheckStatusArrayOutput)
 }
 
 // The Machine's configuration, as provided when it was created or last updated, with
 // `metadata` and `mounts` reflecting their current values. Null when the host is not
 // reachable (`host_status` is not `ok`) or `summary=true` was requested; see
 // `incomplete_config`.
-func (o MachineTypeOutput) Config() MachineConfigPtrOutput {
-	return o.ApplyT(func(v MachineType) *MachineConfig { return v.Config }).(MachineConfigPtrOutput)
+func (o MachineOutput) Config() MachineConfigPtrOutput {
+	return o.ApplyT(func(v Machine) *MachineConfig { return v.Config }).(MachineConfigPtrOutput)
 }
 
 // Whether the Machine is cordoned, meaning Fly Proxy does not route requests to it. See
 // the Cordon Machine endpoint.
-func (o MachineTypeOutput) Cordoned() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v MachineType) *bool { return v.Cordoned }).(pulumi.BoolPtrOutput)
+func (o MachineOutput) Cordoned() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Machine) *bool { return v.Cordoned }).(pulumi.BoolPtrOutput)
 }
 
 // When the Machine was created.
-func (o MachineTypeOutput) CreatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineType) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+func (o MachineOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Machine) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
 // Up to 5 of the most recent events of the current Machine version, newest first. Use
 // the List Events endpoint for more.
-func (o MachineTypeOutput) Events() MachineEventArrayOutput {
-	return o.ApplyT(func(v MachineType) []MachineEvent { return v.Events }).(MachineEventArrayOutput)
+func (o MachineOutput) Events() MachineEventArrayOutput {
+	return o.ApplyT(func(v Machine) []MachineEvent { return v.Events }).(MachineEventArrayOutput)
 }
 
 // Features of the Machine's host, for comparison with `config.guest.required_host_features`.
 // Only returned when the request sets the `fly-include-host-features: true` header.
-func (o MachineTypeOutput) HostFeatures() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v MachineType) []string { return v.HostFeatures }).(pulumi.StringArrayOutput)
+func (o MachineOutput) HostFeatures() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v Machine) []string { return v.HostFeatures }).(pulumi.StringArrayOutput)
 }
 
 // Whether Fly.io could reach the Machine's host: `ok` if it could, `unreachable` if it
 // could not, in which case the response is built from last known state. `unknown` if the
 // host's status was not reported.
-func (o MachineTypeOutput) HostStatus() MachineHostStatusPtrOutput {
-	return o.ApplyT(func(v MachineType) *MachineHostStatus { return v.HostStatus }).(MachineHostStatusPtrOutput)
+func (o MachineOutput) HostStatus() MachineHostStatusPtrOutput {
+	return o.ApplyT(func(v Machine) *MachineHostStatus { return v.HostStatus }).(MachineHostStatusPtrOutput)
 }
 
 // Unique ID of the Machine.
-func (o MachineTypeOutput) Id() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineType) *string { return v.Id }).(pulumi.StringPtrOutput)
+func (o MachineOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Machine) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
 // The image the Machine runs, as resolved when it was last created or updated.
-func (o MachineTypeOutput) ImageRef() MachineImageRefPtrOutput {
-	return o.ApplyT(func(v MachineType) *MachineImageRef { return v.ImageRef }).(MachineImageRefPtrOutput)
+func (o MachineOutput) ImageRef() MachineImageRefPtrOutput {
+	return o.ApplyT(func(v Machine) *MachineImageRef { return v.ImageRef }).(MachineImageRefPtrOutput)
 }
 
 // Last known configuration, returned in place of `config` when the host could not be
 // reached (`host_status` is not `ok`) or when listing Machines with `summary=true`. It
 // comes from Fly.io's replicated state rather than the host, so it may be stale or lack
 // fields.
-func (o MachineTypeOutput) IncompleteConfig() MachineIncompleteConfigPtrOutput {
-	return o.ApplyT(func(v MachineType) *MachineIncompleteConfig { return v.IncompleteConfig }).(MachineIncompleteConfigPtrOutput)
+func (o MachineOutput) IncompleteConfig() MachineIncompleteConfigPtrOutput {
+	return o.ApplyT(func(v Machine) *MachineIncompleteConfig { return v.IncompleteConfig }).(MachineIncompleteConfigPtrOutput)
 }
 
 // Same value as `version`.
 //
 // Deprecated: use `version`.
-func (o MachineTypeOutput) InstanceId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineType) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
+func (o MachineOutput) InstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Machine) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
 // The lease currently held on the Machine. Only returned when `include_leases=true`
 // was requested and a lease is held.
-func (o MachineTypeOutput) Lease() MachineLeasePtrOutput {
-	return o.ApplyT(func(v MachineType) *MachineLease { return v.Lease }).(MachineLeasePtrOutput)
+func (o MachineOutput) Lease() MachineLeasePtrOutput {
+	return o.ApplyT(func(v Machine) *MachineLease { return v.Lease }).(MachineLeasePtrOutput)
 }
 
 // Name of the Machine, unique among non-destroyed Machines in the app (enforced on a
 // best-effort basis). Generated when not provided at creation.
-func (o MachineTypeOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineType) *string { return v.Name }).(pulumi.StringPtrOutput)
+func (o MachineOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Machine) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // Nonce of the lease acquired on the Machine at creation. Only returned when creating a
 // Machine with `lease_ttl` set. Pass it in the `fly-machine-lease-nonce` header to act on
 // the Machine while the lease is held.
-func (o MachineTypeOutput) Nonce() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineType) *string { return v.Nonce }).(pulumi.StringPtrOutput)
+func (o MachineOutput) Nonce() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Machine) *string { return v.Nonce }).(pulumi.StringPtrOutput)
 }
 
 // The Machine's address on the organization's private (6PN) IPv6 network.
-func (o MachineTypeOutput) PrivateIp() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineType) *string { return v.PrivateIp }).(pulumi.StringPtrOutput)
+func (o MachineOutput) PrivateIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Machine) *string { return v.PrivateIp }).(pulumi.StringPtrOutput)
 }
 
 // Code of the region the Machine runs in, such as `iad`.
-func (o MachineTypeOutput) Region() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineType) *string { return v.Region }).(pulumi.StringPtrOutput)
+func (o MachineOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Machine) *string { return v.Region }).(pulumi.StringPtrOutput)
 }
 
 // Current state of the Machine, taken from the status of its most recent event. One of
 // `created`, `starting`, `started`, `stopping`, `stopped`, `suspending`, `suspended`,
 // `replacing`, `replaced`, `destroying`, `destroyed`, `failed`, `migrating`, `migrated`,
 // `archived`, or `pending`. See https://fly.io/docs/machines/machine-states/.
-func (o MachineTypeOutput) State() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineType) *string { return v.State }).(pulumi.StringPtrOutput)
+func (o MachineOutput) State() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Machine) *string { return v.State }).(pulumi.StringPtrOutput)
 }
 
 // Time of the Machine's most recent event, truncated to whole seconds. The zero time
 // (0001-01-01T00:00:00Z) if the host could not be reached. With `summary=true`, the time
 // Fly.io last recorded a change to the Machine.
-func (o MachineTypeOutput) UpdatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineType) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+func (o MachineOutput) UpdatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Machine) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
 }
 
 // Unique ID of this version of the Machine. Every update creates a new version. Pass it
 // as `current_version` when updating the Machine to reject the update if the Machine has
 // changed since this version.
-func (o MachineTypeOutput) Version() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineType) *string { return v.Version }).(pulumi.StringPtrOutput)
+func (o MachineOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Machine) *string { return v.Version }).(pulumi.StringPtrOutput)
 }
 
-type MachineTypeArrayOutput struct{ *pulumi.OutputState }
+type MachineArrayOutput struct{ *pulumi.OutputState }
 
-func (MachineTypeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]MachineType)(nil)).Elem()
+func (MachineArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]Machine)(nil)).Elem()
 }
 
-func (o MachineTypeArrayOutput) ToMachineTypeArrayOutput() MachineTypeArrayOutput {
+func (o MachineArrayOutput) ToMachineArrayOutput() MachineArrayOutput {
 	return o
 }
 
-func (o MachineTypeArrayOutput) ToMachineTypeArrayOutputWithContext(ctx context.Context) MachineTypeArrayOutput {
+func (o MachineArrayOutput) ToMachineArrayOutputWithContext(ctx context.Context) MachineArrayOutput {
 	return o
 }
 
-func (o MachineTypeArrayOutput) Index(i pulumi.IntInput) MachineTypeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MachineType {
-		return vs[0].([]MachineType)[vs[1].(int)]
-	}).(MachineTypeOutput)
+func (o MachineArrayOutput) Index(i pulumi.IntInput) MachineOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Machine {
+		return vs[0].([]Machine)[vs[1].(int)]
+	}).(MachineOutput)
 }
 
 // The Machine's configuration, as provided when it was created or last updated, with
@@ -16451,305 +16451,6 @@ func (o MachineConfigPtrOutput) StopConfig() FlyMachineConfigStopConfigPtrOutput
 		}
 		return v.StopConfig
 	}).(FlyMachineConfigStopConfigPtrOutput)
-}
-
-// Query params for the API request.
-type MachineCreateQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-}
-
-// MachineCreateQueryParamsInput is an input type that accepts MachineCreateQueryParamsArgs and MachineCreateQueryParamsOutput values.
-// You can construct a concrete instance of `MachineCreateQueryParamsInput` via:
-//
-//	MachineCreateQueryParamsArgs{...}
-type MachineCreateQueryParamsInput interface {
-	pulumi.Input
-
-	ToMachineCreateQueryParamsOutput() MachineCreateQueryParamsOutput
-	ToMachineCreateQueryParamsOutputWithContext(context.Context) MachineCreateQueryParamsOutput
-}
-
-// Query params for the API request.
-type MachineCreateQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-}
-
-func (MachineCreateQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachineCreateQueryParams)(nil)).Elem()
-}
-
-func (i MachineCreateQueryParamsArgs) ToMachineCreateQueryParamsOutput() MachineCreateQueryParamsOutput {
-	return i.ToMachineCreateQueryParamsOutputWithContext(context.Background())
-}
-
-func (i MachineCreateQueryParamsArgs) ToMachineCreateQueryParamsOutputWithContext(ctx context.Context) MachineCreateQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineCreateQueryParamsOutput)
-}
-
-func (i MachineCreateQueryParamsArgs) ToMachineCreateQueryParamsPtrOutput() MachineCreateQueryParamsPtrOutput {
-	return i.ToMachineCreateQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i MachineCreateQueryParamsArgs) ToMachineCreateQueryParamsPtrOutputWithContext(ctx context.Context) MachineCreateQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineCreateQueryParamsOutput).ToMachineCreateQueryParamsPtrOutputWithContext(ctx)
-}
-
-// MachineCreateQueryParamsPtrInput is an input type that accepts MachineCreateQueryParamsArgs, MachineCreateQueryParamsPtr and MachineCreateQueryParamsPtrOutput values.
-// You can construct a concrete instance of `MachineCreateQueryParamsPtrInput` via:
-//
-//	        MachineCreateQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type MachineCreateQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToMachineCreateQueryParamsPtrOutput() MachineCreateQueryParamsPtrOutput
-	ToMachineCreateQueryParamsPtrOutputWithContext(context.Context) MachineCreateQueryParamsPtrOutput
-}
-
-type machineCreateQueryParamsPtrType MachineCreateQueryParamsArgs
-
-func MachineCreateQueryParamsPtr(v *MachineCreateQueryParamsArgs) MachineCreateQueryParamsPtrInput {
-	return (*machineCreateQueryParamsPtrType)(v)
-}
-
-func (*machineCreateQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**MachineCreateQueryParams)(nil)).Elem()
-}
-
-func (i *machineCreateQueryParamsPtrType) ToMachineCreateQueryParamsPtrOutput() MachineCreateQueryParamsPtrOutput {
-	return i.ToMachineCreateQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *machineCreateQueryParamsPtrType) ToMachineCreateQueryParamsPtrOutputWithContext(ctx context.Context) MachineCreateQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineCreateQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type MachineCreateQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (MachineCreateQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachineCreateQueryParams)(nil)).Elem()
-}
-
-func (o MachineCreateQueryParamsOutput) ToMachineCreateQueryParamsOutput() MachineCreateQueryParamsOutput {
-	return o
-}
-
-func (o MachineCreateQueryParamsOutput) ToMachineCreateQueryParamsOutputWithContext(ctx context.Context) MachineCreateQueryParamsOutput {
-	return o
-}
-
-func (o MachineCreateQueryParamsOutput) ToMachineCreateQueryParamsPtrOutput() MachineCreateQueryParamsPtrOutput {
-	return o.ToMachineCreateQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o MachineCreateQueryParamsOutput) ToMachineCreateQueryParamsPtrOutputWithContext(ctx context.Context) MachineCreateQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v MachineCreateQueryParams) *MachineCreateQueryParams {
-		return &v
-	}).(MachineCreateQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o MachineCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v MachineCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-type MachineCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (MachineCreateQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**MachineCreateQueryParams)(nil)).Elem()
-}
-
-func (o MachineCreateQueryParamsPtrOutput) ToMachineCreateQueryParamsPtrOutput() MachineCreateQueryParamsPtrOutput {
-	return o
-}
-
-func (o MachineCreateQueryParamsPtrOutput) ToMachineCreateQueryParamsPtrOutputWithContext(ctx context.Context) MachineCreateQueryParamsPtrOutput {
-	return o
-}
-
-func (o MachineCreateQueryParamsPtrOutput) Elem() MachineCreateQueryParamsOutput {
-	return o.ApplyT(func(v *MachineCreateQueryParams) MachineCreateQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret MachineCreateQueryParams
-		return ret
-	}).(MachineCreateQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o MachineCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *MachineCreateQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
-}
-
-// Query params for the API request.
-type MachineDeleteQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-	Force *bool `pulumi:"force"`
-}
-
-// MachineDeleteQueryParamsInput is an input type that accepts MachineDeleteQueryParamsArgs and MachineDeleteQueryParamsOutput values.
-// You can construct a concrete instance of `MachineDeleteQueryParamsInput` via:
-//
-//	MachineDeleteQueryParamsArgs{...}
-type MachineDeleteQueryParamsInput interface {
-	pulumi.Input
-
-	ToMachineDeleteQueryParamsOutput() MachineDeleteQueryParamsOutput
-	ToMachineDeleteQueryParamsOutputWithContext(context.Context) MachineDeleteQueryParamsOutput
-}
-
-// Query params for the API request.
-type MachineDeleteQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-	Force pulumi.BoolPtrInput `pulumi:"force"`
-}
-
-func (MachineDeleteQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachineDeleteQueryParams)(nil)).Elem()
-}
-
-func (i MachineDeleteQueryParamsArgs) ToMachineDeleteQueryParamsOutput() MachineDeleteQueryParamsOutput {
-	return i.ToMachineDeleteQueryParamsOutputWithContext(context.Background())
-}
-
-func (i MachineDeleteQueryParamsArgs) ToMachineDeleteQueryParamsOutputWithContext(ctx context.Context) MachineDeleteQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineDeleteQueryParamsOutput)
-}
-
-func (i MachineDeleteQueryParamsArgs) ToMachineDeleteQueryParamsPtrOutput() MachineDeleteQueryParamsPtrOutput {
-	return i.ToMachineDeleteQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i MachineDeleteQueryParamsArgs) ToMachineDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MachineDeleteQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineDeleteQueryParamsOutput).ToMachineDeleteQueryParamsPtrOutputWithContext(ctx)
-}
-
-// MachineDeleteQueryParamsPtrInput is an input type that accepts MachineDeleteQueryParamsArgs, MachineDeleteQueryParamsPtr and MachineDeleteQueryParamsPtrOutput values.
-// You can construct a concrete instance of `MachineDeleteQueryParamsPtrInput` via:
-//
-//	        MachineDeleteQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type MachineDeleteQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToMachineDeleteQueryParamsPtrOutput() MachineDeleteQueryParamsPtrOutput
-	ToMachineDeleteQueryParamsPtrOutputWithContext(context.Context) MachineDeleteQueryParamsPtrOutput
-}
-
-type machineDeleteQueryParamsPtrType MachineDeleteQueryParamsArgs
-
-func MachineDeleteQueryParamsPtr(v *MachineDeleteQueryParamsArgs) MachineDeleteQueryParamsPtrInput {
-	return (*machineDeleteQueryParamsPtrType)(v)
-}
-
-func (*machineDeleteQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**MachineDeleteQueryParams)(nil)).Elem()
-}
-
-func (i *machineDeleteQueryParamsPtrType) ToMachineDeleteQueryParamsPtrOutput() MachineDeleteQueryParamsPtrOutput {
-	return i.ToMachineDeleteQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *machineDeleteQueryParamsPtrType) ToMachineDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MachineDeleteQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineDeleteQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type MachineDeleteQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (MachineDeleteQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachineDeleteQueryParams)(nil)).Elem()
-}
-
-func (o MachineDeleteQueryParamsOutput) ToMachineDeleteQueryParamsOutput() MachineDeleteQueryParamsOutput {
-	return o
-}
-
-func (o MachineDeleteQueryParamsOutput) ToMachineDeleteQueryParamsOutputWithContext(ctx context.Context) MachineDeleteQueryParamsOutput {
-	return o
-}
-
-func (o MachineDeleteQueryParamsOutput) ToMachineDeleteQueryParamsPtrOutput() MachineDeleteQueryParamsPtrOutput {
-	return o.ToMachineDeleteQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o MachineDeleteQueryParamsOutput) ToMachineDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MachineDeleteQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v MachineDeleteQueryParams) *MachineDeleteQueryParams {
-		return &v
-	}).(MachineDeleteQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o MachineDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v MachineDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-// Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-func (o MachineDeleteQueryParamsOutput) Force() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v MachineDeleteQueryParams) *bool { return v.Force }).(pulumi.BoolPtrOutput)
-}
-
-type MachineDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (MachineDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**MachineDeleteQueryParams)(nil)).Elem()
-}
-
-func (o MachineDeleteQueryParamsPtrOutput) ToMachineDeleteQueryParamsPtrOutput() MachineDeleteQueryParamsPtrOutput {
-	return o
-}
-
-func (o MachineDeleteQueryParamsPtrOutput) ToMachineDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MachineDeleteQueryParamsPtrOutput {
-	return o
-}
-
-func (o MachineDeleteQueryParamsPtrOutput) Elem() MachineDeleteQueryParamsOutput {
-	return o.ApplyT(func(v *MachineDeleteQueryParams) MachineDeleteQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret MachineDeleteQueryParams
-		return ret
-	}).(MachineDeleteQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o MachineDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *MachineDeleteQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
-}
-
-// Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-func (o MachineDeleteQueryParamsPtrOutput) Force() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *MachineDeleteQueryParams) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.Force
-	}).(pulumi.BoolPtrOutput)
 }
 
 type MachineEvent struct {
@@ -17553,521 +17254,6 @@ func (o MachineLeasePtrOutput) Owner() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Owner
-	}).(pulumi.StringPtrOutput)
-}
-
-// Query params for the API request.
-type MachinePutQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-}
-
-// MachinePutQueryParamsInput is an input type that accepts MachinePutQueryParamsArgs and MachinePutQueryParamsOutput values.
-// You can construct a concrete instance of `MachinePutQueryParamsInput` via:
-//
-//	MachinePutQueryParamsArgs{...}
-type MachinePutQueryParamsInput interface {
-	pulumi.Input
-
-	ToMachinePutQueryParamsOutput() MachinePutQueryParamsOutput
-	ToMachinePutQueryParamsOutputWithContext(context.Context) MachinePutQueryParamsOutput
-}
-
-// Query params for the API request.
-type MachinePutQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-}
-
-func (MachinePutQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachinePutQueryParams)(nil)).Elem()
-}
-
-func (i MachinePutQueryParamsArgs) ToMachinePutQueryParamsOutput() MachinePutQueryParamsOutput {
-	return i.ToMachinePutQueryParamsOutputWithContext(context.Background())
-}
-
-func (i MachinePutQueryParamsArgs) ToMachinePutQueryParamsOutputWithContext(ctx context.Context) MachinePutQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachinePutQueryParamsOutput)
-}
-
-func (i MachinePutQueryParamsArgs) ToMachinePutQueryParamsPtrOutput() MachinePutQueryParamsPtrOutput {
-	return i.ToMachinePutQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i MachinePutQueryParamsArgs) ToMachinePutQueryParamsPtrOutputWithContext(ctx context.Context) MachinePutQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachinePutQueryParamsOutput).ToMachinePutQueryParamsPtrOutputWithContext(ctx)
-}
-
-// MachinePutQueryParamsPtrInput is an input type that accepts MachinePutQueryParamsArgs, MachinePutQueryParamsPtr and MachinePutQueryParamsPtrOutput values.
-// You can construct a concrete instance of `MachinePutQueryParamsPtrInput` via:
-//
-//	        MachinePutQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type MachinePutQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToMachinePutQueryParamsPtrOutput() MachinePutQueryParamsPtrOutput
-	ToMachinePutQueryParamsPtrOutputWithContext(context.Context) MachinePutQueryParamsPtrOutput
-}
-
-type machinePutQueryParamsPtrType MachinePutQueryParamsArgs
-
-func MachinePutQueryParamsPtr(v *MachinePutQueryParamsArgs) MachinePutQueryParamsPtrInput {
-	return (*machinePutQueryParamsPtrType)(v)
-}
-
-func (*machinePutQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**MachinePutQueryParams)(nil)).Elem()
-}
-
-func (i *machinePutQueryParamsPtrType) ToMachinePutQueryParamsPtrOutput() MachinePutQueryParamsPtrOutput {
-	return i.ToMachinePutQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *machinePutQueryParamsPtrType) ToMachinePutQueryParamsPtrOutputWithContext(ctx context.Context) MachinePutQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachinePutQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type MachinePutQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (MachinePutQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachinePutQueryParams)(nil)).Elem()
-}
-
-func (o MachinePutQueryParamsOutput) ToMachinePutQueryParamsOutput() MachinePutQueryParamsOutput {
-	return o
-}
-
-func (o MachinePutQueryParamsOutput) ToMachinePutQueryParamsOutputWithContext(ctx context.Context) MachinePutQueryParamsOutput {
-	return o
-}
-
-func (o MachinePutQueryParamsOutput) ToMachinePutQueryParamsPtrOutput() MachinePutQueryParamsPtrOutput {
-	return o.ToMachinePutQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o MachinePutQueryParamsOutput) ToMachinePutQueryParamsPtrOutputWithContext(ctx context.Context) MachinePutQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v MachinePutQueryParams) *MachinePutQueryParams {
-		return &v
-	}).(MachinePutQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o MachinePutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v MachinePutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-type MachinePutQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (MachinePutQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**MachinePutQueryParams)(nil)).Elem()
-}
-
-func (o MachinePutQueryParamsPtrOutput) ToMachinePutQueryParamsPtrOutput() MachinePutQueryParamsPtrOutput {
-	return o
-}
-
-func (o MachinePutQueryParamsPtrOutput) ToMachinePutQueryParamsPtrOutputWithContext(ctx context.Context) MachinePutQueryParamsPtrOutput {
-	return o
-}
-
-func (o MachinePutQueryParamsPtrOutput) Elem() MachinePutQueryParamsOutput {
-	return o.ApplyT(func(v *MachinePutQueryParams) MachinePutQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret MachinePutQueryParams
-		return ret
-	}).(MachinePutQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o MachinePutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *MachinePutQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
-}
-
-// Query params for each of the operations of the resource.
-type MachineQueryParams struct {
-	// Query params for the create operation.
-	Create *MachineCreateQueryParams `pulumi:"create"`
-	// Query params for the delete operation.
-	Delete *MachineDeleteQueryParams `pulumi:"delete"`
-	// Query params for the put operation.
-	Put *MachinePutQueryParams `pulumi:"put"`
-	// Query params for the read operation.
-	Read *MachineReadQueryParams `pulumi:"read"`
-}
-
-// MachineQueryParamsInput is an input type that accepts MachineQueryParamsArgs and MachineQueryParamsOutput values.
-// You can construct a concrete instance of `MachineQueryParamsInput` via:
-//
-//	MachineQueryParamsArgs{...}
-type MachineQueryParamsInput interface {
-	pulumi.Input
-
-	ToMachineQueryParamsOutput() MachineQueryParamsOutput
-	ToMachineQueryParamsOutputWithContext(context.Context) MachineQueryParamsOutput
-}
-
-// Query params for each of the operations of the resource.
-type MachineQueryParamsArgs struct {
-	// Query params for the create operation.
-	Create MachineCreateQueryParamsPtrInput `pulumi:"create"`
-	// Query params for the delete operation.
-	Delete MachineDeleteQueryParamsPtrInput `pulumi:"delete"`
-	// Query params for the put operation.
-	Put MachinePutQueryParamsPtrInput `pulumi:"put"`
-	// Query params for the read operation.
-	Read MachineReadQueryParamsPtrInput `pulumi:"read"`
-}
-
-func (MachineQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachineQueryParams)(nil)).Elem()
-}
-
-func (i MachineQueryParamsArgs) ToMachineQueryParamsOutput() MachineQueryParamsOutput {
-	return i.ToMachineQueryParamsOutputWithContext(context.Background())
-}
-
-func (i MachineQueryParamsArgs) ToMachineQueryParamsOutputWithContext(ctx context.Context) MachineQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineQueryParamsOutput)
-}
-
-func (i MachineQueryParamsArgs) ToMachineQueryParamsPtrOutput() MachineQueryParamsPtrOutput {
-	return i.ToMachineQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i MachineQueryParamsArgs) ToMachineQueryParamsPtrOutputWithContext(ctx context.Context) MachineQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineQueryParamsOutput).ToMachineQueryParamsPtrOutputWithContext(ctx)
-}
-
-// MachineQueryParamsPtrInput is an input type that accepts MachineQueryParamsArgs, MachineQueryParamsPtr and MachineQueryParamsPtrOutput values.
-// You can construct a concrete instance of `MachineQueryParamsPtrInput` via:
-//
-//	        MachineQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type MachineQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToMachineQueryParamsPtrOutput() MachineQueryParamsPtrOutput
-	ToMachineQueryParamsPtrOutputWithContext(context.Context) MachineQueryParamsPtrOutput
-}
-
-type machineQueryParamsPtrType MachineQueryParamsArgs
-
-func MachineQueryParamsPtr(v *MachineQueryParamsArgs) MachineQueryParamsPtrInput {
-	return (*machineQueryParamsPtrType)(v)
-}
-
-func (*machineQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**MachineQueryParams)(nil)).Elem()
-}
-
-func (i *machineQueryParamsPtrType) ToMachineQueryParamsPtrOutput() MachineQueryParamsPtrOutput {
-	return i.ToMachineQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *machineQueryParamsPtrType) ToMachineQueryParamsPtrOutputWithContext(ctx context.Context) MachineQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineQueryParamsPtrOutput)
-}
-
-// Query params for each of the operations of the resource.
-type MachineQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (MachineQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachineQueryParams)(nil)).Elem()
-}
-
-func (o MachineQueryParamsOutput) ToMachineQueryParamsOutput() MachineQueryParamsOutput {
-	return o
-}
-
-func (o MachineQueryParamsOutput) ToMachineQueryParamsOutputWithContext(ctx context.Context) MachineQueryParamsOutput {
-	return o
-}
-
-func (o MachineQueryParamsOutput) ToMachineQueryParamsPtrOutput() MachineQueryParamsPtrOutput {
-	return o.ToMachineQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o MachineQueryParamsOutput) ToMachineQueryParamsPtrOutputWithContext(ctx context.Context) MachineQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v MachineQueryParams) *MachineQueryParams {
-		return &v
-	}).(MachineQueryParamsPtrOutput)
-}
-
-// Query params for the create operation.
-func (o MachineQueryParamsOutput) Create() MachineCreateQueryParamsPtrOutput {
-	return o.ApplyT(func(v MachineQueryParams) *MachineCreateQueryParams { return v.Create }).(MachineCreateQueryParamsPtrOutput)
-}
-
-// Query params for the delete operation.
-func (o MachineQueryParamsOutput) Delete() MachineDeleteQueryParamsPtrOutput {
-	return o.ApplyT(func(v MachineQueryParams) *MachineDeleteQueryParams { return v.Delete }).(MachineDeleteQueryParamsPtrOutput)
-}
-
-// Query params for the put operation.
-func (o MachineQueryParamsOutput) Put() MachinePutQueryParamsPtrOutput {
-	return o.ApplyT(func(v MachineQueryParams) *MachinePutQueryParams { return v.Put }).(MachinePutQueryParamsPtrOutput)
-}
-
-// Query params for the read operation.
-func (o MachineQueryParamsOutput) Read() MachineReadQueryParamsPtrOutput {
-	return o.ApplyT(func(v MachineQueryParams) *MachineReadQueryParams { return v.Read }).(MachineReadQueryParamsPtrOutput)
-}
-
-type MachineQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (MachineQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**MachineQueryParams)(nil)).Elem()
-}
-
-func (o MachineQueryParamsPtrOutput) ToMachineQueryParamsPtrOutput() MachineQueryParamsPtrOutput {
-	return o
-}
-
-func (o MachineQueryParamsPtrOutput) ToMachineQueryParamsPtrOutputWithContext(ctx context.Context) MachineQueryParamsPtrOutput {
-	return o
-}
-
-func (o MachineQueryParamsPtrOutput) Elem() MachineQueryParamsOutput {
-	return o.ApplyT(func(v *MachineQueryParams) MachineQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret MachineQueryParams
-		return ret
-	}).(MachineQueryParamsOutput)
-}
-
-// Query params for the create operation.
-func (o MachineQueryParamsPtrOutput) Create() MachineCreateQueryParamsPtrOutput {
-	return o.ApplyT(func(v *MachineQueryParams) *MachineCreateQueryParams {
-		if v == nil {
-			return nil
-		}
-		return v.Create
-	}).(MachineCreateQueryParamsPtrOutput)
-}
-
-// Query params for the delete operation.
-func (o MachineQueryParamsPtrOutput) Delete() MachineDeleteQueryParamsPtrOutput {
-	return o.ApplyT(func(v *MachineQueryParams) *MachineDeleteQueryParams {
-		if v == nil {
-			return nil
-		}
-		return v.Delete
-	}).(MachineDeleteQueryParamsPtrOutput)
-}
-
-// Query params for the put operation.
-func (o MachineQueryParamsPtrOutput) Put() MachinePutQueryParamsPtrOutput {
-	return o.ApplyT(func(v *MachineQueryParams) *MachinePutQueryParams {
-		if v == nil {
-			return nil
-		}
-		return v.Put
-	}).(MachinePutQueryParamsPtrOutput)
-}
-
-// Query params for the read operation.
-func (o MachineQueryParamsPtrOutput) Read() MachineReadQueryParamsPtrOutput {
-	return o.ApplyT(func(v *MachineQueryParams) *MachineReadQueryParams {
-		if v == nil {
-			return nil
-		}
-		return v.Read
-	}).(MachineReadQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type MachineReadQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-	// Include machine lease
-	IncludeLeases *bool `pulumi:"includeLeases"`
-	// 26-character Machine version ID; returns that version of the Machine instead of the current one
-	Version *string `pulumi:"version"`
-}
-
-// MachineReadQueryParamsInput is an input type that accepts MachineReadQueryParamsArgs and MachineReadQueryParamsOutput values.
-// You can construct a concrete instance of `MachineReadQueryParamsInput` via:
-//
-//	MachineReadQueryParamsArgs{...}
-type MachineReadQueryParamsInput interface {
-	pulumi.Input
-
-	ToMachineReadQueryParamsOutput() MachineReadQueryParamsOutput
-	ToMachineReadQueryParamsOutputWithContext(context.Context) MachineReadQueryParamsOutput
-}
-
-// Query params for the API request.
-type MachineReadQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-	// Include machine lease
-	IncludeLeases pulumi.BoolPtrInput `pulumi:"includeLeases"`
-	// 26-character Machine version ID; returns that version of the Machine instead of the current one
-	Version pulumi.StringPtrInput `pulumi:"version"`
-}
-
-func (MachineReadQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachineReadQueryParams)(nil)).Elem()
-}
-
-func (i MachineReadQueryParamsArgs) ToMachineReadQueryParamsOutput() MachineReadQueryParamsOutput {
-	return i.ToMachineReadQueryParamsOutputWithContext(context.Background())
-}
-
-func (i MachineReadQueryParamsArgs) ToMachineReadQueryParamsOutputWithContext(ctx context.Context) MachineReadQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineReadQueryParamsOutput)
-}
-
-func (i MachineReadQueryParamsArgs) ToMachineReadQueryParamsPtrOutput() MachineReadQueryParamsPtrOutput {
-	return i.ToMachineReadQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i MachineReadQueryParamsArgs) ToMachineReadQueryParamsPtrOutputWithContext(ctx context.Context) MachineReadQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineReadQueryParamsOutput).ToMachineReadQueryParamsPtrOutputWithContext(ctx)
-}
-
-// MachineReadQueryParamsPtrInput is an input type that accepts MachineReadQueryParamsArgs, MachineReadQueryParamsPtr and MachineReadQueryParamsPtrOutput values.
-// You can construct a concrete instance of `MachineReadQueryParamsPtrInput` via:
-//
-//	        MachineReadQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type MachineReadQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToMachineReadQueryParamsPtrOutput() MachineReadQueryParamsPtrOutput
-	ToMachineReadQueryParamsPtrOutputWithContext(context.Context) MachineReadQueryParamsPtrOutput
-}
-
-type machineReadQueryParamsPtrType MachineReadQueryParamsArgs
-
-func MachineReadQueryParamsPtr(v *MachineReadQueryParamsArgs) MachineReadQueryParamsPtrInput {
-	return (*machineReadQueryParamsPtrType)(v)
-}
-
-func (*machineReadQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**MachineReadQueryParams)(nil)).Elem()
-}
-
-func (i *machineReadQueryParamsPtrType) ToMachineReadQueryParamsPtrOutput() MachineReadQueryParamsPtrOutput {
-	return i.ToMachineReadQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *machineReadQueryParamsPtrType) ToMachineReadQueryParamsPtrOutputWithContext(ctx context.Context) MachineReadQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(MachineReadQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type MachineReadQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (MachineReadQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*MachineReadQueryParams)(nil)).Elem()
-}
-
-func (o MachineReadQueryParamsOutput) ToMachineReadQueryParamsOutput() MachineReadQueryParamsOutput {
-	return o
-}
-
-func (o MachineReadQueryParamsOutput) ToMachineReadQueryParamsOutputWithContext(ctx context.Context) MachineReadQueryParamsOutput {
-	return o
-}
-
-func (o MachineReadQueryParamsOutput) ToMachineReadQueryParamsPtrOutput() MachineReadQueryParamsPtrOutput {
-	return o.ToMachineReadQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o MachineReadQueryParamsOutput) ToMachineReadQueryParamsPtrOutputWithContext(ctx context.Context) MachineReadQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v MachineReadQueryParams) *MachineReadQueryParams {
-		return &v
-	}).(MachineReadQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o MachineReadQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v MachineReadQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-// Include machine lease
-func (o MachineReadQueryParamsOutput) IncludeLeases() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v MachineReadQueryParams) *bool { return v.IncludeLeases }).(pulumi.BoolPtrOutput)
-}
-
-// 26-character Machine version ID; returns that version of the Machine instead of the current one
-func (o MachineReadQueryParamsOutput) Version() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v MachineReadQueryParams) *string { return v.Version }).(pulumi.StringPtrOutput)
-}
-
-type MachineReadQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (MachineReadQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**MachineReadQueryParams)(nil)).Elem()
-}
-
-func (o MachineReadQueryParamsPtrOutput) ToMachineReadQueryParamsPtrOutput() MachineReadQueryParamsPtrOutput {
-	return o
-}
-
-func (o MachineReadQueryParamsPtrOutput) ToMachineReadQueryParamsPtrOutputWithContext(ctx context.Context) MachineReadQueryParamsPtrOutput {
-	return o
-}
-
-func (o MachineReadQueryParamsPtrOutput) Elem() MachineReadQueryParamsOutput {
-	return o.ApplyT(func(v *MachineReadQueryParams) MachineReadQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret MachineReadQueryParams
-		return ret
-	}).(MachineReadQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o MachineReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *MachineReadQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
-}
-
-// Include machine lease
-func (o MachineReadQueryParamsPtrOutput) IncludeLeases() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *MachineReadQueryParams) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.IncludeLeases
-	}).(pulumi.BoolPtrOutput)
-}
-
-// 26-character Machine version ID; returns that version of the Machine instead of the current one
-func (o MachineReadQueryParamsPtrOutput) Version() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *MachineReadQueryParams) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Version
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -18884,6 +18070,305 @@ func (o MachinesCordonQueryParamsPtrOutput) Create() MachinesCordonCreateQueryPa
 }
 
 // Query params for the API request.
+type MachinesCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// MachinesCreateQueryParamsInput is an input type that accepts MachinesCreateQueryParamsArgs and MachinesCreateQueryParamsOutput values.
+// You can construct a concrete instance of `MachinesCreateQueryParamsInput` via:
+//
+//	MachinesCreateQueryParamsArgs{...}
+type MachinesCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToMachinesCreateQueryParamsOutput() MachinesCreateQueryParamsOutput
+	ToMachinesCreateQueryParamsOutputWithContext(context.Context) MachinesCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type MachinesCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (MachinesCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MachinesCreateQueryParams)(nil)).Elem()
+}
+
+func (i MachinesCreateQueryParamsArgs) ToMachinesCreateQueryParamsOutput() MachinesCreateQueryParamsOutput {
+	return i.ToMachinesCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MachinesCreateQueryParamsArgs) ToMachinesCreateQueryParamsOutputWithContext(ctx context.Context) MachinesCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesCreateQueryParamsOutput)
+}
+
+func (i MachinesCreateQueryParamsArgs) ToMachinesCreateQueryParamsPtrOutput() MachinesCreateQueryParamsPtrOutput {
+	return i.ToMachinesCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MachinesCreateQueryParamsArgs) ToMachinesCreateQueryParamsPtrOutputWithContext(ctx context.Context) MachinesCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesCreateQueryParamsOutput).ToMachinesCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MachinesCreateQueryParamsPtrInput is an input type that accepts MachinesCreateQueryParamsArgs, MachinesCreateQueryParamsPtr and MachinesCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MachinesCreateQueryParamsPtrInput` via:
+//
+//	        MachinesCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MachinesCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMachinesCreateQueryParamsPtrOutput() MachinesCreateQueryParamsPtrOutput
+	ToMachinesCreateQueryParamsPtrOutputWithContext(context.Context) MachinesCreateQueryParamsPtrOutput
+}
+
+type machinesCreateQueryParamsPtrType MachinesCreateQueryParamsArgs
+
+func MachinesCreateQueryParamsPtr(v *MachinesCreateQueryParamsArgs) MachinesCreateQueryParamsPtrInput {
+	return (*machinesCreateQueryParamsPtrType)(v)
+}
+
+func (*machinesCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MachinesCreateQueryParams)(nil)).Elem()
+}
+
+func (i *machinesCreateQueryParamsPtrType) ToMachinesCreateQueryParamsPtrOutput() MachinesCreateQueryParamsPtrOutput {
+	return i.ToMachinesCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *machinesCreateQueryParamsPtrType) ToMachinesCreateQueryParamsPtrOutputWithContext(ctx context.Context) MachinesCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MachinesCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MachinesCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MachinesCreateQueryParams)(nil)).Elem()
+}
+
+func (o MachinesCreateQueryParamsOutput) ToMachinesCreateQueryParamsOutput() MachinesCreateQueryParamsOutput {
+	return o
+}
+
+func (o MachinesCreateQueryParamsOutput) ToMachinesCreateQueryParamsOutputWithContext(ctx context.Context) MachinesCreateQueryParamsOutput {
+	return o
+}
+
+func (o MachinesCreateQueryParamsOutput) ToMachinesCreateQueryParamsPtrOutput() MachinesCreateQueryParamsPtrOutput {
+	return o.ToMachinesCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MachinesCreateQueryParamsOutput) ToMachinesCreateQueryParamsPtrOutputWithContext(ctx context.Context) MachinesCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MachinesCreateQueryParams) *MachinesCreateQueryParams {
+		return &v
+	}).(MachinesCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MachinesCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MachinesCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type MachinesCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MachinesCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MachinesCreateQueryParams)(nil)).Elem()
+}
+
+func (o MachinesCreateQueryParamsPtrOutput) ToMachinesCreateQueryParamsPtrOutput() MachinesCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o MachinesCreateQueryParamsPtrOutput) ToMachinesCreateQueryParamsPtrOutputWithContext(ctx context.Context) MachinesCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o MachinesCreateQueryParamsPtrOutput) Elem() MachinesCreateQueryParamsOutput {
+	return o.ApplyT(func(v *MachinesCreateQueryParams) MachinesCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MachinesCreateQueryParams
+		return ret
+	}).(MachinesCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MachinesCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MachinesCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Query params for the API request.
+type MachinesDeleteQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+	Force *bool `pulumi:"force"`
+}
+
+// MachinesDeleteQueryParamsInput is an input type that accepts MachinesDeleteQueryParamsArgs and MachinesDeleteQueryParamsOutput values.
+// You can construct a concrete instance of `MachinesDeleteQueryParamsInput` via:
+//
+//	MachinesDeleteQueryParamsArgs{...}
+type MachinesDeleteQueryParamsInput interface {
+	pulumi.Input
+
+	ToMachinesDeleteQueryParamsOutput() MachinesDeleteQueryParamsOutput
+	ToMachinesDeleteQueryParamsOutputWithContext(context.Context) MachinesDeleteQueryParamsOutput
+}
+
+// Query params for the API request.
+type MachinesDeleteQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+	Force pulumi.BoolPtrInput `pulumi:"force"`
+}
+
+func (MachinesDeleteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MachinesDeleteQueryParams)(nil)).Elem()
+}
+
+func (i MachinesDeleteQueryParamsArgs) ToMachinesDeleteQueryParamsOutput() MachinesDeleteQueryParamsOutput {
+	return i.ToMachinesDeleteQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MachinesDeleteQueryParamsArgs) ToMachinesDeleteQueryParamsOutputWithContext(ctx context.Context) MachinesDeleteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesDeleteQueryParamsOutput)
+}
+
+func (i MachinesDeleteQueryParamsArgs) ToMachinesDeleteQueryParamsPtrOutput() MachinesDeleteQueryParamsPtrOutput {
+	return i.ToMachinesDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MachinesDeleteQueryParamsArgs) ToMachinesDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MachinesDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesDeleteQueryParamsOutput).ToMachinesDeleteQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MachinesDeleteQueryParamsPtrInput is an input type that accepts MachinesDeleteQueryParamsArgs, MachinesDeleteQueryParamsPtr and MachinesDeleteQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MachinesDeleteQueryParamsPtrInput` via:
+//
+//	        MachinesDeleteQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MachinesDeleteQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMachinesDeleteQueryParamsPtrOutput() MachinesDeleteQueryParamsPtrOutput
+	ToMachinesDeleteQueryParamsPtrOutputWithContext(context.Context) MachinesDeleteQueryParamsPtrOutput
+}
+
+type machinesDeleteQueryParamsPtrType MachinesDeleteQueryParamsArgs
+
+func MachinesDeleteQueryParamsPtr(v *MachinesDeleteQueryParamsArgs) MachinesDeleteQueryParamsPtrInput {
+	return (*machinesDeleteQueryParamsPtrType)(v)
+}
+
+func (*machinesDeleteQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MachinesDeleteQueryParams)(nil)).Elem()
+}
+
+func (i *machinesDeleteQueryParamsPtrType) ToMachinesDeleteQueryParamsPtrOutput() MachinesDeleteQueryParamsPtrOutput {
+	return i.ToMachinesDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *machinesDeleteQueryParamsPtrType) ToMachinesDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MachinesDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MachinesDeleteQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MachinesDeleteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MachinesDeleteQueryParams)(nil)).Elem()
+}
+
+func (o MachinesDeleteQueryParamsOutput) ToMachinesDeleteQueryParamsOutput() MachinesDeleteQueryParamsOutput {
+	return o
+}
+
+func (o MachinesDeleteQueryParamsOutput) ToMachinesDeleteQueryParamsOutputWithContext(ctx context.Context) MachinesDeleteQueryParamsOutput {
+	return o
+}
+
+func (o MachinesDeleteQueryParamsOutput) ToMachinesDeleteQueryParamsPtrOutput() MachinesDeleteQueryParamsPtrOutput {
+	return o.ToMachinesDeleteQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MachinesDeleteQueryParamsOutput) ToMachinesDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MachinesDeleteQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MachinesDeleteQueryParams) *MachinesDeleteQueryParams {
+		return &v
+	}).(MachinesDeleteQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MachinesDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MachinesDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+func (o MachinesDeleteQueryParamsOutput) Force() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v MachinesDeleteQueryParams) *bool { return v.Force }).(pulumi.BoolPtrOutput)
+}
+
+type MachinesDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MachinesDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MachinesDeleteQueryParams)(nil)).Elem()
+}
+
+func (o MachinesDeleteQueryParamsPtrOutput) ToMachinesDeleteQueryParamsPtrOutput() MachinesDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o MachinesDeleteQueryParamsPtrOutput) ToMachinesDeleteQueryParamsPtrOutputWithContext(ctx context.Context) MachinesDeleteQueryParamsPtrOutput {
+	return o
+}
+
+func (o MachinesDeleteQueryParamsPtrOutput) Elem() MachinesDeleteQueryParamsOutput {
+	return o.ApplyT(func(v *MachinesDeleteQueryParams) MachinesDeleteQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MachinesDeleteQueryParams
+		return ret
+	}).(MachinesDeleteQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MachinesDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MachinesDeleteQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+func (o MachinesDeleteQueryParamsPtrOutput) Force() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *MachinesDeleteQueryParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Force
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Query params for the API request.
 type MachinesExecCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
@@ -19346,6 +18831,230 @@ func (o MachinesFlyMachineServiceConcurrencyPtrOutput) Type() pulumi.StringPtrOu
 			return nil
 		}
 		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// The image the Machine runs, as resolved when it was last created or updated.
+type MachinesImageRef struct {
+	// Content digest of the image (`sha256:...`).
+	Digest *string `pulumi:"digest"`
+	// The image's OCI labels.
+	Labels map[string]string `pulumi:"labels"`
+	// Registry host of the image, such as `registry.fly.io`.
+	Registry *string `pulumi:"registry"`
+	// Repository of the image within the registry, such as `library/nginx`.
+	Repository *string `pulumi:"repository"`
+	// Tag the image was referenced by, if any.
+	Tag *string `pulumi:"tag"`
+}
+
+// The image the Machine runs, as resolved when it was last created or updated.
+type MachinesImageRefOutput struct{ *pulumi.OutputState }
+
+func (MachinesImageRefOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MachinesImageRef)(nil)).Elem()
+}
+
+func (o MachinesImageRefOutput) ToMachinesImageRefOutput() MachinesImageRefOutput {
+	return o
+}
+
+func (o MachinesImageRefOutput) ToMachinesImageRefOutputWithContext(ctx context.Context) MachinesImageRefOutput {
+	return o
+}
+
+// Content digest of the image (`sha256:...`).
+func (o MachinesImageRefOutput) Digest() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MachinesImageRef) *string { return v.Digest }).(pulumi.StringPtrOutput)
+}
+
+// The image's OCI labels.
+func (o MachinesImageRefOutput) Labels() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MachinesImageRef) map[string]string { return v.Labels }).(pulumi.StringMapOutput)
+}
+
+// Registry host of the image, such as `registry.fly.io`.
+func (o MachinesImageRefOutput) Registry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MachinesImageRef) *string { return v.Registry }).(pulumi.StringPtrOutput)
+}
+
+// Repository of the image within the registry, such as `library/nginx`.
+func (o MachinesImageRefOutput) Repository() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MachinesImageRef) *string { return v.Repository }).(pulumi.StringPtrOutput)
+}
+
+// Tag the image was referenced by, if any.
+func (o MachinesImageRefOutput) Tag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MachinesImageRef) *string { return v.Tag }).(pulumi.StringPtrOutput)
+}
+
+type MachinesImageRefPtrOutput struct{ *pulumi.OutputState }
+
+func (MachinesImageRefPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MachinesImageRef)(nil)).Elem()
+}
+
+func (o MachinesImageRefPtrOutput) ToMachinesImageRefPtrOutput() MachinesImageRefPtrOutput {
+	return o
+}
+
+func (o MachinesImageRefPtrOutput) ToMachinesImageRefPtrOutputWithContext(ctx context.Context) MachinesImageRefPtrOutput {
+	return o
+}
+
+func (o MachinesImageRefPtrOutput) Elem() MachinesImageRefOutput {
+	return o.ApplyT(func(v *MachinesImageRef) MachinesImageRef {
+		if v != nil {
+			return *v
+		}
+		var ret MachinesImageRef
+		return ret
+	}).(MachinesImageRefOutput)
+}
+
+// Content digest of the image (`sha256:...`).
+func (o MachinesImageRefPtrOutput) Digest() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MachinesImageRef) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Digest
+	}).(pulumi.StringPtrOutput)
+}
+
+// The image's OCI labels.
+func (o MachinesImageRefPtrOutput) Labels() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MachinesImageRef) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.Labels
+	}).(pulumi.StringMapOutput)
+}
+
+// Registry host of the image, such as `registry.fly.io`.
+func (o MachinesImageRefPtrOutput) Registry() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MachinesImageRef) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Registry
+	}).(pulumi.StringPtrOutput)
+}
+
+// Repository of the image within the registry, such as `library/nginx`.
+func (o MachinesImageRefPtrOutput) Repository() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MachinesImageRef) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Repository
+	}).(pulumi.StringPtrOutput)
+}
+
+// Tag the image was referenced by, if any.
+func (o MachinesImageRefPtrOutput) Tag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MachinesImageRef) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Tag
+	}).(pulumi.StringPtrOutput)
+}
+
+// The lease currently held on the Machine. Only returned when `include_leases=true`
+// was requested and a lease is held.
+type MachinesLeaseType struct {
+	// Description given when the lease was acquired.
+	Description *string `pulumi:"description"`
+	// When the lease expires, in Unix seconds.
+	ExpiresAt *int `pulumi:"expiresAt"`
+	// Email address of the user who acquired the lease.
+	Owner *string `pulumi:"owner"`
+}
+
+// The lease currently held on the Machine. Only returned when `include_leases=true`
+// was requested and a lease is held.
+type MachinesLeaseTypeOutput struct{ *pulumi.OutputState }
+
+func (MachinesLeaseTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MachinesLeaseType)(nil)).Elem()
+}
+
+func (o MachinesLeaseTypeOutput) ToMachinesLeaseTypeOutput() MachinesLeaseTypeOutput {
+	return o
+}
+
+func (o MachinesLeaseTypeOutput) ToMachinesLeaseTypeOutputWithContext(ctx context.Context) MachinesLeaseTypeOutput {
+	return o
+}
+
+// Description given when the lease was acquired.
+func (o MachinesLeaseTypeOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MachinesLeaseType) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// When the lease expires, in Unix seconds.
+func (o MachinesLeaseTypeOutput) ExpiresAt() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v MachinesLeaseType) *int { return v.ExpiresAt }).(pulumi.IntPtrOutput)
+}
+
+// Email address of the user who acquired the lease.
+func (o MachinesLeaseTypeOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MachinesLeaseType) *string { return v.Owner }).(pulumi.StringPtrOutput)
+}
+
+type MachinesLeaseTypePtrOutput struct{ *pulumi.OutputState }
+
+func (MachinesLeaseTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MachinesLeaseType)(nil)).Elem()
+}
+
+func (o MachinesLeaseTypePtrOutput) ToMachinesLeaseTypePtrOutput() MachinesLeaseTypePtrOutput {
+	return o
+}
+
+func (o MachinesLeaseTypePtrOutput) ToMachinesLeaseTypePtrOutputWithContext(ctx context.Context) MachinesLeaseTypePtrOutput {
+	return o
+}
+
+func (o MachinesLeaseTypePtrOutput) Elem() MachinesLeaseTypeOutput {
+	return o.ApplyT(func(v *MachinesLeaseType) MachinesLeaseType {
+		if v != nil {
+			return *v
+		}
+		var ret MachinesLeaseType
+		return ret
+	}).(MachinesLeaseTypeOutput)
+}
+
+// Description given when the lease was acquired.
+func (o MachinesLeaseTypePtrOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MachinesLeaseType) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// When the lease expires, in Unix seconds.
+func (o MachinesLeaseTypePtrOutput) ExpiresAt() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *MachinesLeaseType) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ExpiresAt
+	}).(pulumi.IntPtrOutput)
+}
+
+// Email address of the user who acquired the lease.
+func (o MachinesLeaseTypePtrOutput) Owner() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MachinesLeaseType) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Owner
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -21440,6 +21149,362 @@ func (o MachinesMetadataUpdateQueryParamsPtrOutput) AdditionalParams() pulumi.St
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type MachinesQueryParams struct {
+	// Query params for the create operation.
+	Create *MachinesCreateQueryParams `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete *MachinesDeleteQueryParams `pulumi:"delete"`
+	// Query params for the read operation.
+	Read *MachinesReadQueryParams `pulumi:"read"`
+}
+
+// MachinesQueryParamsInput is an input type that accepts MachinesQueryParamsArgs and MachinesQueryParamsOutput values.
+// You can construct a concrete instance of `MachinesQueryParamsInput` via:
+//
+//	MachinesQueryParamsArgs{...}
+type MachinesQueryParamsInput interface {
+	pulumi.Input
+
+	ToMachinesQueryParamsOutput() MachinesQueryParamsOutput
+	ToMachinesQueryParamsOutputWithContext(context.Context) MachinesQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type MachinesQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create MachinesCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete MachinesDeleteQueryParamsPtrInput `pulumi:"delete"`
+	// Query params for the read operation.
+	Read MachinesReadQueryParamsPtrInput `pulumi:"read"`
+}
+
+func (MachinesQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MachinesQueryParams)(nil)).Elem()
+}
+
+func (i MachinesQueryParamsArgs) ToMachinesQueryParamsOutput() MachinesQueryParamsOutput {
+	return i.ToMachinesQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MachinesQueryParamsArgs) ToMachinesQueryParamsOutputWithContext(ctx context.Context) MachinesQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesQueryParamsOutput)
+}
+
+func (i MachinesQueryParamsArgs) ToMachinesQueryParamsPtrOutput() MachinesQueryParamsPtrOutput {
+	return i.ToMachinesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MachinesQueryParamsArgs) ToMachinesQueryParamsPtrOutputWithContext(ctx context.Context) MachinesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesQueryParamsOutput).ToMachinesQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MachinesQueryParamsPtrInput is an input type that accepts MachinesQueryParamsArgs, MachinesQueryParamsPtr and MachinesQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MachinesQueryParamsPtrInput` via:
+//
+//	        MachinesQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MachinesQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMachinesQueryParamsPtrOutput() MachinesQueryParamsPtrOutput
+	ToMachinesQueryParamsPtrOutputWithContext(context.Context) MachinesQueryParamsPtrOutput
+}
+
+type machinesQueryParamsPtrType MachinesQueryParamsArgs
+
+func MachinesQueryParamsPtr(v *MachinesQueryParamsArgs) MachinesQueryParamsPtrInput {
+	return (*machinesQueryParamsPtrType)(v)
+}
+
+func (*machinesQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MachinesQueryParams)(nil)).Elem()
+}
+
+func (i *machinesQueryParamsPtrType) ToMachinesQueryParamsPtrOutput() MachinesQueryParamsPtrOutput {
+	return i.ToMachinesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *machinesQueryParamsPtrType) ToMachinesQueryParamsPtrOutputWithContext(ctx context.Context) MachinesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type MachinesQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MachinesQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MachinesQueryParams)(nil)).Elem()
+}
+
+func (o MachinesQueryParamsOutput) ToMachinesQueryParamsOutput() MachinesQueryParamsOutput {
+	return o
+}
+
+func (o MachinesQueryParamsOutput) ToMachinesQueryParamsOutputWithContext(ctx context.Context) MachinesQueryParamsOutput {
+	return o
+}
+
+func (o MachinesQueryParamsOutput) ToMachinesQueryParamsPtrOutput() MachinesQueryParamsPtrOutput {
+	return o.ToMachinesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MachinesQueryParamsOutput) ToMachinesQueryParamsPtrOutputWithContext(ctx context.Context) MachinesQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MachinesQueryParams) *MachinesQueryParams {
+		return &v
+	}).(MachinesQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o MachinesQueryParamsOutput) Create() MachinesCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v MachinesQueryParams) *MachinesCreateQueryParams { return v.Create }).(MachinesCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o MachinesQueryParamsOutput) Delete() MachinesDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v MachinesQueryParams) *MachinesDeleteQueryParams { return v.Delete }).(MachinesDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o MachinesQueryParamsOutput) Read() MachinesReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v MachinesQueryParams) *MachinesReadQueryParams { return v.Read }).(MachinesReadQueryParamsPtrOutput)
+}
+
+type MachinesQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MachinesQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MachinesQueryParams)(nil)).Elem()
+}
+
+func (o MachinesQueryParamsPtrOutput) ToMachinesQueryParamsPtrOutput() MachinesQueryParamsPtrOutput {
+	return o
+}
+
+func (o MachinesQueryParamsPtrOutput) ToMachinesQueryParamsPtrOutputWithContext(ctx context.Context) MachinesQueryParamsPtrOutput {
+	return o
+}
+
+func (o MachinesQueryParamsPtrOutput) Elem() MachinesQueryParamsOutput {
+	return o.ApplyT(func(v *MachinesQueryParams) MachinesQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MachinesQueryParams
+		return ret
+	}).(MachinesQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o MachinesQueryParamsPtrOutput) Create() MachinesCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *MachinesQueryParams) *MachinesCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(MachinesCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o MachinesQueryParamsPtrOutput) Delete() MachinesDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v *MachinesQueryParams) *MachinesDeleteQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(MachinesDeleteQueryParamsPtrOutput)
+}
+
+// Query params for the read operation.
+func (o MachinesQueryParamsPtrOutput) Read() MachinesReadQueryParamsPtrOutput {
+	return o.ApplyT(func(v *MachinesQueryParams) *MachinesReadQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(MachinesReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MachinesReadQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+	// Include machine lease
+	IncludeLeases *bool `pulumi:"includeLeases"`
+	// 26-character Machine version ID; returns that version of the Machine instead of the current one
+	Version *string `pulumi:"version"`
+}
+
+// MachinesReadQueryParamsInput is an input type that accepts MachinesReadQueryParamsArgs and MachinesReadQueryParamsOutput values.
+// You can construct a concrete instance of `MachinesReadQueryParamsInput` via:
+//
+//	MachinesReadQueryParamsArgs{...}
+type MachinesReadQueryParamsInput interface {
+	pulumi.Input
+
+	ToMachinesReadQueryParamsOutput() MachinesReadQueryParamsOutput
+	ToMachinesReadQueryParamsOutputWithContext(context.Context) MachinesReadQueryParamsOutput
+}
+
+// Query params for the API request.
+type MachinesReadQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+	// Include machine lease
+	IncludeLeases pulumi.BoolPtrInput `pulumi:"includeLeases"`
+	// 26-character Machine version ID; returns that version of the Machine instead of the current one
+	Version pulumi.StringPtrInput `pulumi:"version"`
+}
+
+func (MachinesReadQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MachinesReadQueryParams)(nil)).Elem()
+}
+
+func (i MachinesReadQueryParamsArgs) ToMachinesReadQueryParamsOutput() MachinesReadQueryParamsOutput {
+	return i.ToMachinesReadQueryParamsOutputWithContext(context.Background())
+}
+
+func (i MachinesReadQueryParamsArgs) ToMachinesReadQueryParamsOutputWithContext(ctx context.Context) MachinesReadQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesReadQueryParamsOutput)
+}
+
+func (i MachinesReadQueryParamsArgs) ToMachinesReadQueryParamsPtrOutput() MachinesReadQueryParamsPtrOutput {
+	return i.ToMachinesReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i MachinesReadQueryParamsArgs) ToMachinesReadQueryParamsPtrOutputWithContext(ctx context.Context) MachinesReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesReadQueryParamsOutput).ToMachinesReadQueryParamsPtrOutputWithContext(ctx)
+}
+
+// MachinesReadQueryParamsPtrInput is an input type that accepts MachinesReadQueryParamsArgs, MachinesReadQueryParamsPtr and MachinesReadQueryParamsPtrOutput values.
+// You can construct a concrete instance of `MachinesReadQueryParamsPtrInput` via:
+//
+//	        MachinesReadQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type MachinesReadQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToMachinesReadQueryParamsPtrOutput() MachinesReadQueryParamsPtrOutput
+	ToMachinesReadQueryParamsPtrOutputWithContext(context.Context) MachinesReadQueryParamsPtrOutput
+}
+
+type machinesReadQueryParamsPtrType MachinesReadQueryParamsArgs
+
+func MachinesReadQueryParamsPtr(v *MachinesReadQueryParamsArgs) MachinesReadQueryParamsPtrInput {
+	return (*machinesReadQueryParamsPtrType)(v)
+}
+
+func (*machinesReadQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**MachinesReadQueryParams)(nil)).Elem()
+}
+
+func (i *machinesReadQueryParamsPtrType) ToMachinesReadQueryParamsPtrOutput() MachinesReadQueryParamsPtrOutput {
+	return i.ToMachinesReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *machinesReadQueryParamsPtrType) ToMachinesReadQueryParamsPtrOutputWithContext(ctx context.Context) MachinesReadQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MachinesReadQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type MachinesReadQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (MachinesReadQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MachinesReadQueryParams)(nil)).Elem()
+}
+
+func (o MachinesReadQueryParamsOutput) ToMachinesReadQueryParamsOutput() MachinesReadQueryParamsOutput {
+	return o
+}
+
+func (o MachinesReadQueryParamsOutput) ToMachinesReadQueryParamsOutputWithContext(ctx context.Context) MachinesReadQueryParamsOutput {
+	return o
+}
+
+func (o MachinesReadQueryParamsOutput) ToMachinesReadQueryParamsPtrOutput() MachinesReadQueryParamsPtrOutput {
+	return o.ToMachinesReadQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o MachinesReadQueryParamsOutput) ToMachinesReadQueryParamsPtrOutputWithContext(ctx context.Context) MachinesReadQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v MachinesReadQueryParams) *MachinesReadQueryParams {
+		return &v
+	}).(MachinesReadQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MachinesReadQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v MachinesReadQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+// Include machine lease
+func (o MachinesReadQueryParamsOutput) IncludeLeases() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v MachinesReadQueryParams) *bool { return v.IncludeLeases }).(pulumi.BoolPtrOutput)
+}
+
+// 26-character Machine version ID; returns that version of the Machine instead of the current one
+func (o MachinesReadQueryParamsOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MachinesReadQueryParams) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+type MachinesReadQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (MachinesReadQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**MachinesReadQueryParams)(nil)).Elem()
+}
+
+func (o MachinesReadQueryParamsPtrOutput) ToMachinesReadQueryParamsPtrOutput() MachinesReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o MachinesReadQueryParamsPtrOutput) ToMachinesReadQueryParamsPtrOutputWithContext(ctx context.Context) MachinesReadQueryParamsPtrOutput {
+	return o
+}
+
+func (o MachinesReadQueryParamsPtrOutput) Elem() MachinesReadQueryParamsOutput {
+	return o.ApplyT(func(v *MachinesReadQueryParams) MachinesReadQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret MachinesReadQueryParams
+		return ret
+	}).(MachinesReadQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o MachinesReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *MachinesReadQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
+}
+
+// Include machine lease
+func (o MachinesReadQueryParamsPtrOutput) IncludeLeases() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *MachinesReadQueryParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IncludeLeases
+	}).(pulumi.BoolPtrOutput)
+}
+
+// 26-character Machine version ID; returns that version of the Machine instead of the current one
+func (o MachinesReadQueryParamsPtrOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *MachinesReadQueryParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Version
+	}).(pulumi.StringPtrOutput)
 }
 
 // Query params for the API request.
@@ -27185,7 +27250,7 @@ func (o ValidationPtrOutput) OwnershipTxtConfigured() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-type VolumeType struct {
+type Volume struct {
 	// Always null.
 	//
 	// Deprecated: volumes are no longer attached to Nomad allocations.
@@ -27246,937 +27311,180 @@ type VolumeType struct {
 	State *string `pulumi:"state"`
 	// Kind of volume: `local` for regular volumes, or `cache` for volumes that hold
 	// disposable data and support neither snapshots nor restores.
-	Type *VolumeTypeEnum `pulumi:"type"`
+	Type *VolumeType `pulumi:"type"`
 	// Identifies the host the volume is on. Volumes with different zones are on different
 	// hosts.
 	Zone *string `pulumi:"zone"`
 }
 
-type VolumeTypeOutput struct{ *pulumi.OutputState }
+type VolumeOutput struct{ *pulumi.OutputState }
 
-func (VolumeTypeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumeType)(nil)).Elem()
+func (VolumeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*Volume)(nil)).Elem()
 }
 
-func (o VolumeTypeOutput) ToVolumeTypeOutput() VolumeTypeOutput {
+func (o VolumeOutput) ToVolumeOutput() VolumeOutput {
 	return o
 }
 
-func (o VolumeTypeOutput) ToVolumeTypeOutputWithContext(ctx context.Context) VolumeTypeOutput {
+func (o VolumeOutput) ToVolumeOutputWithContext(ctx context.Context) VolumeOutput {
 	return o
 }
 
 // Always null.
 //
 // Deprecated: volumes are no longer attached to Nomad allocations.
-func (o VolumeTypeOutput) AttachedAllocId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v VolumeType) *string { return v.AttachedAllocId }).(pulumi.StringPtrOutput)
+func (o VolumeOutput) AttachedAllocId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Volume) *string { return v.AttachedAllocId }).(pulumi.StringPtrOutput)
 }
 
 // ID of the Machine the volume is attached to, or null if it is not attached.
-func (o VolumeTypeOutput) AttachedMachineId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v VolumeType) *string { return v.AttachedMachineId }).(pulumi.StringPtrOutput)
+func (o VolumeOutput) AttachedMachineId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Volume) *string { return v.AttachedMachineId }).(pulumi.StringPtrOutput)
 }
 
 // Whether daily automatic snapshots are taken.
-func (o VolumeTypeOutput) AutoBackupEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v VolumeType) *bool { return v.AutoBackupEnabled }).(pulumi.BoolPtrOutput)
+func (o VolumeOutput) AutoBackupEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Volume) *bool { return v.AutoBackupEnabled }).(pulumi.BoolPtrOutput)
 }
 
 // Size of a filesystem block, in bytes. See `blocks`.
-func (o VolumeTypeOutput) BlockSize() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v VolumeType) *int { return v.BlockSize }).(pulumi.IntPtrOutput)
+func (o VolumeOutput) BlockSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v Volume) *int { return v.BlockSize }).(pulumi.IntPtrOutput)
 }
 
 // Size of the volume's filesystem, in blocks of `block_size` bytes, as last reported by a
 // Machine that mounted the volume. 0 if never reported, if the host could not be reached,
 // or with `summary=true`.
-func (o VolumeTypeOutput) Blocks() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v VolumeType) *int { return v.Blocks }).(pulumi.IntPtrOutput)
+func (o VolumeOutput) Blocks() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v Volume) *int { return v.Blocks }).(pulumi.IntPtrOutput)
 }
 
 // Number of filesystem blocks available to unprivileged users. See `blocks`.
-func (o VolumeTypeOutput) BlocksAvail() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v VolumeType) *int { return v.BlocksAvail }).(pulumi.IntPtrOutput)
+func (o VolumeOutput) BlocksAvail() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v Volume) *int { return v.BlocksAvail }).(pulumi.IntPtrOutput)
 }
 
 // Number of free filesystem blocks, including blocks reserved for the root user. See
 // `blocks`.
-func (o VolumeTypeOutput) BlocksFree() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v VolumeType) *int { return v.BlocksFree }).(pulumi.IntPtrOutput)
+func (o VolumeOutput) BlocksFree() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v Volume) *int { return v.BlocksFree }).(pulumi.IntPtrOutput)
 }
 
 // Size of the volume, in bytes. 0 if the host could not be reached or with `summary=true`.
-func (o VolumeTypeOutput) BytesTotal() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v VolumeType) *int { return v.BytesTotal }).(pulumi.IntPtrOutput)
+func (o VolumeOutput) BytesTotal() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v Volume) *int { return v.BytesTotal }).(pulumi.IntPtrOutput)
 }
 
 // Bytes of storage the volume occupies on its host. Volumes are thinly provisioned, so this
 // grows as blocks are written and does not shrink when files are deleted. It is not the
 // filesystem's usage; use `blocks` and `blocks_free` for that. 0 if the host could not be
 // reached or with `summary=true`.
-func (o VolumeTypeOutput) BytesUsed() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v VolumeType) *int { return v.BytesUsed }).(pulumi.IntPtrOutput)
+func (o VolumeOutput) BytesUsed() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v Volume) *int { return v.BytesUsed }).(pulumi.IntPtrOutput)
 }
 
 // When the volume was created.
-func (o VolumeTypeOutput) CreatedAt() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v VolumeType) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
+func (o VolumeOutput) CreatedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Volume) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
 // Whether the volume is encrypted at rest.
-func (o VolumeTypeOutput) Encrypted() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v VolumeType) *bool { return v.Encrypted }).(pulumi.BoolPtrOutput)
+func (o VolumeOutput) Encrypted() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Volume) *bool { return v.Encrypted }).(pulumi.BoolPtrOutput)
 }
 
 // Filesystem the volume was formatted with: `ext4`, or `raw` for an unformatted block
 // device.
-func (o VolumeTypeOutput) Fstype() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v VolumeType) *string { return v.Fstype }).(pulumi.StringPtrOutput)
+func (o VolumeOutput) Fstype() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Volume) *string { return v.Fstype }).(pulumi.StringPtrOutput)
 }
 
 // Features of the volume's host. Only returned when the request sets the
 // `fly-include-host-features: true` header.
-func (o VolumeTypeOutput) HostFeatures() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v VolumeType) []string { return v.HostFeatures }).(pulumi.StringArrayOutput)
+func (o VolumeOutput) HostFeatures() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v Volume) []string { return v.HostFeatures }).(pulumi.StringArrayOutput)
 }
 
 // Whether Fly.io could reach the volume's host: `ok` if it could, `unreachable` or
 // `unknown` if it could not, in which case host-reported fields are missing.
-func (o VolumeTypeOutput) HostStatus() VolumeHostStatusPtrOutput {
-	return o.ApplyT(func(v VolumeType) *VolumeHostStatus { return v.HostStatus }).(VolumeHostStatusPtrOutput)
+func (o VolumeOutput) HostStatus() VolumeHostStatusPtrOutput {
+	return o.ApplyT(func(v Volume) *VolumeHostStatus { return v.HostStatus }).(VolumeHostStatusPtrOutput)
 }
 
 // Unique ID of the volume, such as `vol_1234567890abcdef`.
-func (o VolumeTypeOutput) Id() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v VolumeType) *string { return v.Id }).(pulumi.StringPtrOutput)
+func (o VolumeOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Volume) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
 // Name of the volume. Several volumes of an app can share a name.
-func (o VolumeTypeOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v VolumeType) *string { return v.Name }).(pulumi.StringPtrOutput)
+func (o VolumeOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Volume) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
 // Set on create when an authorized host preference was evaluated.
-func (o VolumeTypeOutput) PreferredHostFeaturesMatched() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v VolumeType) *bool { return v.PreferredHostFeaturesMatched }).(pulumi.BoolPtrOutput)
+func (o VolumeOutput) PreferredHostFeaturesMatched() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v Volume) *bool { return v.PreferredHostFeaturesMatched }).(pulumi.BoolPtrOutput)
 }
 
 // Code of the region the volume is in.
-func (o VolumeTypeOutput) Region() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v VolumeType) *string { return v.Region }).(pulumi.StringPtrOutput)
+func (o VolumeOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Volume) *string { return v.Region }).(pulumi.StringPtrOutput)
 }
 
 // Host features the volume's host was required to have; see `compute.required_host_features`
 // in the create request.
-func (o VolumeTypeOutput) RequiredHostFeatures() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v VolumeType) []string { return v.RequiredHostFeatures }).(pulumi.StringArrayOutput)
+func (o VolumeOutput) RequiredHostFeatures() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v Volume) []string { return v.RequiredHostFeatures }).(pulumi.StringArrayOutput)
 }
 
 // Size of the volume, in GiB.
-func (o VolumeTypeOutput) SizeGb() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v VolumeType) *int { return v.SizeGb }).(pulumi.IntPtrOutput)
+func (o VolumeOutput) SizeGb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v Volume) *int { return v.SizeGb }).(pulumi.IntPtrOutput)
 }
 
 // Number of days snapshots of the volume are kept.
-func (o VolumeTypeOutput) SnapshotRetention() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v VolumeType) *int { return v.SnapshotRetention }).(pulumi.IntPtrOutput)
+func (o VolumeOutput) SnapshotRetention() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v Volume) *int { return v.SnapshotRetention }).(pulumi.IntPtrOutput)
 }
 
 // State of the volume, such as `creating`, `created`, `extending`, `restoring`,
 // `hydrating`, `scheduling_destroy`, `pending_destroy`, `destroying`, `destroyed`, or
 // `failed`.
-func (o VolumeTypeOutput) State() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v VolumeType) *string { return v.State }).(pulumi.StringPtrOutput)
+func (o VolumeOutput) State() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Volume) *string { return v.State }).(pulumi.StringPtrOutput)
 }
 
 // Kind of volume: `local` for regular volumes, or `cache` for volumes that hold
 // disposable data and support neither snapshots nor restores.
-func (o VolumeTypeOutput) Type() VolumeTypeEnumPtrOutput {
-	return o.ApplyT(func(v VolumeType) *VolumeTypeEnum { return v.Type }).(VolumeTypeEnumPtrOutput)
+func (o VolumeOutput) Type() VolumeTypePtrOutput {
+	return o.ApplyT(func(v Volume) *VolumeType { return v.Type }).(VolumeTypePtrOutput)
 }
 
 // Identifies the host the volume is on. Volumes with different zones are on different
 // hosts.
-func (o VolumeTypeOutput) Zone() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v VolumeType) *string { return v.Zone }).(pulumi.StringPtrOutput)
+func (o VolumeOutput) Zone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Volume) *string { return v.Zone }).(pulumi.StringPtrOutput)
 }
 
-type VolumeTypeArrayOutput struct{ *pulumi.OutputState }
+type VolumeArrayOutput struct{ *pulumi.OutputState }
 
-func (VolumeTypeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]VolumeType)(nil)).Elem()
+func (VolumeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]Volume)(nil)).Elem()
 }
 
-func (o VolumeTypeArrayOutput) ToVolumeTypeArrayOutput() VolumeTypeArrayOutput {
+func (o VolumeArrayOutput) ToVolumeArrayOutput() VolumeArrayOutput {
 	return o
 }
 
-func (o VolumeTypeArrayOutput) ToVolumeTypeArrayOutputWithContext(ctx context.Context) VolumeTypeArrayOutput {
+func (o VolumeArrayOutput) ToVolumeArrayOutputWithContext(ctx context.Context) VolumeArrayOutput {
 	return o
 }
 
-func (o VolumeTypeArrayOutput) Index(i pulumi.IntInput) VolumeTypeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VolumeType {
-		return vs[0].([]VolumeType)[vs[1].(int)]
-	}).(VolumeTypeOutput)
-}
-
-// Query params for the API request.
-type VolumeCreateQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-}
-
-// VolumeCreateQueryParamsInput is an input type that accepts VolumeCreateQueryParamsArgs and VolumeCreateQueryParamsOutput values.
-// You can construct a concrete instance of `VolumeCreateQueryParamsInput` via:
-//
-//	VolumeCreateQueryParamsArgs{...}
-type VolumeCreateQueryParamsInput interface {
-	pulumi.Input
-
-	ToVolumeCreateQueryParamsOutput() VolumeCreateQueryParamsOutput
-	ToVolumeCreateQueryParamsOutputWithContext(context.Context) VolumeCreateQueryParamsOutput
-}
-
-// Query params for the API request.
-type VolumeCreateQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-}
-
-func (VolumeCreateQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumeCreateQueryParams)(nil)).Elem()
-}
-
-func (i VolumeCreateQueryParamsArgs) ToVolumeCreateQueryParamsOutput() VolumeCreateQueryParamsOutput {
-	return i.ToVolumeCreateQueryParamsOutputWithContext(context.Background())
-}
-
-func (i VolumeCreateQueryParamsArgs) ToVolumeCreateQueryParamsOutputWithContext(ctx context.Context) VolumeCreateQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeCreateQueryParamsOutput)
-}
-
-func (i VolumeCreateQueryParamsArgs) ToVolumeCreateQueryParamsPtrOutput() VolumeCreateQueryParamsPtrOutput {
-	return i.ToVolumeCreateQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i VolumeCreateQueryParamsArgs) ToVolumeCreateQueryParamsPtrOutputWithContext(ctx context.Context) VolumeCreateQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeCreateQueryParamsOutput).ToVolumeCreateQueryParamsPtrOutputWithContext(ctx)
-}
-
-// VolumeCreateQueryParamsPtrInput is an input type that accepts VolumeCreateQueryParamsArgs, VolumeCreateQueryParamsPtr and VolumeCreateQueryParamsPtrOutput values.
-// You can construct a concrete instance of `VolumeCreateQueryParamsPtrInput` via:
-//
-//	        VolumeCreateQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type VolumeCreateQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToVolumeCreateQueryParamsPtrOutput() VolumeCreateQueryParamsPtrOutput
-	ToVolumeCreateQueryParamsPtrOutputWithContext(context.Context) VolumeCreateQueryParamsPtrOutput
-}
-
-type volumeCreateQueryParamsPtrType VolumeCreateQueryParamsArgs
-
-func VolumeCreateQueryParamsPtr(v *VolumeCreateQueryParamsArgs) VolumeCreateQueryParamsPtrInput {
-	return (*volumeCreateQueryParamsPtrType)(v)
-}
-
-func (*volumeCreateQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumeCreateQueryParams)(nil)).Elem()
-}
-
-func (i *volumeCreateQueryParamsPtrType) ToVolumeCreateQueryParamsPtrOutput() VolumeCreateQueryParamsPtrOutput {
-	return i.ToVolumeCreateQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *volumeCreateQueryParamsPtrType) ToVolumeCreateQueryParamsPtrOutputWithContext(ctx context.Context) VolumeCreateQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeCreateQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type VolumeCreateQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (VolumeCreateQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumeCreateQueryParams)(nil)).Elem()
-}
-
-func (o VolumeCreateQueryParamsOutput) ToVolumeCreateQueryParamsOutput() VolumeCreateQueryParamsOutput {
-	return o
-}
-
-func (o VolumeCreateQueryParamsOutput) ToVolumeCreateQueryParamsOutputWithContext(ctx context.Context) VolumeCreateQueryParamsOutput {
-	return o
-}
-
-func (o VolumeCreateQueryParamsOutput) ToVolumeCreateQueryParamsPtrOutput() VolumeCreateQueryParamsPtrOutput {
-	return o.ToVolumeCreateQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o VolumeCreateQueryParamsOutput) ToVolumeCreateQueryParamsPtrOutputWithContext(ctx context.Context) VolumeCreateQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeCreateQueryParams) *VolumeCreateQueryParams {
-		return &v
-	}).(VolumeCreateQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o VolumeCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v VolumeCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-type VolumeCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (VolumeCreateQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumeCreateQueryParams)(nil)).Elem()
-}
-
-func (o VolumeCreateQueryParamsPtrOutput) ToVolumeCreateQueryParamsPtrOutput() VolumeCreateQueryParamsPtrOutput {
-	return o
-}
-
-func (o VolumeCreateQueryParamsPtrOutput) ToVolumeCreateQueryParamsPtrOutputWithContext(ctx context.Context) VolumeCreateQueryParamsPtrOutput {
-	return o
-}
-
-func (o VolumeCreateQueryParamsPtrOutput) Elem() VolumeCreateQueryParamsOutput {
-	return o.ApplyT(func(v *VolumeCreateQueryParams) VolumeCreateQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret VolumeCreateQueryParams
-		return ret
-	}).(VolumeCreateQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o VolumeCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *VolumeCreateQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
-}
-
-// Query params for the API request.
-type VolumeDeleteQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-}
-
-// VolumeDeleteQueryParamsInput is an input type that accepts VolumeDeleteQueryParamsArgs and VolumeDeleteQueryParamsOutput values.
-// You can construct a concrete instance of `VolumeDeleteQueryParamsInput` via:
-//
-//	VolumeDeleteQueryParamsArgs{...}
-type VolumeDeleteQueryParamsInput interface {
-	pulumi.Input
-
-	ToVolumeDeleteQueryParamsOutput() VolumeDeleteQueryParamsOutput
-	ToVolumeDeleteQueryParamsOutputWithContext(context.Context) VolumeDeleteQueryParamsOutput
-}
-
-// Query params for the API request.
-type VolumeDeleteQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-}
-
-func (VolumeDeleteQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumeDeleteQueryParams)(nil)).Elem()
-}
-
-func (i VolumeDeleteQueryParamsArgs) ToVolumeDeleteQueryParamsOutput() VolumeDeleteQueryParamsOutput {
-	return i.ToVolumeDeleteQueryParamsOutputWithContext(context.Background())
-}
-
-func (i VolumeDeleteQueryParamsArgs) ToVolumeDeleteQueryParamsOutputWithContext(ctx context.Context) VolumeDeleteQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeDeleteQueryParamsOutput)
-}
-
-func (i VolumeDeleteQueryParamsArgs) ToVolumeDeleteQueryParamsPtrOutput() VolumeDeleteQueryParamsPtrOutput {
-	return i.ToVolumeDeleteQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i VolumeDeleteQueryParamsArgs) ToVolumeDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VolumeDeleteQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeDeleteQueryParamsOutput).ToVolumeDeleteQueryParamsPtrOutputWithContext(ctx)
-}
-
-// VolumeDeleteQueryParamsPtrInput is an input type that accepts VolumeDeleteQueryParamsArgs, VolumeDeleteQueryParamsPtr and VolumeDeleteQueryParamsPtrOutput values.
-// You can construct a concrete instance of `VolumeDeleteQueryParamsPtrInput` via:
-//
-//	        VolumeDeleteQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type VolumeDeleteQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToVolumeDeleteQueryParamsPtrOutput() VolumeDeleteQueryParamsPtrOutput
-	ToVolumeDeleteQueryParamsPtrOutputWithContext(context.Context) VolumeDeleteQueryParamsPtrOutput
-}
-
-type volumeDeleteQueryParamsPtrType VolumeDeleteQueryParamsArgs
-
-func VolumeDeleteQueryParamsPtr(v *VolumeDeleteQueryParamsArgs) VolumeDeleteQueryParamsPtrInput {
-	return (*volumeDeleteQueryParamsPtrType)(v)
-}
-
-func (*volumeDeleteQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumeDeleteQueryParams)(nil)).Elem()
-}
-
-func (i *volumeDeleteQueryParamsPtrType) ToVolumeDeleteQueryParamsPtrOutput() VolumeDeleteQueryParamsPtrOutput {
-	return i.ToVolumeDeleteQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *volumeDeleteQueryParamsPtrType) ToVolumeDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VolumeDeleteQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeDeleteQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type VolumeDeleteQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (VolumeDeleteQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumeDeleteQueryParams)(nil)).Elem()
-}
-
-func (o VolumeDeleteQueryParamsOutput) ToVolumeDeleteQueryParamsOutput() VolumeDeleteQueryParamsOutput {
-	return o
-}
-
-func (o VolumeDeleteQueryParamsOutput) ToVolumeDeleteQueryParamsOutputWithContext(ctx context.Context) VolumeDeleteQueryParamsOutput {
-	return o
-}
-
-func (o VolumeDeleteQueryParamsOutput) ToVolumeDeleteQueryParamsPtrOutput() VolumeDeleteQueryParamsPtrOutput {
-	return o.ToVolumeDeleteQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o VolumeDeleteQueryParamsOutput) ToVolumeDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VolumeDeleteQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeDeleteQueryParams) *VolumeDeleteQueryParams {
-		return &v
-	}).(VolumeDeleteQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o VolumeDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v VolumeDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-type VolumeDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (VolumeDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumeDeleteQueryParams)(nil)).Elem()
-}
-
-func (o VolumeDeleteQueryParamsPtrOutput) ToVolumeDeleteQueryParamsPtrOutput() VolumeDeleteQueryParamsPtrOutput {
-	return o
-}
-
-func (o VolumeDeleteQueryParamsPtrOutput) ToVolumeDeleteQueryParamsPtrOutputWithContext(ctx context.Context) VolumeDeleteQueryParamsPtrOutput {
-	return o
-}
-
-func (o VolumeDeleteQueryParamsPtrOutput) Elem() VolumeDeleteQueryParamsOutput {
-	return o.ApplyT(func(v *VolumeDeleteQueryParams) VolumeDeleteQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret VolumeDeleteQueryParams
-		return ret
-	}).(VolumeDeleteQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o VolumeDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *VolumeDeleteQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
-}
-
-// Query params for the API request.
-type VolumePutQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-}
-
-// VolumePutQueryParamsInput is an input type that accepts VolumePutQueryParamsArgs and VolumePutQueryParamsOutput values.
-// You can construct a concrete instance of `VolumePutQueryParamsInput` via:
-//
-//	VolumePutQueryParamsArgs{...}
-type VolumePutQueryParamsInput interface {
-	pulumi.Input
-
-	ToVolumePutQueryParamsOutput() VolumePutQueryParamsOutput
-	ToVolumePutQueryParamsOutputWithContext(context.Context) VolumePutQueryParamsOutput
-}
-
-// Query params for the API request.
-type VolumePutQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-}
-
-func (VolumePutQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumePutQueryParams)(nil)).Elem()
-}
-
-func (i VolumePutQueryParamsArgs) ToVolumePutQueryParamsOutput() VolumePutQueryParamsOutput {
-	return i.ToVolumePutQueryParamsOutputWithContext(context.Background())
-}
-
-func (i VolumePutQueryParamsArgs) ToVolumePutQueryParamsOutputWithContext(ctx context.Context) VolumePutQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumePutQueryParamsOutput)
-}
-
-func (i VolumePutQueryParamsArgs) ToVolumePutQueryParamsPtrOutput() VolumePutQueryParamsPtrOutput {
-	return i.ToVolumePutQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i VolumePutQueryParamsArgs) ToVolumePutQueryParamsPtrOutputWithContext(ctx context.Context) VolumePutQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumePutQueryParamsOutput).ToVolumePutQueryParamsPtrOutputWithContext(ctx)
-}
-
-// VolumePutQueryParamsPtrInput is an input type that accepts VolumePutQueryParamsArgs, VolumePutQueryParamsPtr and VolumePutQueryParamsPtrOutput values.
-// You can construct a concrete instance of `VolumePutQueryParamsPtrInput` via:
-//
-//	        VolumePutQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type VolumePutQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToVolumePutQueryParamsPtrOutput() VolumePutQueryParamsPtrOutput
-	ToVolumePutQueryParamsPtrOutputWithContext(context.Context) VolumePutQueryParamsPtrOutput
-}
-
-type volumePutQueryParamsPtrType VolumePutQueryParamsArgs
-
-func VolumePutQueryParamsPtr(v *VolumePutQueryParamsArgs) VolumePutQueryParamsPtrInput {
-	return (*volumePutQueryParamsPtrType)(v)
-}
-
-func (*volumePutQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumePutQueryParams)(nil)).Elem()
-}
-
-func (i *volumePutQueryParamsPtrType) ToVolumePutQueryParamsPtrOutput() VolumePutQueryParamsPtrOutput {
-	return i.ToVolumePutQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *volumePutQueryParamsPtrType) ToVolumePutQueryParamsPtrOutputWithContext(ctx context.Context) VolumePutQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumePutQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type VolumePutQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (VolumePutQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumePutQueryParams)(nil)).Elem()
-}
-
-func (o VolumePutQueryParamsOutput) ToVolumePutQueryParamsOutput() VolumePutQueryParamsOutput {
-	return o
-}
-
-func (o VolumePutQueryParamsOutput) ToVolumePutQueryParamsOutputWithContext(ctx context.Context) VolumePutQueryParamsOutput {
-	return o
-}
-
-func (o VolumePutQueryParamsOutput) ToVolumePutQueryParamsPtrOutput() VolumePutQueryParamsPtrOutput {
-	return o.ToVolumePutQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o VolumePutQueryParamsOutput) ToVolumePutQueryParamsPtrOutputWithContext(ctx context.Context) VolumePutQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumePutQueryParams) *VolumePutQueryParams {
-		return &v
-	}).(VolumePutQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o VolumePutQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v VolumePutQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-type VolumePutQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (VolumePutQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumePutQueryParams)(nil)).Elem()
-}
-
-func (o VolumePutQueryParamsPtrOutput) ToVolumePutQueryParamsPtrOutput() VolumePutQueryParamsPtrOutput {
-	return o
-}
-
-func (o VolumePutQueryParamsPtrOutput) ToVolumePutQueryParamsPtrOutputWithContext(ctx context.Context) VolumePutQueryParamsPtrOutput {
-	return o
-}
-
-func (o VolumePutQueryParamsPtrOutput) Elem() VolumePutQueryParamsOutput {
-	return o.ApplyT(func(v *VolumePutQueryParams) VolumePutQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret VolumePutQueryParams
-		return ret
-	}).(VolumePutQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o VolumePutQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *VolumePutQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
-}
-
-// Query params for each of the operations of the resource.
-type VolumeQueryParams struct {
-	// Query params for the create operation.
-	Create *VolumeCreateQueryParams `pulumi:"create"`
-	// Query params for the delete operation.
-	Delete *VolumeDeleteQueryParams `pulumi:"delete"`
-	// Query params for the put operation.
-	Put *VolumePutQueryParams `pulumi:"put"`
-	// Query params for the read operation.
-	Read *VolumeReadQueryParams `pulumi:"read"`
-}
-
-// VolumeQueryParamsInput is an input type that accepts VolumeQueryParamsArgs and VolumeQueryParamsOutput values.
-// You can construct a concrete instance of `VolumeQueryParamsInput` via:
-//
-//	VolumeQueryParamsArgs{...}
-type VolumeQueryParamsInput interface {
-	pulumi.Input
-
-	ToVolumeQueryParamsOutput() VolumeQueryParamsOutput
-	ToVolumeQueryParamsOutputWithContext(context.Context) VolumeQueryParamsOutput
-}
-
-// Query params for each of the operations of the resource.
-type VolumeQueryParamsArgs struct {
-	// Query params for the create operation.
-	Create VolumeCreateQueryParamsPtrInput `pulumi:"create"`
-	// Query params for the delete operation.
-	Delete VolumeDeleteQueryParamsPtrInput `pulumi:"delete"`
-	// Query params for the put operation.
-	Put VolumePutQueryParamsPtrInput `pulumi:"put"`
-	// Query params for the read operation.
-	Read VolumeReadQueryParamsPtrInput `pulumi:"read"`
-}
-
-func (VolumeQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumeQueryParams)(nil)).Elem()
-}
-
-func (i VolumeQueryParamsArgs) ToVolumeQueryParamsOutput() VolumeQueryParamsOutput {
-	return i.ToVolumeQueryParamsOutputWithContext(context.Background())
-}
-
-func (i VolumeQueryParamsArgs) ToVolumeQueryParamsOutputWithContext(ctx context.Context) VolumeQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeQueryParamsOutput)
-}
-
-func (i VolumeQueryParamsArgs) ToVolumeQueryParamsPtrOutput() VolumeQueryParamsPtrOutput {
-	return i.ToVolumeQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i VolumeQueryParamsArgs) ToVolumeQueryParamsPtrOutputWithContext(ctx context.Context) VolumeQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeQueryParamsOutput).ToVolumeQueryParamsPtrOutputWithContext(ctx)
-}
-
-// VolumeQueryParamsPtrInput is an input type that accepts VolumeQueryParamsArgs, VolumeQueryParamsPtr and VolumeQueryParamsPtrOutput values.
-// You can construct a concrete instance of `VolumeQueryParamsPtrInput` via:
-//
-//	        VolumeQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type VolumeQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToVolumeQueryParamsPtrOutput() VolumeQueryParamsPtrOutput
-	ToVolumeQueryParamsPtrOutputWithContext(context.Context) VolumeQueryParamsPtrOutput
-}
-
-type volumeQueryParamsPtrType VolumeQueryParamsArgs
-
-func VolumeQueryParamsPtr(v *VolumeQueryParamsArgs) VolumeQueryParamsPtrInput {
-	return (*volumeQueryParamsPtrType)(v)
-}
-
-func (*volumeQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumeQueryParams)(nil)).Elem()
-}
-
-func (i *volumeQueryParamsPtrType) ToVolumeQueryParamsPtrOutput() VolumeQueryParamsPtrOutput {
-	return i.ToVolumeQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *volumeQueryParamsPtrType) ToVolumeQueryParamsPtrOutputWithContext(ctx context.Context) VolumeQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeQueryParamsPtrOutput)
-}
-
-// Query params for each of the operations of the resource.
-type VolumeQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (VolumeQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumeQueryParams)(nil)).Elem()
-}
-
-func (o VolumeQueryParamsOutput) ToVolumeQueryParamsOutput() VolumeQueryParamsOutput {
-	return o
-}
-
-func (o VolumeQueryParamsOutput) ToVolumeQueryParamsOutputWithContext(ctx context.Context) VolumeQueryParamsOutput {
-	return o
-}
-
-func (o VolumeQueryParamsOutput) ToVolumeQueryParamsPtrOutput() VolumeQueryParamsPtrOutput {
-	return o.ToVolumeQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o VolumeQueryParamsOutput) ToVolumeQueryParamsPtrOutputWithContext(ctx context.Context) VolumeQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeQueryParams) *VolumeQueryParams {
-		return &v
-	}).(VolumeQueryParamsPtrOutput)
-}
-
-// Query params for the create operation.
-func (o VolumeQueryParamsOutput) Create() VolumeCreateQueryParamsPtrOutput {
-	return o.ApplyT(func(v VolumeQueryParams) *VolumeCreateQueryParams { return v.Create }).(VolumeCreateQueryParamsPtrOutput)
-}
-
-// Query params for the delete operation.
-func (o VolumeQueryParamsOutput) Delete() VolumeDeleteQueryParamsPtrOutput {
-	return o.ApplyT(func(v VolumeQueryParams) *VolumeDeleteQueryParams { return v.Delete }).(VolumeDeleteQueryParamsPtrOutput)
-}
-
-// Query params for the put operation.
-func (o VolumeQueryParamsOutput) Put() VolumePutQueryParamsPtrOutput {
-	return o.ApplyT(func(v VolumeQueryParams) *VolumePutQueryParams { return v.Put }).(VolumePutQueryParamsPtrOutput)
-}
-
-// Query params for the read operation.
-func (o VolumeQueryParamsOutput) Read() VolumeReadQueryParamsPtrOutput {
-	return o.ApplyT(func(v VolumeQueryParams) *VolumeReadQueryParams { return v.Read }).(VolumeReadQueryParamsPtrOutput)
-}
-
-type VolumeQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (VolumeQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumeQueryParams)(nil)).Elem()
-}
-
-func (o VolumeQueryParamsPtrOutput) ToVolumeQueryParamsPtrOutput() VolumeQueryParamsPtrOutput {
-	return o
-}
-
-func (o VolumeQueryParamsPtrOutput) ToVolumeQueryParamsPtrOutputWithContext(ctx context.Context) VolumeQueryParamsPtrOutput {
-	return o
-}
-
-func (o VolumeQueryParamsPtrOutput) Elem() VolumeQueryParamsOutput {
-	return o.ApplyT(func(v *VolumeQueryParams) VolumeQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret VolumeQueryParams
-		return ret
-	}).(VolumeQueryParamsOutput)
-}
-
-// Query params for the create operation.
-func (o VolumeQueryParamsPtrOutput) Create() VolumeCreateQueryParamsPtrOutput {
-	return o.ApplyT(func(v *VolumeQueryParams) *VolumeCreateQueryParams {
-		if v == nil {
-			return nil
-		}
-		return v.Create
-	}).(VolumeCreateQueryParamsPtrOutput)
-}
-
-// Query params for the delete operation.
-func (o VolumeQueryParamsPtrOutput) Delete() VolumeDeleteQueryParamsPtrOutput {
-	return o.ApplyT(func(v *VolumeQueryParams) *VolumeDeleteQueryParams {
-		if v == nil {
-			return nil
-		}
-		return v.Delete
-	}).(VolumeDeleteQueryParamsPtrOutput)
-}
-
-// Query params for the put operation.
-func (o VolumeQueryParamsPtrOutput) Put() VolumePutQueryParamsPtrOutput {
-	return o.ApplyT(func(v *VolumeQueryParams) *VolumePutQueryParams {
-		if v == nil {
-			return nil
-		}
-		return v.Put
-	}).(VolumePutQueryParamsPtrOutput)
-}
-
-// Query params for the read operation.
-func (o VolumeQueryParamsPtrOutput) Read() VolumeReadQueryParamsPtrOutput {
-	return o.ApplyT(func(v *VolumeQueryParams) *VolumeReadQueryParams {
-		if v == nil {
-			return nil
-		}
-		return v.Read
-	}).(VolumeReadQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type VolumeReadQueryParams struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams map[string]string `pulumi:"additionalParams"`
-}
-
-// VolumeReadQueryParamsInput is an input type that accepts VolumeReadQueryParamsArgs and VolumeReadQueryParamsOutput values.
-// You can construct a concrete instance of `VolumeReadQueryParamsInput` via:
-//
-//	VolumeReadQueryParamsArgs{...}
-type VolumeReadQueryParamsInput interface {
-	pulumi.Input
-
-	ToVolumeReadQueryParamsOutput() VolumeReadQueryParamsOutput
-	ToVolumeReadQueryParamsOutputWithContext(context.Context) VolumeReadQueryParamsOutput
-}
-
-// Query params for the API request.
-type VolumeReadQueryParamsArgs struct {
-	// Additional query params to send with the request that are not defined in the API spec.
-	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
-}
-
-func (VolumeReadQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumeReadQueryParams)(nil)).Elem()
-}
-
-func (i VolumeReadQueryParamsArgs) ToVolumeReadQueryParamsOutput() VolumeReadQueryParamsOutput {
-	return i.ToVolumeReadQueryParamsOutputWithContext(context.Background())
-}
-
-func (i VolumeReadQueryParamsArgs) ToVolumeReadQueryParamsOutputWithContext(ctx context.Context) VolumeReadQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeReadQueryParamsOutput)
-}
-
-func (i VolumeReadQueryParamsArgs) ToVolumeReadQueryParamsPtrOutput() VolumeReadQueryParamsPtrOutput {
-	return i.ToVolumeReadQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i VolumeReadQueryParamsArgs) ToVolumeReadQueryParamsPtrOutputWithContext(ctx context.Context) VolumeReadQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeReadQueryParamsOutput).ToVolumeReadQueryParamsPtrOutputWithContext(ctx)
-}
-
-// VolumeReadQueryParamsPtrInput is an input type that accepts VolumeReadQueryParamsArgs, VolumeReadQueryParamsPtr and VolumeReadQueryParamsPtrOutput values.
-// You can construct a concrete instance of `VolumeReadQueryParamsPtrInput` via:
-//
-//	        VolumeReadQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type VolumeReadQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToVolumeReadQueryParamsPtrOutput() VolumeReadQueryParamsPtrOutput
-	ToVolumeReadQueryParamsPtrOutputWithContext(context.Context) VolumeReadQueryParamsPtrOutput
-}
-
-type volumeReadQueryParamsPtrType VolumeReadQueryParamsArgs
-
-func VolumeReadQueryParamsPtr(v *VolumeReadQueryParamsArgs) VolumeReadQueryParamsPtrInput {
-	return (*volumeReadQueryParamsPtrType)(v)
-}
-
-func (*volumeReadQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumeReadQueryParams)(nil)).Elem()
-}
-
-func (i *volumeReadQueryParamsPtrType) ToVolumeReadQueryParamsPtrOutput() VolumeReadQueryParamsPtrOutput {
-	return i.ToVolumeReadQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *volumeReadQueryParamsPtrType) ToVolumeReadQueryParamsPtrOutputWithContext(ctx context.Context) VolumeReadQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VolumeReadQueryParamsPtrOutput)
-}
-
-// Query params for the API request.
-type VolumeReadQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (VolumeReadQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumeReadQueryParams)(nil)).Elem()
-}
-
-func (o VolumeReadQueryParamsOutput) ToVolumeReadQueryParamsOutput() VolumeReadQueryParamsOutput {
-	return o
-}
-
-func (o VolumeReadQueryParamsOutput) ToVolumeReadQueryParamsOutputWithContext(ctx context.Context) VolumeReadQueryParamsOutput {
-	return o
-}
-
-func (o VolumeReadQueryParamsOutput) ToVolumeReadQueryParamsPtrOutput() VolumeReadQueryParamsPtrOutput {
-	return o.ToVolumeReadQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o VolumeReadQueryParamsOutput) ToVolumeReadQueryParamsPtrOutputWithContext(ctx context.Context) VolumeReadQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeReadQueryParams) *VolumeReadQueryParams {
-		return &v
-	}).(VolumeReadQueryParamsPtrOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o VolumeReadQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v VolumeReadQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
-}
-
-type VolumeReadQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (VolumeReadQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumeReadQueryParams)(nil)).Elem()
-}
-
-func (o VolumeReadQueryParamsPtrOutput) ToVolumeReadQueryParamsPtrOutput() VolumeReadQueryParamsPtrOutput {
-	return o
-}
-
-func (o VolumeReadQueryParamsPtrOutput) ToVolumeReadQueryParamsPtrOutputWithContext(ctx context.Context) VolumeReadQueryParamsPtrOutput {
-	return o
-}
-
-func (o VolumeReadQueryParamsPtrOutput) Elem() VolumeReadQueryParamsOutput {
-	return o.ApplyT(func(v *VolumeReadQueryParams) VolumeReadQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret VolumeReadQueryParams
-		return ret
-	}).(VolumeReadQueryParamsOutput)
-}
-
-// Additional query params to send with the request that are not defined in the API spec.
-func (o VolumeReadQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *VolumeReadQueryParams) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.AdditionalParams
-	}).(pulumi.StringMapOutput)
+func (o VolumeArrayOutput) Index(i pulumi.IntInput) VolumeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) Volume {
+		return vs[0].([]Volume)[vs[1].(int)]
+	}).(VolumeOutput)
 }
 
 type VolumeSnapshotType struct {
@@ -28547,6 +27855,146 @@ func (o VolumeSnapshotQueryParamsPtrOutput) Create() VolumeSnapshotCreateQueryPa
 		}
 		return v.Create
 	}).(VolumeSnapshotCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VolumesCreateQueryParams struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams map[string]string `pulumi:"additionalParams"`
+}
+
+// VolumesCreateQueryParamsInput is an input type that accepts VolumesCreateQueryParamsArgs and VolumesCreateQueryParamsOutput values.
+// You can construct a concrete instance of `VolumesCreateQueryParamsInput` via:
+//
+//	VolumesCreateQueryParamsArgs{...}
+type VolumesCreateQueryParamsInput interface {
+	pulumi.Input
+
+	ToVolumesCreateQueryParamsOutput() VolumesCreateQueryParamsOutput
+	ToVolumesCreateQueryParamsOutputWithContext(context.Context) VolumesCreateQueryParamsOutput
+}
+
+// Query params for the API request.
+type VolumesCreateQueryParamsArgs struct {
+	// Additional query params to send with the request that are not defined in the API spec.
+	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
+}
+
+func (VolumesCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumesCreateQueryParams)(nil)).Elem()
+}
+
+func (i VolumesCreateQueryParamsArgs) ToVolumesCreateQueryParamsOutput() VolumesCreateQueryParamsOutput {
+	return i.ToVolumesCreateQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VolumesCreateQueryParamsArgs) ToVolumesCreateQueryParamsOutputWithContext(ctx context.Context) VolumesCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumesCreateQueryParamsOutput)
+}
+
+func (i VolumesCreateQueryParamsArgs) ToVolumesCreateQueryParamsPtrOutput() VolumesCreateQueryParamsPtrOutput {
+	return i.ToVolumesCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VolumesCreateQueryParamsArgs) ToVolumesCreateQueryParamsPtrOutputWithContext(ctx context.Context) VolumesCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumesCreateQueryParamsOutput).ToVolumesCreateQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VolumesCreateQueryParamsPtrInput is an input type that accepts VolumesCreateQueryParamsArgs, VolumesCreateQueryParamsPtr and VolumesCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VolumesCreateQueryParamsPtrInput` via:
+//
+//	        VolumesCreateQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VolumesCreateQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVolumesCreateQueryParamsPtrOutput() VolumesCreateQueryParamsPtrOutput
+	ToVolumesCreateQueryParamsPtrOutputWithContext(context.Context) VolumesCreateQueryParamsPtrOutput
+}
+
+type volumesCreateQueryParamsPtrType VolumesCreateQueryParamsArgs
+
+func VolumesCreateQueryParamsPtr(v *VolumesCreateQueryParamsArgs) VolumesCreateQueryParamsPtrInput {
+	return (*volumesCreateQueryParamsPtrType)(v)
+}
+
+func (*volumesCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumesCreateQueryParams)(nil)).Elem()
+}
+
+func (i *volumesCreateQueryParamsPtrType) ToVolumesCreateQueryParamsPtrOutput() VolumesCreateQueryParamsPtrOutput {
+	return i.ToVolumesCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *volumesCreateQueryParamsPtrType) ToVolumesCreateQueryParamsPtrOutputWithContext(ctx context.Context) VolumesCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumesCreateQueryParamsPtrOutput)
+}
+
+// Query params for the API request.
+type VolumesCreateQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VolumesCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumesCreateQueryParams)(nil)).Elem()
+}
+
+func (o VolumesCreateQueryParamsOutput) ToVolumesCreateQueryParamsOutput() VolumesCreateQueryParamsOutput {
+	return o
+}
+
+func (o VolumesCreateQueryParamsOutput) ToVolumesCreateQueryParamsOutputWithContext(ctx context.Context) VolumesCreateQueryParamsOutput {
+	return o
+}
+
+func (o VolumesCreateQueryParamsOutput) ToVolumesCreateQueryParamsPtrOutput() VolumesCreateQueryParamsPtrOutput {
+	return o.ToVolumesCreateQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VolumesCreateQueryParamsOutput) ToVolumesCreateQueryParamsPtrOutputWithContext(ctx context.Context) VolumesCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumesCreateQueryParams) *VolumesCreateQueryParams {
+		return &v
+	}).(VolumesCreateQueryParamsPtrOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VolumesCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v VolumesCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+}
+
+type VolumesCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VolumesCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumesCreateQueryParams)(nil)).Elem()
+}
+
+func (o VolumesCreateQueryParamsPtrOutput) ToVolumesCreateQueryParamsPtrOutput() VolumesCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VolumesCreateQueryParamsPtrOutput) ToVolumesCreateQueryParamsPtrOutputWithContext(ctx context.Context) VolumesCreateQueryParamsPtrOutput {
+	return o
+}
+
+func (o VolumesCreateQueryParamsPtrOutput) Elem() VolumesCreateQueryParamsOutput {
+	return o.ApplyT(func(v *VolumesCreateQueryParams) VolumesCreateQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VolumesCreateQueryParams
+		return ret
+	}).(VolumesCreateQueryParamsOutput)
+}
+
+// Additional query params to send with the request that are not defined in the API spec.
+func (o VolumesCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *VolumesCreateQueryParams) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.AdditionalParams
+	}).(pulumi.StringMapOutput)
 }
 
 // Query params for the API request.
@@ -29050,7 +28498,7 @@ type VolumesExtendVolume struct {
 	State *string `pulumi:"state"`
 	// Kind of volume: `local` for regular volumes, or `cache` for volumes that hold
 	// disposable data and support neither snapshots nor restores.
-	Type *VolumeTypeEnum `pulumi:"type"`
+	Type *VolumeType `pulumi:"type"`
 	// Identifies the host the volume is on. Volumes with different zones are on different
 	// hosts.
 	Zone *string `pulumi:"zone"`
@@ -29197,8 +28645,8 @@ func (o VolumesExtendVolumeOutput) State() pulumi.StringPtrOutput {
 
 // Kind of volume: `local` for regular volumes, or `cache` for volumes that hold
 // disposable data and support neither snapshots nor restores.
-func (o VolumesExtendVolumeOutput) Type() VolumeTypeEnumPtrOutput {
-	return o.ApplyT(func(v VolumesExtendVolume) *VolumeTypeEnum { return v.Type }).(VolumeTypeEnumPtrOutput)
+func (o VolumesExtendVolumeOutput) Type() VolumeTypePtrOutput {
+	return o.ApplyT(func(v VolumesExtendVolume) *VolumeType { return v.Type }).(VolumeTypePtrOutput)
 }
 
 // Identifies the host the volume is on. Volumes with different zones are on different
@@ -29467,13 +28915,13 @@ func (o VolumesExtendVolumePtrOutput) State() pulumi.StringPtrOutput {
 
 // Kind of volume: `local` for regular volumes, or `cache` for volumes that hold
 // disposable data and support neither snapshots nor restores.
-func (o VolumesExtendVolumePtrOutput) Type() VolumeTypeEnumPtrOutput {
-	return o.ApplyT(func(v *VolumesExtendVolume) *VolumeTypeEnum {
+func (o VolumesExtendVolumePtrOutput) Type() VolumeTypePtrOutput {
+	return o.ApplyT(func(v *VolumesExtendVolume) *VolumeType {
 		if v == nil {
 			return nil
 		}
 		return v.Type
-	}).(VolumeTypeEnumPtrOutput)
+	}).(VolumeTypePtrOutput)
 }
 
 // Identifies the host the volume is on. Volumes with different zones are on different
@@ -29485,6 +28933,146 @@ func (o VolumesExtendVolumePtrOutput) Zone() pulumi.StringPtrOutput {
 		}
 		return v.Zone
 	}).(pulumi.StringPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type VolumesQueryParams struct {
+	// Query params for the create operation.
+	Create *VolumesCreateQueryParams `pulumi:"create"`
+}
+
+// VolumesQueryParamsInput is an input type that accepts VolumesQueryParamsArgs and VolumesQueryParamsOutput values.
+// You can construct a concrete instance of `VolumesQueryParamsInput` via:
+//
+//	VolumesQueryParamsArgs{...}
+type VolumesQueryParamsInput interface {
+	pulumi.Input
+
+	ToVolumesQueryParamsOutput() VolumesQueryParamsOutput
+	ToVolumesQueryParamsOutputWithContext(context.Context) VolumesQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type VolumesQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create VolumesCreateQueryParamsPtrInput `pulumi:"create"`
+}
+
+func (VolumesQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumesQueryParams)(nil)).Elem()
+}
+
+func (i VolumesQueryParamsArgs) ToVolumesQueryParamsOutput() VolumesQueryParamsOutput {
+	return i.ToVolumesQueryParamsOutputWithContext(context.Background())
+}
+
+func (i VolumesQueryParamsArgs) ToVolumesQueryParamsOutputWithContext(ctx context.Context) VolumesQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumesQueryParamsOutput)
+}
+
+func (i VolumesQueryParamsArgs) ToVolumesQueryParamsPtrOutput() VolumesQueryParamsPtrOutput {
+	return i.ToVolumesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i VolumesQueryParamsArgs) ToVolumesQueryParamsPtrOutputWithContext(ctx context.Context) VolumesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumesQueryParamsOutput).ToVolumesQueryParamsPtrOutputWithContext(ctx)
+}
+
+// VolumesQueryParamsPtrInput is an input type that accepts VolumesQueryParamsArgs, VolumesQueryParamsPtr and VolumesQueryParamsPtrOutput values.
+// You can construct a concrete instance of `VolumesQueryParamsPtrInput` via:
+//
+//	        VolumesQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VolumesQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToVolumesQueryParamsPtrOutput() VolumesQueryParamsPtrOutput
+	ToVolumesQueryParamsPtrOutputWithContext(context.Context) VolumesQueryParamsPtrOutput
+}
+
+type volumesQueryParamsPtrType VolumesQueryParamsArgs
+
+func VolumesQueryParamsPtr(v *VolumesQueryParamsArgs) VolumesQueryParamsPtrInput {
+	return (*volumesQueryParamsPtrType)(v)
+}
+
+func (*volumesQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumesQueryParams)(nil)).Elem()
+}
+
+func (i *volumesQueryParamsPtrType) ToVolumesQueryParamsPtrOutput() VolumesQueryParamsPtrOutput {
+	return i.ToVolumesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *volumesQueryParamsPtrType) ToVolumesQueryParamsPtrOutputWithContext(ctx context.Context) VolumesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumesQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type VolumesQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (VolumesQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumesQueryParams)(nil)).Elem()
+}
+
+func (o VolumesQueryParamsOutput) ToVolumesQueryParamsOutput() VolumesQueryParamsOutput {
+	return o
+}
+
+func (o VolumesQueryParamsOutput) ToVolumesQueryParamsOutputWithContext(ctx context.Context) VolumesQueryParamsOutput {
+	return o
+}
+
+func (o VolumesQueryParamsOutput) ToVolumesQueryParamsPtrOutput() VolumesQueryParamsPtrOutput {
+	return o.ToVolumesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o VolumesQueryParamsOutput) ToVolumesQueryParamsPtrOutputWithContext(ctx context.Context) VolumesQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumesQueryParams) *VolumesQueryParams {
+		return &v
+	}).(VolumesQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o VolumesQueryParamsOutput) Create() VolumesCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v VolumesQueryParams) *VolumesCreateQueryParams { return v.Create }).(VolumesCreateQueryParamsPtrOutput)
+}
+
+type VolumesQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (VolumesQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumesQueryParams)(nil)).Elem()
+}
+
+func (o VolumesQueryParamsPtrOutput) ToVolumesQueryParamsPtrOutput() VolumesQueryParamsPtrOutput {
+	return o
+}
+
+func (o VolumesQueryParamsPtrOutput) ToVolumesQueryParamsPtrOutputWithContext(ctx context.Context) VolumesQueryParamsPtrOutput {
+	return o
+}
+
+func (o VolumesQueryParamsPtrOutput) Elem() VolumesQueryParamsOutput {
+	return o.ApplyT(func(v *VolumesQueryParams) VolumesQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret VolumesQueryParams
+		return ret
+	}).(VolumesQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o VolumesQueryParamsPtrOutput) Create() VolumesCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *VolumesQueryParams) *VolumesCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(VolumesCreateQueryParamsPtrOutput)
 }
 
 type WaitMachineResponse struct {
@@ -29609,12 +29197,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FlyReplayCacheArrayInput)(nil)).Elem(), FlyReplayCacheArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FlyStaticInput)(nil)).Elem(), FlyStaticArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FlyStaticArrayInput)(nil)).Elem(), FlyStaticArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppCertificateQueryParamsInput)(nil)).Elem(), GetAppCertificateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAppCertificateQueryParamsPtrInput)(nil)).Elem(), GetAppCertificateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppCertificatesQueryParamsInput)(nil)).Elem(), GetAppCertificatesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAppCertificatesQueryParamsPtrInput)(nil)).Elem(), GetAppCertificatesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppQueryParamsInput)(nil)).Elem(), GetAppQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAppQueryParamsPtrInput)(nil)).Elem(), GetAppQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetMachineQueryParamsInput)(nil)).Elem(), GetMachineQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetMachineQueryParamsPtrInput)(nil)).Elem(), GetMachineQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesLeaseQueryParamsInput)(nil)).Elem(), GetMachinesLeaseQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesLeaseQueryParamsPtrInput)(nil)).Elem(), GetMachinesLeaseQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesMemoryQueryParamsInput)(nil)).Elem(), GetMachinesMemoryQueryParamsArgs{})
@@ -29623,6 +29209,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesMetadataKeyQueryParamsPtrInput)(nil)).Elem(), GetMachinesMetadataKeyQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesMetadataQueryParamsInput)(nil)).Elem(), GetMachinesMetadataQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesMetadataQueryParamsPtrInput)(nil)).Elem(), GetMachinesMetadataQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesQueryParamsInput)(nil)).Elem(), GetMachinesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesQueryParamsPtrInput)(nil)).Elem(), GetMachinesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesWaitQueryParamsInput)(nil)).Elem(), GetMachinesWaitQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachinesWaitQueryParamsPtrInput)(nil)).Elem(), GetMachinesWaitQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSecretQueryParamsInput)(nil)).Elem(), GetSecretQueryParamsArgs{})
@@ -29654,20 +29242,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ListVolumesQueryParamsPtrInput)(nil)).Elem(), ListVolumesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListVolumesSnapshotsQueryParamsInput)(nil)).Elem(), ListVolumesSnapshotsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ListVolumesSnapshotsQueryParamsPtrInput)(nil)).Elem(), ListVolumesSnapshotsQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MachineCreateQueryParamsInput)(nil)).Elem(), MachineCreateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MachineCreateQueryParamsPtrInput)(nil)).Elem(), MachineCreateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MachineDeleteQueryParamsInput)(nil)).Elem(), MachineDeleteQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MachineDeleteQueryParamsPtrInput)(nil)).Elem(), MachineDeleteQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MachinePutQueryParamsInput)(nil)).Elem(), MachinePutQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MachinePutQueryParamsPtrInput)(nil)).Elem(), MachinePutQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MachineQueryParamsInput)(nil)).Elem(), MachineQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MachineQueryParamsPtrInput)(nil)).Elem(), MachineQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MachineReadQueryParamsInput)(nil)).Elem(), MachineReadQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*MachineReadQueryParamsPtrInput)(nil)).Elem(), MachineReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesCordonCreateQueryParamsInput)(nil)).Elem(), MachinesCordonCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesCordonCreateQueryParamsPtrInput)(nil)).Elem(), MachinesCordonCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesCordonQueryParamsInput)(nil)).Elem(), MachinesCordonQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesCordonQueryParamsPtrInput)(nil)).Elem(), MachinesCordonQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MachinesCreateQueryParamsInput)(nil)).Elem(), MachinesCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MachinesCreateQueryParamsPtrInput)(nil)).Elem(), MachinesCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MachinesDeleteQueryParamsInput)(nil)).Elem(), MachinesDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MachinesDeleteQueryParamsPtrInput)(nil)).Elem(), MachinesDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesExecCreateQueryParamsInput)(nil)).Elem(), MachinesExecCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesExecCreateQueryParamsPtrInput)(nil)).Elem(), MachinesExecCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesExecQueryParamsInput)(nil)).Elem(), MachinesExecQueryParamsArgs{})
@@ -29702,6 +29284,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesMetadataReadQueryParamsPtrInput)(nil)).Elem(), MachinesMetadataReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesMetadataUpdateQueryParamsInput)(nil)).Elem(), MachinesMetadataUpdateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesMetadataUpdateQueryParamsPtrInput)(nil)).Elem(), MachinesMetadataUpdateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MachinesQueryParamsInput)(nil)).Elem(), MachinesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MachinesQueryParamsPtrInput)(nil)).Elem(), MachinesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MachinesReadQueryParamsInput)(nil)).Elem(), MachinesReadQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MachinesReadQueryParamsPtrInput)(nil)).Elem(), MachinesReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesReclaimMemoryCreateQueryParamsInput)(nil)).Elem(), MachinesReclaimMemoryCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesReclaimMemoryCreateQueryParamsPtrInput)(nil)).Elem(), MachinesReclaimMemoryCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachinesReclaimMemoryQueryParamsInput)(nil)).Elem(), MachinesReclaimMemoryQueryParamsArgs{})
@@ -29776,26 +29362,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SecretsQueryParamsPtrInput)(nil)).Elem(), SecretsQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecretsUpdateQueryParamsInput)(nil)).Elem(), SecretsUpdateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecretsUpdateQueryParamsPtrInput)(nil)).Elem(), SecretsUpdateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VolumeCreateQueryParamsInput)(nil)).Elem(), VolumeCreateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VolumeCreateQueryParamsPtrInput)(nil)).Elem(), VolumeCreateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VolumeDeleteQueryParamsInput)(nil)).Elem(), VolumeDeleteQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VolumeDeleteQueryParamsPtrInput)(nil)).Elem(), VolumeDeleteQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VolumePutQueryParamsInput)(nil)).Elem(), VolumePutQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VolumePutQueryParamsPtrInput)(nil)).Elem(), VolumePutQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VolumeQueryParamsInput)(nil)).Elem(), VolumeQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VolumeQueryParamsPtrInput)(nil)).Elem(), VolumeQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VolumeReadQueryParamsInput)(nil)).Elem(), VolumeReadQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VolumeReadQueryParamsPtrInput)(nil)).Elem(), VolumeReadQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumeSnapshotCreateQueryParamsInput)(nil)).Elem(), VolumeSnapshotCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumeSnapshotCreateQueryParamsPtrInput)(nil)).Elem(), VolumeSnapshotCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumeSnapshotQueryParamsInput)(nil)).Elem(), VolumeSnapshotQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumeSnapshotQueryParamsPtrInput)(nil)).Elem(), VolumeSnapshotQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumesCreateQueryParamsInput)(nil)).Elem(), VolumesCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumesCreateQueryParamsPtrInput)(nil)).Elem(), VolumesCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumesExtendCreateQueryParamsInput)(nil)).Elem(), VolumesExtendCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumesExtendCreateQueryParamsPtrInput)(nil)).Elem(), VolumesExtendCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumesExtendPutQueryParamsInput)(nil)).Elem(), VolumesExtendPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumesExtendPutQueryParamsPtrInput)(nil)).Elem(), VolumesExtendPutQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumesExtendQueryParamsInput)(nil)).Elem(), VolumesExtendQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VolumesExtendQueryParamsPtrInput)(nil)).Elem(), VolumesExtendQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumesQueryParamsInput)(nil)).Elem(), VolumesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumesQueryParamsPtrInput)(nil)).Elem(), VolumesQueryParamsArgs{})
 	pulumi.RegisterOutputType(AppTypeOutput{})
 	pulumi.RegisterOutputType(AppTypeArrayOutput{})
 	pulumi.RegisterOutputType(AppCertificatesAcmeCreateQueryParamsOutput{})
@@ -29932,12 +29512,10 @@ func init() {
 	pulumi.RegisterOutputType(FlyReplayCacheArrayOutput{})
 	pulumi.RegisterOutputType(FlyStaticOutput{})
 	pulumi.RegisterOutputType(FlyStaticArrayOutput{})
-	pulumi.RegisterOutputType(GetAppCertificateQueryParamsOutput{})
-	pulumi.RegisterOutputType(GetAppCertificateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetAppCertificatesQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetAppCertificatesQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetAppQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetAppQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(GetMachineQueryParamsOutput{})
-	pulumi.RegisterOutputType(GetMachineQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetMachinesLeaseQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetMachinesLeaseQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetMachinesMemoryQueryParamsOutput{})
@@ -29946,6 +29524,8 @@ func init() {
 	pulumi.RegisterOutputType(GetMachinesMetadataKeyQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetMachinesMetadataQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetMachinesMetadataQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(GetMachinesQueryParamsOutput{})
+	pulumi.RegisterOutputType(GetMachinesQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetMachinesWaitQueryParamsOutput{})
 	pulumi.RegisterOutputType(GetMachinesWaitQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(GetSecretQueryParamsOutput{})
@@ -29991,14 +29571,10 @@ func init() {
 	pulumi.RegisterOutputType(ListVolumesSnapshotsQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ListenSocketOutput{})
 	pulumi.RegisterOutputType(ListenSocketArrayOutput{})
-	pulumi.RegisterOutputType(MachineTypeOutput{})
-	pulumi.RegisterOutputType(MachineTypeArrayOutput{})
+	pulumi.RegisterOutputType(MachineOutput{})
+	pulumi.RegisterOutputType(MachineArrayOutput{})
 	pulumi.RegisterOutputType(MachineConfigOutput{})
 	pulumi.RegisterOutputType(MachineConfigPtrOutput{})
-	pulumi.RegisterOutputType(MachineCreateQueryParamsOutput{})
-	pulumi.RegisterOutputType(MachineCreateQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(MachineDeleteQueryParamsOutput{})
-	pulumi.RegisterOutputType(MachineDeleteQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MachineEventOutput{})
 	pulumi.RegisterOutputType(MachineEventArrayOutput{})
 	pulumi.RegisterOutputType(MachineImageRefOutput{})
@@ -30007,12 +29583,6 @@ func init() {
 	pulumi.RegisterOutputType(MachineIncompleteConfigPtrOutput{})
 	pulumi.RegisterOutputType(MachineLeaseOutput{})
 	pulumi.RegisterOutputType(MachineLeasePtrOutput{})
-	pulumi.RegisterOutputType(MachinePutQueryParamsOutput{})
-	pulumi.RegisterOutputType(MachinePutQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(MachineQueryParamsOutput{})
-	pulumi.RegisterOutputType(MachineQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(MachineReadQueryParamsOutput{})
-	pulumi.RegisterOutputType(MachineReadQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MachineVersionOutput{})
 	pulumi.RegisterOutputType(MachineVersionArrayOutput{})
 	pulumi.RegisterOutputType(MachineVersionUserConfigOutput{})
@@ -30021,12 +29591,20 @@ func init() {
 	pulumi.RegisterOutputType(MachinesCordonCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MachinesCordonQueryParamsOutput{})
 	pulumi.RegisterOutputType(MachinesCordonQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MachinesCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(MachinesCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MachinesDeleteQueryParamsOutput{})
+	pulumi.RegisterOutputType(MachinesDeleteQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MachinesExecCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(MachinesExecCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MachinesExecQueryParamsOutput{})
 	pulumi.RegisterOutputType(MachinesExecQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MachinesFlyMachineServiceConcurrencyOutput{})
 	pulumi.RegisterOutputType(MachinesFlyMachineServiceConcurrencyPtrOutput{})
+	pulumi.RegisterOutputType(MachinesImageRefOutput{})
+	pulumi.RegisterOutputType(MachinesImageRefPtrOutput{})
+	pulumi.RegisterOutputType(MachinesLeaseTypeOutput{})
+	pulumi.RegisterOutputType(MachinesLeaseTypePtrOutput{})
 	pulumi.RegisterOutputType(MachinesLeaseCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(MachinesLeaseCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MachinesLeaseQueryParamsOutput{})
@@ -30055,6 +29633,10 @@ func init() {
 	pulumi.RegisterOutputType(MachinesMetadataReadQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MachinesMetadataUpdateQueryParamsOutput{})
 	pulumi.RegisterOutputType(MachinesMetadataUpdateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MachinesQueryParamsOutput{})
+	pulumi.RegisterOutputType(MachinesQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(MachinesReadQueryParamsOutput{})
+	pulumi.RegisterOutputType(MachinesReadQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MachinesReclaimMemoryCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(MachinesReclaimMemoryCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(MachinesReclaimMemoryQueryParamsOutput{})
@@ -30135,24 +29717,16 @@ func init() {
 	pulumi.RegisterOutputType(SecretsUpdateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(ValidationOutput{})
 	pulumi.RegisterOutputType(ValidationPtrOutput{})
-	pulumi.RegisterOutputType(VolumeTypeOutput{})
-	pulumi.RegisterOutputType(VolumeTypeArrayOutput{})
-	pulumi.RegisterOutputType(VolumeCreateQueryParamsOutput{})
-	pulumi.RegisterOutputType(VolumeCreateQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(VolumeDeleteQueryParamsOutput{})
-	pulumi.RegisterOutputType(VolumeDeleteQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(VolumePutQueryParamsOutput{})
-	pulumi.RegisterOutputType(VolumePutQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(VolumeQueryParamsOutput{})
-	pulumi.RegisterOutputType(VolumeQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(VolumeReadQueryParamsOutput{})
-	pulumi.RegisterOutputType(VolumeReadQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VolumeOutput{})
+	pulumi.RegisterOutputType(VolumeArrayOutput{})
 	pulumi.RegisterOutputType(VolumeSnapshotTypeOutput{})
 	pulumi.RegisterOutputType(VolumeSnapshotTypeArrayOutput{})
 	pulumi.RegisterOutputType(VolumeSnapshotCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(VolumeSnapshotCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(VolumeSnapshotQueryParamsOutput{})
 	pulumi.RegisterOutputType(VolumeSnapshotQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(VolumesCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(VolumesCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(VolumesExtendCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(VolumesExtendCreateQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(VolumesExtendPutQueryParamsOutput{})
@@ -30161,4 +29735,6 @@ func init() {
 	pulumi.RegisterOutputType(VolumesExtendQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(VolumesExtendVolumeOutput{})
 	pulumi.RegisterOutputType(VolumesExtendVolumePtrOutput{})
+	pulumi.RegisterOutputType(VolumesQueryParamsOutput{})
+	pulumi.RegisterOutputType(VolumesQueryParamsPtrOutput{})
 }

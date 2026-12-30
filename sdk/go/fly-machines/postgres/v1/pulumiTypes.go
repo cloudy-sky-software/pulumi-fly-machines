@@ -1088,7 +1088,7 @@ func (o ListPostgresDatabasesQueryParamsPtrOutput) AdditionalParams() pulumi.Str
 }
 
 type ListPostgresDatabasesResponse struct {
-	Data []PostgresDatabaseType `pulumi:"data"`
+	Data []PostgresDatabase `pulumi:"data"`
 }
 
 // Query params for the API request.
@@ -3307,57 +3307,57 @@ func (o PostgresCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapO
 	}).(pulumi.StringMapOutput)
 }
 
-type PostgresDatabaseType struct {
+type PostgresDatabase struct {
 	// Database name.
 	Name *string `pulumi:"name"`
 }
 
-type PostgresDatabaseTypeOutput struct{ *pulumi.OutputState }
+type PostgresDatabaseOutput struct{ *pulumi.OutputState }
 
-func (PostgresDatabaseTypeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresDatabaseType)(nil)).Elem()
+func (PostgresDatabaseOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresDatabase)(nil)).Elem()
 }
 
-func (o PostgresDatabaseTypeOutput) ToPostgresDatabaseTypeOutput() PostgresDatabaseTypeOutput {
+func (o PostgresDatabaseOutput) ToPostgresDatabaseOutput() PostgresDatabaseOutput {
 	return o
 }
 
-func (o PostgresDatabaseTypeOutput) ToPostgresDatabaseTypeOutputWithContext(ctx context.Context) PostgresDatabaseTypeOutput {
+func (o PostgresDatabaseOutput) ToPostgresDatabaseOutputWithContext(ctx context.Context) PostgresDatabaseOutput {
 	return o
 }
 
 // Database name.
-func (o PostgresDatabaseTypeOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PostgresDatabaseType) *string { return v.Name }).(pulumi.StringPtrOutput)
+func (o PostgresDatabaseOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PostgresDatabase) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
-type PostgresDatabaseTypePtrOutput struct{ *pulumi.OutputState }
+type PostgresDatabasePtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresDatabaseTypePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresDatabaseType)(nil)).Elem()
+func (PostgresDatabasePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresDatabase)(nil)).Elem()
 }
 
-func (o PostgresDatabaseTypePtrOutput) ToPostgresDatabaseTypePtrOutput() PostgresDatabaseTypePtrOutput {
+func (o PostgresDatabasePtrOutput) ToPostgresDatabasePtrOutput() PostgresDatabasePtrOutput {
 	return o
 }
 
-func (o PostgresDatabaseTypePtrOutput) ToPostgresDatabaseTypePtrOutputWithContext(ctx context.Context) PostgresDatabaseTypePtrOutput {
+func (o PostgresDatabasePtrOutput) ToPostgresDatabasePtrOutputWithContext(ctx context.Context) PostgresDatabasePtrOutput {
 	return o
 }
 
-func (o PostgresDatabaseTypePtrOutput) Elem() PostgresDatabaseTypeOutput {
-	return o.ApplyT(func(v *PostgresDatabaseType) PostgresDatabaseType {
+func (o PostgresDatabasePtrOutput) Elem() PostgresDatabaseOutput {
+	return o.ApplyT(func(v *PostgresDatabase) PostgresDatabase {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresDatabaseType
+		var ret PostgresDatabase
 		return ret
-	}).(PostgresDatabaseTypeOutput)
+	}).(PostgresDatabaseOutput)
 }
 
 // Database name.
-func (o PostgresDatabaseTypePtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PostgresDatabaseType) *string {
+func (o PostgresDatabasePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PostgresDatabase) *string {
 		if v == nil {
 			return nil
 		}
@@ -3365,159 +3365,159 @@ func (o PostgresDatabaseTypePtrOutput) Name() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-type PostgresDatabaseTypeArrayOutput struct{ *pulumi.OutputState }
+type PostgresDatabaseArrayOutput struct{ *pulumi.OutputState }
 
-func (PostgresDatabaseTypeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PostgresDatabaseType)(nil)).Elem()
+func (PostgresDatabaseArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PostgresDatabase)(nil)).Elem()
 }
 
-func (o PostgresDatabaseTypeArrayOutput) ToPostgresDatabaseTypeArrayOutput() PostgresDatabaseTypeArrayOutput {
+func (o PostgresDatabaseArrayOutput) ToPostgresDatabaseArrayOutput() PostgresDatabaseArrayOutput {
 	return o
 }
 
-func (o PostgresDatabaseTypeArrayOutput) ToPostgresDatabaseTypeArrayOutputWithContext(ctx context.Context) PostgresDatabaseTypeArrayOutput {
+func (o PostgresDatabaseArrayOutput) ToPostgresDatabaseArrayOutputWithContext(ctx context.Context) PostgresDatabaseArrayOutput {
 	return o
 }
 
-func (o PostgresDatabaseTypeArrayOutput) Index(i pulumi.IntInput) PostgresDatabaseTypeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresDatabaseType {
-		return vs[0].([]PostgresDatabaseType)[vs[1].(int)]
-	}).(PostgresDatabaseTypeOutput)
+func (o PostgresDatabaseArrayOutput) Index(i pulumi.IntInput) PostgresDatabaseOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PostgresDatabase {
+		return vs[0].([]PostgresDatabase)[vs[1].(int)]
+	}).(PostgresDatabaseOutput)
 }
 
 // Query params for the API request.
-type PostgresDatabaseCreateQueryParams struct {
+type PostgresDatabasesCreateQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
 }
 
-// PostgresDatabaseCreateQueryParamsInput is an input type that accepts PostgresDatabaseCreateQueryParamsArgs and PostgresDatabaseCreateQueryParamsOutput values.
-// You can construct a concrete instance of `PostgresDatabaseCreateQueryParamsInput` via:
+// PostgresDatabasesCreateQueryParamsInput is an input type that accepts PostgresDatabasesCreateQueryParamsArgs and PostgresDatabasesCreateQueryParamsOutput values.
+// You can construct a concrete instance of `PostgresDatabasesCreateQueryParamsInput` via:
 //
-//	PostgresDatabaseCreateQueryParamsArgs{...}
-type PostgresDatabaseCreateQueryParamsInput interface {
+//	PostgresDatabasesCreateQueryParamsArgs{...}
+type PostgresDatabasesCreateQueryParamsInput interface {
 	pulumi.Input
 
-	ToPostgresDatabaseCreateQueryParamsOutput() PostgresDatabaseCreateQueryParamsOutput
-	ToPostgresDatabaseCreateQueryParamsOutputWithContext(context.Context) PostgresDatabaseCreateQueryParamsOutput
+	ToPostgresDatabasesCreateQueryParamsOutput() PostgresDatabasesCreateQueryParamsOutput
+	ToPostgresDatabasesCreateQueryParamsOutputWithContext(context.Context) PostgresDatabasesCreateQueryParamsOutput
 }
 
 // Query params for the API request.
-type PostgresDatabaseCreateQueryParamsArgs struct {
+type PostgresDatabasesCreateQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
 }
 
-func (PostgresDatabaseCreateQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresDatabaseCreateQueryParams)(nil)).Elem()
+func (PostgresDatabasesCreateQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresDatabasesCreateQueryParams)(nil)).Elem()
 }
 
-func (i PostgresDatabaseCreateQueryParamsArgs) ToPostgresDatabaseCreateQueryParamsOutput() PostgresDatabaseCreateQueryParamsOutput {
-	return i.ToPostgresDatabaseCreateQueryParamsOutputWithContext(context.Background())
+func (i PostgresDatabasesCreateQueryParamsArgs) ToPostgresDatabasesCreateQueryParamsOutput() PostgresDatabasesCreateQueryParamsOutput {
+	return i.ToPostgresDatabasesCreateQueryParamsOutputWithContext(context.Background())
 }
 
-func (i PostgresDatabaseCreateQueryParamsArgs) ToPostgresDatabaseCreateQueryParamsOutputWithContext(ctx context.Context) PostgresDatabaseCreateQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabaseCreateQueryParamsOutput)
+func (i PostgresDatabasesCreateQueryParamsArgs) ToPostgresDatabasesCreateQueryParamsOutputWithContext(ctx context.Context) PostgresDatabasesCreateQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabasesCreateQueryParamsOutput)
 }
 
-func (i PostgresDatabaseCreateQueryParamsArgs) ToPostgresDatabaseCreateQueryParamsPtrOutput() PostgresDatabaseCreateQueryParamsPtrOutput {
-	return i.ToPostgresDatabaseCreateQueryParamsPtrOutputWithContext(context.Background())
+func (i PostgresDatabasesCreateQueryParamsArgs) ToPostgresDatabasesCreateQueryParamsPtrOutput() PostgresDatabasesCreateQueryParamsPtrOutput {
+	return i.ToPostgresDatabasesCreateQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i PostgresDatabaseCreateQueryParamsArgs) ToPostgresDatabaseCreateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseCreateQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabaseCreateQueryParamsOutput).ToPostgresDatabaseCreateQueryParamsPtrOutputWithContext(ctx)
+func (i PostgresDatabasesCreateQueryParamsArgs) ToPostgresDatabasesCreateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabasesCreateQueryParamsOutput).ToPostgresDatabasesCreateQueryParamsPtrOutputWithContext(ctx)
 }
 
-// PostgresDatabaseCreateQueryParamsPtrInput is an input type that accepts PostgresDatabaseCreateQueryParamsArgs, PostgresDatabaseCreateQueryParamsPtr and PostgresDatabaseCreateQueryParamsPtrOutput values.
-// You can construct a concrete instance of `PostgresDatabaseCreateQueryParamsPtrInput` via:
+// PostgresDatabasesCreateQueryParamsPtrInput is an input type that accepts PostgresDatabasesCreateQueryParamsArgs, PostgresDatabasesCreateQueryParamsPtr and PostgresDatabasesCreateQueryParamsPtrOutput values.
+// You can construct a concrete instance of `PostgresDatabasesCreateQueryParamsPtrInput` via:
 //
-//	        PostgresDatabaseCreateQueryParamsArgs{...}
+//	        PostgresDatabasesCreateQueryParamsArgs{...}
 //
 //	or:
 //
 //	        nil
-type PostgresDatabaseCreateQueryParamsPtrInput interface {
+type PostgresDatabasesCreateQueryParamsPtrInput interface {
 	pulumi.Input
 
-	ToPostgresDatabaseCreateQueryParamsPtrOutput() PostgresDatabaseCreateQueryParamsPtrOutput
-	ToPostgresDatabaseCreateQueryParamsPtrOutputWithContext(context.Context) PostgresDatabaseCreateQueryParamsPtrOutput
+	ToPostgresDatabasesCreateQueryParamsPtrOutput() PostgresDatabasesCreateQueryParamsPtrOutput
+	ToPostgresDatabasesCreateQueryParamsPtrOutputWithContext(context.Context) PostgresDatabasesCreateQueryParamsPtrOutput
 }
 
-type postgresDatabaseCreateQueryParamsPtrType PostgresDatabaseCreateQueryParamsArgs
+type postgresDatabasesCreateQueryParamsPtrType PostgresDatabasesCreateQueryParamsArgs
 
-func PostgresDatabaseCreateQueryParamsPtr(v *PostgresDatabaseCreateQueryParamsArgs) PostgresDatabaseCreateQueryParamsPtrInput {
-	return (*postgresDatabaseCreateQueryParamsPtrType)(v)
+func PostgresDatabasesCreateQueryParamsPtr(v *PostgresDatabasesCreateQueryParamsArgs) PostgresDatabasesCreateQueryParamsPtrInput {
+	return (*postgresDatabasesCreateQueryParamsPtrType)(v)
 }
 
-func (*postgresDatabaseCreateQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresDatabaseCreateQueryParams)(nil)).Elem()
+func (*postgresDatabasesCreateQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresDatabasesCreateQueryParams)(nil)).Elem()
 }
 
-func (i *postgresDatabaseCreateQueryParamsPtrType) ToPostgresDatabaseCreateQueryParamsPtrOutput() PostgresDatabaseCreateQueryParamsPtrOutput {
-	return i.ToPostgresDatabaseCreateQueryParamsPtrOutputWithContext(context.Background())
+func (i *postgresDatabasesCreateQueryParamsPtrType) ToPostgresDatabasesCreateQueryParamsPtrOutput() PostgresDatabasesCreateQueryParamsPtrOutput {
+	return i.ToPostgresDatabasesCreateQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i *postgresDatabaseCreateQueryParamsPtrType) ToPostgresDatabaseCreateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseCreateQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabaseCreateQueryParamsPtrOutput)
+func (i *postgresDatabasesCreateQueryParamsPtrType) ToPostgresDatabasesCreateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesCreateQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabasesCreateQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
-type PostgresDatabaseCreateQueryParamsOutput struct{ *pulumi.OutputState }
+type PostgresDatabasesCreateQueryParamsOutput struct{ *pulumi.OutputState }
 
-func (PostgresDatabaseCreateQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresDatabaseCreateQueryParams)(nil)).Elem()
+func (PostgresDatabasesCreateQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresDatabasesCreateQueryParams)(nil)).Elem()
 }
 
-func (o PostgresDatabaseCreateQueryParamsOutput) ToPostgresDatabaseCreateQueryParamsOutput() PostgresDatabaseCreateQueryParamsOutput {
+func (o PostgresDatabasesCreateQueryParamsOutput) ToPostgresDatabasesCreateQueryParamsOutput() PostgresDatabasesCreateQueryParamsOutput {
 	return o
 }
 
-func (o PostgresDatabaseCreateQueryParamsOutput) ToPostgresDatabaseCreateQueryParamsOutputWithContext(ctx context.Context) PostgresDatabaseCreateQueryParamsOutput {
+func (o PostgresDatabasesCreateQueryParamsOutput) ToPostgresDatabasesCreateQueryParamsOutputWithContext(ctx context.Context) PostgresDatabasesCreateQueryParamsOutput {
 	return o
 }
 
-func (o PostgresDatabaseCreateQueryParamsOutput) ToPostgresDatabaseCreateQueryParamsPtrOutput() PostgresDatabaseCreateQueryParamsPtrOutput {
-	return o.ToPostgresDatabaseCreateQueryParamsPtrOutputWithContext(context.Background())
+func (o PostgresDatabasesCreateQueryParamsOutput) ToPostgresDatabasesCreateQueryParamsPtrOutput() PostgresDatabasesCreateQueryParamsPtrOutput {
+	return o.ToPostgresDatabasesCreateQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresDatabaseCreateQueryParamsOutput) ToPostgresDatabaseCreateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseCreateQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresDatabaseCreateQueryParams) *PostgresDatabaseCreateQueryParams {
+func (o PostgresDatabasesCreateQueryParamsOutput) ToPostgresDatabasesCreateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesCreateQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresDatabasesCreateQueryParams) *PostgresDatabasesCreateQueryParams {
 		return &v
-	}).(PostgresDatabaseCreateQueryParamsPtrOutput)
+	}).(PostgresDatabasesCreateQueryParamsPtrOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o PostgresDatabaseCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v PostgresDatabaseCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+func (o PostgresDatabasesCreateQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v PostgresDatabasesCreateQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-type PostgresDatabaseCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
+type PostgresDatabasesCreateQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresDatabaseCreateQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresDatabaseCreateQueryParams)(nil)).Elem()
+func (PostgresDatabasesCreateQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresDatabasesCreateQueryParams)(nil)).Elem()
 }
 
-func (o PostgresDatabaseCreateQueryParamsPtrOutput) ToPostgresDatabaseCreateQueryParamsPtrOutput() PostgresDatabaseCreateQueryParamsPtrOutput {
+func (o PostgresDatabasesCreateQueryParamsPtrOutput) ToPostgresDatabasesCreateQueryParamsPtrOutput() PostgresDatabasesCreateQueryParamsPtrOutput {
 	return o
 }
 
-func (o PostgresDatabaseCreateQueryParamsPtrOutput) ToPostgresDatabaseCreateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseCreateQueryParamsPtrOutput {
+func (o PostgresDatabasesCreateQueryParamsPtrOutput) ToPostgresDatabasesCreateQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesCreateQueryParamsPtrOutput {
 	return o
 }
 
-func (o PostgresDatabaseCreateQueryParamsPtrOutput) Elem() PostgresDatabaseCreateQueryParamsOutput {
-	return o.ApplyT(func(v *PostgresDatabaseCreateQueryParams) PostgresDatabaseCreateQueryParams {
+func (o PostgresDatabasesCreateQueryParamsPtrOutput) Elem() PostgresDatabasesCreateQueryParamsOutput {
+	return o.ApplyT(func(v *PostgresDatabasesCreateQueryParams) PostgresDatabasesCreateQueryParams {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresDatabaseCreateQueryParams
+		var ret PostgresDatabasesCreateQueryParams
 		return ret
-	}).(PostgresDatabaseCreateQueryParamsOutput)
+	}).(PostgresDatabasesCreateQueryParamsOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o PostgresDatabaseCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *PostgresDatabaseCreateQueryParams) map[string]string {
+func (o PostgresDatabasesCreateQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *PostgresDatabasesCreateQueryParams) map[string]string {
 		if v == nil {
 			return nil
 		}
@@ -3526,302 +3526,143 @@ func (o PostgresDatabaseCreateQueryParamsPtrOutput) AdditionalParams() pulumi.St
 }
 
 // Query params for the API request.
-type PostgresDatabaseDeleteQueryParams struct {
+type PostgresDatabasesDeleteQueryParams struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams map[string]string `pulumi:"additionalParams"`
 }
 
-// PostgresDatabaseDeleteQueryParamsInput is an input type that accepts PostgresDatabaseDeleteQueryParamsArgs and PostgresDatabaseDeleteQueryParamsOutput values.
-// You can construct a concrete instance of `PostgresDatabaseDeleteQueryParamsInput` via:
+// PostgresDatabasesDeleteQueryParamsInput is an input type that accepts PostgresDatabasesDeleteQueryParamsArgs and PostgresDatabasesDeleteQueryParamsOutput values.
+// You can construct a concrete instance of `PostgresDatabasesDeleteQueryParamsInput` via:
 //
-//	PostgresDatabaseDeleteQueryParamsArgs{...}
-type PostgresDatabaseDeleteQueryParamsInput interface {
+//	PostgresDatabasesDeleteQueryParamsArgs{...}
+type PostgresDatabasesDeleteQueryParamsInput interface {
 	pulumi.Input
 
-	ToPostgresDatabaseDeleteQueryParamsOutput() PostgresDatabaseDeleteQueryParamsOutput
-	ToPostgresDatabaseDeleteQueryParamsOutputWithContext(context.Context) PostgresDatabaseDeleteQueryParamsOutput
+	ToPostgresDatabasesDeleteQueryParamsOutput() PostgresDatabasesDeleteQueryParamsOutput
+	ToPostgresDatabasesDeleteQueryParamsOutputWithContext(context.Context) PostgresDatabasesDeleteQueryParamsOutput
 }
 
 // Query params for the API request.
-type PostgresDatabaseDeleteQueryParamsArgs struct {
+type PostgresDatabasesDeleteQueryParamsArgs struct {
 	// Additional query params to send with the request that are not defined in the API spec.
 	AdditionalParams pulumi.StringMapInput `pulumi:"additionalParams"`
 }
 
-func (PostgresDatabaseDeleteQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresDatabaseDeleteQueryParams)(nil)).Elem()
+func (PostgresDatabasesDeleteQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresDatabasesDeleteQueryParams)(nil)).Elem()
 }
 
-func (i PostgresDatabaseDeleteQueryParamsArgs) ToPostgresDatabaseDeleteQueryParamsOutput() PostgresDatabaseDeleteQueryParamsOutput {
-	return i.ToPostgresDatabaseDeleteQueryParamsOutputWithContext(context.Background())
+func (i PostgresDatabasesDeleteQueryParamsArgs) ToPostgresDatabasesDeleteQueryParamsOutput() PostgresDatabasesDeleteQueryParamsOutput {
+	return i.ToPostgresDatabasesDeleteQueryParamsOutputWithContext(context.Background())
 }
 
-func (i PostgresDatabaseDeleteQueryParamsArgs) ToPostgresDatabaseDeleteQueryParamsOutputWithContext(ctx context.Context) PostgresDatabaseDeleteQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabaseDeleteQueryParamsOutput)
+func (i PostgresDatabasesDeleteQueryParamsArgs) ToPostgresDatabasesDeleteQueryParamsOutputWithContext(ctx context.Context) PostgresDatabasesDeleteQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabasesDeleteQueryParamsOutput)
 }
 
-func (i PostgresDatabaseDeleteQueryParamsArgs) ToPostgresDatabaseDeleteQueryParamsPtrOutput() PostgresDatabaseDeleteQueryParamsPtrOutput {
-	return i.ToPostgresDatabaseDeleteQueryParamsPtrOutputWithContext(context.Background())
+func (i PostgresDatabasesDeleteQueryParamsArgs) ToPostgresDatabasesDeleteQueryParamsPtrOutput() PostgresDatabasesDeleteQueryParamsPtrOutput {
+	return i.ToPostgresDatabasesDeleteQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i PostgresDatabaseDeleteQueryParamsArgs) ToPostgresDatabaseDeleteQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseDeleteQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabaseDeleteQueryParamsOutput).ToPostgresDatabaseDeleteQueryParamsPtrOutputWithContext(ctx)
+func (i PostgresDatabasesDeleteQueryParamsArgs) ToPostgresDatabasesDeleteQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabasesDeleteQueryParamsOutput).ToPostgresDatabasesDeleteQueryParamsPtrOutputWithContext(ctx)
 }
 
-// PostgresDatabaseDeleteQueryParamsPtrInput is an input type that accepts PostgresDatabaseDeleteQueryParamsArgs, PostgresDatabaseDeleteQueryParamsPtr and PostgresDatabaseDeleteQueryParamsPtrOutput values.
-// You can construct a concrete instance of `PostgresDatabaseDeleteQueryParamsPtrInput` via:
+// PostgresDatabasesDeleteQueryParamsPtrInput is an input type that accepts PostgresDatabasesDeleteQueryParamsArgs, PostgresDatabasesDeleteQueryParamsPtr and PostgresDatabasesDeleteQueryParamsPtrOutput values.
+// You can construct a concrete instance of `PostgresDatabasesDeleteQueryParamsPtrInput` via:
 //
-//	        PostgresDatabaseDeleteQueryParamsArgs{...}
+//	        PostgresDatabasesDeleteQueryParamsArgs{...}
 //
 //	or:
 //
 //	        nil
-type PostgresDatabaseDeleteQueryParamsPtrInput interface {
+type PostgresDatabasesDeleteQueryParamsPtrInput interface {
 	pulumi.Input
 
-	ToPostgresDatabaseDeleteQueryParamsPtrOutput() PostgresDatabaseDeleteQueryParamsPtrOutput
-	ToPostgresDatabaseDeleteQueryParamsPtrOutputWithContext(context.Context) PostgresDatabaseDeleteQueryParamsPtrOutput
+	ToPostgresDatabasesDeleteQueryParamsPtrOutput() PostgresDatabasesDeleteQueryParamsPtrOutput
+	ToPostgresDatabasesDeleteQueryParamsPtrOutputWithContext(context.Context) PostgresDatabasesDeleteQueryParamsPtrOutput
 }
 
-type postgresDatabaseDeleteQueryParamsPtrType PostgresDatabaseDeleteQueryParamsArgs
+type postgresDatabasesDeleteQueryParamsPtrType PostgresDatabasesDeleteQueryParamsArgs
 
-func PostgresDatabaseDeleteQueryParamsPtr(v *PostgresDatabaseDeleteQueryParamsArgs) PostgresDatabaseDeleteQueryParamsPtrInput {
-	return (*postgresDatabaseDeleteQueryParamsPtrType)(v)
+func PostgresDatabasesDeleteQueryParamsPtr(v *PostgresDatabasesDeleteQueryParamsArgs) PostgresDatabasesDeleteQueryParamsPtrInput {
+	return (*postgresDatabasesDeleteQueryParamsPtrType)(v)
 }
 
-func (*postgresDatabaseDeleteQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresDatabaseDeleteQueryParams)(nil)).Elem()
+func (*postgresDatabasesDeleteQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresDatabasesDeleteQueryParams)(nil)).Elem()
 }
 
-func (i *postgresDatabaseDeleteQueryParamsPtrType) ToPostgresDatabaseDeleteQueryParamsPtrOutput() PostgresDatabaseDeleteQueryParamsPtrOutput {
-	return i.ToPostgresDatabaseDeleteQueryParamsPtrOutputWithContext(context.Background())
+func (i *postgresDatabasesDeleteQueryParamsPtrType) ToPostgresDatabasesDeleteQueryParamsPtrOutput() PostgresDatabasesDeleteQueryParamsPtrOutput {
+	return i.ToPostgresDatabasesDeleteQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (i *postgresDatabaseDeleteQueryParamsPtrType) ToPostgresDatabaseDeleteQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseDeleteQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabaseDeleteQueryParamsPtrOutput)
+func (i *postgresDatabasesDeleteQueryParamsPtrType) ToPostgresDatabasesDeleteQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesDeleteQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabasesDeleteQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
-type PostgresDatabaseDeleteQueryParamsOutput struct{ *pulumi.OutputState }
+type PostgresDatabasesDeleteQueryParamsOutput struct{ *pulumi.OutputState }
 
-func (PostgresDatabaseDeleteQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresDatabaseDeleteQueryParams)(nil)).Elem()
+func (PostgresDatabasesDeleteQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresDatabasesDeleteQueryParams)(nil)).Elem()
 }
 
-func (o PostgresDatabaseDeleteQueryParamsOutput) ToPostgresDatabaseDeleteQueryParamsOutput() PostgresDatabaseDeleteQueryParamsOutput {
+func (o PostgresDatabasesDeleteQueryParamsOutput) ToPostgresDatabasesDeleteQueryParamsOutput() PostgresDatabasesDeleteQueryParamsOutput {
 	return o
 }
 
-func (o PostgresDatabaseDeleteQueryParamsOutput) ToPostgresDatabaseDeleteQueryParamsOutputWithContext(ctx context.Context) PostgresDatabaseDeleteQueryParamsOutput {
+func (o PostgresDatabasesDeleteQueryParamsOutput) ToPostgresDatabasesDeleteQueryParamsOutputWithContext(ctx context.Context) PostgresDatabasesDeleteQueryParamsOutput {
 	return o
 }
 
-func (o PostgresDatabaseDeleteQueryParamsOutput) ToPostgresDatabaseDeleteQueryParamsPtrOutput() PostgresDatabaseDeleteQueryParamsPtrOutput {
-	return o.ToPostgresDatabaseDeleteQueryParamsPtrOutputWithContext(context.Background())
+func (o PostgresDatabasesDeleteQueryParamsOutput) ToPostgresDatabasesDeleteQueryParamsPtrOutput() PostgresDatabasesDeleteQueryParamsPtrOutput {
+	return o.ToPostgresDatabasesDeleteQueryParamsPtrOutputWithContext(context.Background())
 }
 
-func (o PostgresDatabaseDeleteQueryParamsOutput) ToPostgresDatabaseDeleteQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseDeleteQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresDatabaseDeleteQueryParams) *PostgresDatabaseDeleteQueryParams {
+func (o PostgresDatabasesDeleteQueryParamsOutput) ToPostgresDatabasesDeleteQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesDeleteQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresDatabasesDeleteQueryParams) *PostgresDatabasesDeleteQueryParams {
 		return &v
-	}).(PostgresDatabaseDeleteQueryParamsPtrOutput)
+	}).(PostgresDatabasesDeleteQueryParamsPtrOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o PostgresDatabaseDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v PostgresDatabaseDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
+func (o PostgresDatabasesDeleteQueryParamsOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v PostgresDatabasesDeleteQueryParams) map[string]string { return v.AdditionalParams }).(pulumi.StringMapOutput)
 }
 
-type PostgresDatabaseDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
+type PostgresDatabasesDeleteQueryParamsPtrOutput struct{ *pulumi.OutputState }
 
-func (PostgresDatabaseDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresDatabaseDeleteQueryParams)(nil)).Elem()
+func (PostgresDatabasesDeleteQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresDatabasesDeleteQueryParams)(nil)).Elem()
 }
 
-func (o PostgresDatabaseDeleteQueryParamsPtrOutput) ToPostgresDatabaseDeleteQueryParamsPtrOutput() PostgresDatabaseDeleteQueryParamsPtrOutput {
+func (o PostgresDatabasesDeleteQueryParamsPtrOutput) ToPostgresDatabasesDeleteQueryParamsPtrOutput() PostgresDatabasesDeleteQueryParamsPtrOutput {
 	return o
 }
 
-func (o PostgresDatabaseDeleteQueryParamsPtrOutput) ToPostgresDatabaseDeleteQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseDeleteQueryParamsPtrOutput {
+func (o PostgresDatabasesDeleteQueryParamsPtrOutput) ToPostgresDatabasesDeleteQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesDeleteQueryParamsPtrOutput {
 	return o
 }
 
-func (o PostgresDatabaseDeleteQueryParamsPtrOutput) Elem() PostgresDatabaseDeleteQueryParamsOutput {
-	return o.ApplyT(func(v *PostgresDatabaseDeleteQueryParams) PostgresDatabaseDeleteQueryParams {
+func (o PostgresDatabasesDeleteQueryParamsPtrOutput) Elem() PostgresDatabasesDeleteQueryParamsOutput {
+	return o.ApplyT(func(v *PostgresDatabasesDeleteQueryParams) PostgresDatabasesDeleteQueryParams {
 		if v != nil {
 			return *v
 		}
-		var ret PostgresDatabaseDeleteQueryParams
+		var ret PostgresDatabasesDeleteQueryParams
 		return ret
-	}).(PostgresDatabaseDeleteQueryParamsOutput)
+	}).(PostgresDatabasesDeleteQueryParamsOutput)
 }
 
 // Additional query params to send with the request that are not defined in the API spec.
-func (o PostgresDatabaseDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *PostgresDatabaseDeleteQueryParams) map[string]string {
+func (o PostgresDatabasesDeleteQueryParamsPtrOutput) AdditionalParams() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *PostgresDatabasesDeleteQueryParams) map[string]string {
 		if v == nil {
 			return nil
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
-}
-
-// Query params for each of the operations of the resource.
-type PostgresDatabaseQueryParams struct {
-	// Query params for the create operation.
-	Create *PostgresDatabaseCreateQueryParams `pulumi:"create"`
-	// Query params for the delete operation.
-	Delete *PostgresDatabaseDeleteQueryParams `pulumi:"delete"`
-}
-
-// PostgresDatabaseQueryParamsInput is an input type that accepts PostgresDatabaseQueryParamsArgs and PostgresDatabaseQueryParamsOutput values.
-// You can construct a concrete instance of `PostgresDatabaseQueryParamsInput` via:
-//
-//	PostgresDatabaseQueryParamsArgs{...}
-type PostgresDatabaseQueryParamsInput interface {
-	pulumi.Input
-
-	ToPostgresDatabaseQueryParamsOutput() PostgresDatabaseQueryParamsOutput
-	ToPostgresDatabaseQueryParamsOutputWithContext(context.Context) PostgresDatabaseQueryParamsOutput
-}
-
-// Query params for each of the operations of the resource.
-type PostgresDatabaseQueryParamsArgs struct {
-	// Query params for the create operation.
-	Create PostgresDatabaseCreateQueryParamsPtrInput `pulumi:"create"`
-	// Query params for the delete operation.
-	Delete PostgresDatabaseDeleteQueryParamsPtrInput `pulumi:"delete"`
-}
-
-func (PostgresDatabaseQueryParamsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresDatabaseQueryParams)(nil)).Elem()
-}
-
-func (i PostgresDatabaseQueryParamsArgs) ToPostgresDatabaseQueryParamsOutput() PostgresDatabaseQueryParamsOutput {
-	return i.ToPostgresDatabaseQueryParamsOutputWithContext(context.Background())
-}
-
-func (i PostgresDatabaseQueryParamsArgs) ToPostgresDatabaseQueryParamsOutputWithContext(ctx context.Context) PostgresDatabaseQueryParamsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabaseQueryParamsOutput)
-}
-
-func (i PostgresDatabaseQueryParamsArgs) ToPostgresDatabaseQueryParamsPtrOutput() PostgresDatabaseQueryParamsPtrOutput {
-	return i.ToPostgresDatabaseQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i PostgresDatabaseQueryParamsArgs) ToPostgresDatabaseQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabaseQueryParamsOutput).ToPostgresDatabaseQueryParamsPtrOutputWithContext(ctx)
-}
-
-// PostgresDatabaseQueryParamsPtrInput is an input type that accepts PostgresDatabaseQueryParamsArgs, PostgresDatabaseQueryParamsPtr and PostgresDatabaseQueryParamsPtrOutput values.
-// You can construct a concrete instance of `PostgresDatabaseQueryParamsPtrInput` via:
-//
-//	        PostgresDatabaseQueryParamsArgs{...}
-//
-//	or:
-//
-//	        nil
-type PostgresDatabaseQueryParamsPtrInput interface {
-	pulumi.Input
-
-	ToPostgresDatabaseQueryParamsPtrOutput() PostgresDatabaseQueryParamsPtrOutput
-	ToPostgresDatabaseQueryParamsPtrOutputWithContext(context.Context) PostgresDatabaseQueryParamsPtrOutput
-}
-
-type postgresDatabaseQueryParamsPtrType PostgresDatabaseQueryParamsArgs
-
-func PostgresDatabaseQueryParamsPtr(v *PostgresDatabaseQueryParamsArgs) PostgresDatabaseQueryParamsPtrInput {
-	return (*postgresDatabaseQueryParamsPtrType)(v)
-}
-
-func (*postgresDatabaseQueryParamsPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresDatabaseQueryParams)(nil)).Elem()
-}
-
-func (i *postgresDatabaseQueryParamsPtrType) ToPostgresDatabaseQueryParamsPtrOutput() PostgresDatabaseQueryParamsPtrOutput {
-	return i.ToPostgresDatabaseQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (i *postgresDatabaseQueryParamsPtrType) ToPostgresDatabaseQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseQueryParamsPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabaseQueryParamsPtrOutput)
-}
-
-// Query params for each of the operations of the resource.
-type PostgresDatabaseQueryParamsOutput struct{ *pulumi.OutputState }
-
-func (PostgresDatabaseQueryParamsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PostgresDatabaseQueryParams)(nil)).Elem()
-}
-
-func (o PostgresDatabaseQueryParamsOutput) ToPostgresDatabaseQueryParamsOutput() PostgresDatabaseQueryParamsOutput {
-	return o
-}
-
-func (o PostgresDatabaseQueryParamsOutput) ToPostgresDatabaseQueryParamsOutputWithContext(ctx context.Context) PostgresDatabaseQueryParamsOutput {
-	return o
-}
-
-func (o PostgresDatabaseQueryParamsOutput) ToPostgresDatabaseQueryParamsPtrOutput() PostgresDatabaseQueryParamsPtrOutput {
-	return o.ToPostgresDatabaseQueryParamsPtrOutputWithContext(context.Background())
-}
-
-func (o PostgresDatabaseQueryParamsOutput) ToPostgresDatabaseQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseQueryParamsPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresDatabaseQueryParams) *PostgresDatabaseQueryParams {
-		return &v
-	}).(PostgresDatabaseQueryParamsPtrOutput)
-}
-
-// Query params for the create operation.
-func (o PostgresDatabaseQueryParamsOutput) Create() PostgresDatabaseCreateQueryParamsPtrOutput {
-	return o.ApplyT(func(v PostgresDatabaseQueryParams) *PostgresDatabaseCreateQueryParams { return v.Create }).(PostgresDatabaseCreateQueryParamsPtrOutput)
-}
-
-// Query params for the delete operation.
-func (o PostgresDatabaseQueryParamsOutput) Delete() PostgresDatabaseDeleteQueryParamsPtrOutput {
-	return o.ApplyT(func(v PostgresDatabaseQueryParams) *PostgresDatabaseDeleteQueryParams { return v.Delete }).(PostgresDatabaseDeleteQueryParamsPtrOutput)
-}
-
-type PostgresDatabaseQueryParamsPtrOutput struct{ *pulumi.OutputState }
-
-func (PostgresDatabaseQueryParamsPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**PostgresDatabaseQueryParams)(nil)).Elem()
-}
-
-func (o PostgresDatabaseQueryParamsPtrOutput) ToPostgresDatabaseQueryParamsPtrOutput() PostgresDatabaseQueryParamsPtrOutput {
-	return o
-}
-
-func (o PostgresDatabaseQueryParamsPtrOutput) ToPostgresDatabaseQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabaseQueryParamsPtrOutput {
-	return o
-}
-
-func (o PostgresDatabaseQueryParamsPtrOutput) Elem() PostgresDatabaseQueryParamsOutput {
-	return o.ApplyT(func(v *PostgresDatabaseQueryParams) PostgresDatabaseQueryParams {
-		if v != nil {
-			return *v
-		}
-		var ret PostgresDatabaseQueryParams
-		return ret
-	}).(PostgresDatabaseQueryParamsOutput)
-}
-
-// Query params for the create operation.
-func (o PostgresDatabaseQueryParamsPtrOutput) Create() PostgresDatabaseCreateQueryParamsPtrOutput {
-	return o.ApplyT(func(v *PostgresDatabaseQueryParams) *PostgresDatabaseCreateQueryParams {
-		if v == nil {
-			return nil
-		}
-		return v.Create
-	}).(PostgresDatabaseCreateQueryParamsPtrOutput)
-}
-
-// Query params for the delete operation.
-func (o PostgresDatabaseQueryParamsPtrOutput) Delete() PostgresDatabaseDeleteQueryParamsPtrOutput {
-	return o.ApplyT(func(v *PostgresDatabaseQueryParams) *PostgresDatabaseDeleteQueryParams {
-		if v == nil {
-			return nil
-		}
-		return v.Delete
-	}).(PostgresDatabaseDeleteQueryParamsPtrOutput)
 }
 
 // Query params for the API request.
@@ -3962,6 +3803,165 @@ func (o PostgresDatabasesQueryCreateQueryParamsPtrOutput) AdditionalParams() pul
 		}
 		return v.AdditionalParams
 	}).(pulumi.StringMapOutput)
+}
+
+// Query params for each of the operations of the resource.
+type PostgresDatabasesQueryParams struct {
+	// Query params for the create operation.
+	Create *PostgresDatabasesCreateQueryParams `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete *PostgresDatabasesDeleteQueryParams `pulumi:"delete"`
+}
+
+// PostgresDatabasesQueryParamsInput is an input type that accepts PostgresDatabasesQueryParamsArgs and PostgresDatabasesQueryParamsOutput values.
+// You can construct a concrete instance of `PostgresDatabasesQueryParamsInput` via:
+//
+//	PostgresDatabasesQueryParamsArgs{...}
+type PostgresDatabasesQueryParamsInput interface {
+	pulumi.Input
+
+	ToPostgresDatabasesQueryParamsOutput() PostgresDatabasesQueryParamsOutput
+	ToPostgresDatabasesQueryParamsOutputWithContext(context.Context) PostgresDatabasesQueryParamsOutput
+}
+
+// Query params for each of the operations of the resource.
+type PostgresDatabasesQueryParamsArgs struct {
+	// Query params for the create operation.
+	Create PostgresDatabasesCreateQueryParamsPtrInput `pulumi:"create"`
+	// Query params for the delete operation.
+	Delete PostgresDatabasesDeleteQueryParamsPtrInput `pulumi:"delete"`
+}
+
+func (PostgresDatabasesQueryParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresDatabasesQueryParams)(nil)).Elem()
+}
+
+func (i PostgresDatabasesQueryParamsArgs) ToPostgresDatabasesQueryParamsOutput() PostgresDatabasesQueryParamsOutput {
+	return i.ToPostgresDatabasesQueryParamsOutputWithContext(context.Background())
+}
+
+func (i PostgresDatabasesQueryParamsArgs) ToPostgresDatabasesQueryParamsOutputWithContext(ctx context.Context) PostgresDatabasesQueryParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabasesQueryParamsOutput)
+}
+
+func (i PostgresDatabasesQueryParamsArgs) ToPostgresDatabasesQueryParamsPtrOutput() PostgresDatabasesQueryParamsPtrOutput {
+	return i.ToPostgresDatabasesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i PostgresDatabasesQueryParamsArgs) ToPostgresDatabasesQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabasesQueryParamsOutput).ToPostgresDatabasesQueryParamsPtrOutputWithContext(ctx)
+}
+
+// PostgresDatabasesQueryParamsPtrInput is an input type that accepts PostgresDatabasesQueryParamsArgs, PostgresDatabasesQueryParamsPtr and PostgresDatabasesQueryParamsPtrOutput values.
+// You can construct a concrete instance of `PostgresDatabasesQueryParamsPtrInput` via:
+//
+//	        PostgresDatabasesQueryParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type PostgresDatabasesQueryParamsPtrInput interface {
+	pulumi.Input
+
+	ToPostgresDatabasesQueryParamsPtrOutput() PostgresDatabasesQueryParamsPtrOutput
+	ToPostgresDatabasesQueryParamsPtrOutputWithContext(context.Context) PostgresDatabasesQueryParamsPtrOutput
+}
+
+type postgresDatabasesQueryParamsPtrType PostgresDatabasesQueryParamsArgs
+
+func PostgresDatabasesQueryParamsPtr(v *PostgresDatabasesQueryParamsArgs) PostgresDatabasesQueryParamsPtrInput {
+	return (*postgresDatabasesQueryParamsPtrType)(v)
+}
+
+func (*postgresDatabasesQueryParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresDatabasesQueryParams)(nil)).Elem()
+}
+
+func (i *postgresDatabasesQueryParamsPtrType) ToPostgresDatabasesQueryParamsPtrOutput() PostgresDatabasesQueryParamsPtrOutput {
+	return i.ToPostgresDatabasesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *postgresDatabasesQueryParamsPtrType) ToPostgresDatabasesQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesQueryParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PostgresDatabasesQueryParamsPtrOutput)
+}
+
+// Query params for each of the operations of the resource.
+type PostgresDatabasesQueryParamsOutput struct{ *pulumi.OutputState }
+
+func (PostgresDatabasesQueryParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PostgresDatabasesQueryParams)(nil)).Elem()
+}
+
+func (o PostgresDatabasesQueryParamsOutput) ToPostgresDatabasesQueryParamsOutput() PostgresDatabasesQueryParamsOutput {
+	return o
+}
+
+func (o PostgresDatabasesQueryParamsOutput) ToPostgresDatabasesQueryParamsOutputWithContext(ctx context.Context) PostgresDatabasesQueryParamsOutput {
+	return o
+}
+
+func (o PostgresDatabasesQueryParamsOutput) ToPostgresDatabasesQueryParamsPtrOutput() PostgresDatabasesQueryParamsPtrOutput {
+	return o.ToPostgresDatabasesQueryParamsPtrOutputWithContext(context.Background())
+}
+
+func (o PostgresDatabasesQueryParamsOutput) ToPostgresDatabasesQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesQueryParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PostgresDatabasesQueryParams) *PostgresDatabasesQueryParams {
+		return &v
+	}).(PostgresDatabasesQueryParamsPtrOutput)
+}
+
+// Query params for the create operation.
+func (o PostgresDatabasesQueryParamsOutput) Create() PostgresDatabasesCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v PostgresDatabasesQueryParams) *PostgresDatabasesCreateQueryParams { return v.Create }).(PostgresDatabasesCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o PostgresDatabasesQueryParamsOutput) Delete() PostgresDatabasesDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v PostgresDatabasesQueryParams) *PostgresDatabasesDeleteQueryParams { return v.Delete }).(PostgresDatabasesDeleteQueryParamsPtrOutput)
+}
+
+type PostgresDatabasesQueryParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (PostgresDatabasesQueryParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PostgresDatabasesQueryParams)(nil)).Elem()
+}
+
+func (o PostgresDatabasesQueryParamsPtrOutput) ToPostgresDatabasesQueryParamsPtrOutput() PostgresDatabasesQueryParamsPtrOutput {
+	return o
+}
+
+func (o PostgresDatabasesQueryParamsPtrOutput) ToPostgresDatabasesQueryParamsPtrOutputWithContext(ctx context.Context) PostgresDatabasesQueryParamsPtrOutput {
+	return o
+}
+
+func (o PostgresDatabasesQueryParamsPtrOutput) Elem() PostgresDatabasesQueryParamsOutput {
+	return o.ApplyT(func(v *PostgresDatabasesQueryParams) PostgresDatabasesQueryParams {
+		if v != nil {
+			return *v
+		}
+		var ret PostgresDatabasesQueryParams
+		return ret
+	}).(PostgresDatabasesQueryParamsOutput)
+}
+
+// Query params for the create operation.
+func (o PostgresDatabasesQueryParamsPtrOutput) Create() PostgresDatabasesCreateQueryParamsPtrOutput {
+	return o.ApplyT(func(v *PostgresDatabasesQueryParams) *PostgresDatabasesCreateQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(PostgresDatabasesCreateQueryParamsPtrOutput)
+}
+
+// Query params for the delete operation.
+func (o PostgresDatabasesQueryParamsPtrOutput) Delete() PostgresDatabasesDeleteQueryParamsPtrOutput {
+	return o.ApplyT(func(v *PostgresDatabasesQueryParams) *PostgresDatabasesDeleteQueryParams {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(PostgresDatabasesDeleteQueryParamsPtrOutput)
 }
 
 // Query params for each of the operations of the resource.
@@ -7965,14 +7965,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresBackupQueryParamsPtrInput)(nil)).Elem(), PostgresBackupQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresCreateQueryParamsInput)(nil)).Elem(), PostgresCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresCreateQueryParamsPtrInput)(nil)).Elem(), PostgresCreateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabaseCreateQueryParamsInput)(nil)).Elem(), PostgresDatabaseCreateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabaseCreateQueryParamsPtrInput)(nil)).Elem(), PostgresDatabaseCreateQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabaseDeleteQueryParamsInput)(nil)).Elem(), PostgresDatabaseDeleteQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabaseDeleteQueryParamsPtrInput)(nil)).Elem(), PostgresDatabaseDeleteQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabaseQueryParamsInput)(nil)).Elem(), PostgresDatabaseQueryParamsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabaseQueryParamsPtrInput)(nil)).Elem(), PostgresDatabaseQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabasesCreateQueryParamsInput)(nil)).Elem(), PostgresDatabasesCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabasesCreateQueryParamsPtrInput)(nil)).Elem(), PostgresDatabasesCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabasesDeleteQueryParamsInput)(nil)).Elem(), PostgresDatabasesDeleteQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabasesDeleteQueryParamsPtrInput)(nil)).Elem(), PostgresDatabasesDeleteQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabasesQueryCreateQueryParamsInput)(nil)).Elem(), PostgresDatabasesQueryCreateQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabasesQueryCreateQueryParamsPtrInput)(nil)).Elem(), PostgresDatabasesQueryCreateQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabasesQueryParamsInput)(nil)).Elem(), PostgresDatabasesQueryParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabasesQueryParamsPtrInput)(nil)).Elem(), PostgresDatabasesQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabasesQueryQueryParamsInput)(nil)).Elem(), PostgresDatabasesQueryQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDatabasesQueryQueryParamsPtrInput)(nil)).Elem(), PostgresDatabasesQueryQueryParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PostgresDeleteQueryParamsInput)(nil)).Elem(), PostgresDeleteQueryParamsArgs{})
@@ -8064,17 +8064,17 @@ func init() {
 	pulumi.RegisterOutputType(PostgresClusterSummaryArrayOutput{})
 	pulumi.RegisterOutputType(PostgresCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(PostgresCreateQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(PostgresDatabaseTypeOutput{})
-	pulumi.RegisterOutputType(PostgresDatabaseTypePtrOutput{})
-	pulumi.RegisterOutputType(PostgresDatabaseTypeArrayOutput{})
-	pulumi.RegisterOutputType(PostgresDatabaseCreateQueryParamsOutput{})
-	pulumi.RegisterOutputType(PostgresDatabaseCreateQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(PostgresDatabaseDeleteQueryParamsOutput{})
-	pulumi.RegisterOutputType(PostgresDatabaseDeleteQueryParamsPtrOutput{})
-	pulumi.RegisterOutputType(PostgresDatabaseQueryParamsOutput{})
-	pulumi.RegisterOutputType(PostgresDatabaseQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(PostgresDatabaseOutput{})
+	pulumi.RegisterOutputType(PostgresDatabasePtrOutput{})
+	pulumi.RegisterOutputType(PostgresDatabaseArrayOutput{})
+	pulumi.RegisterOutputType(PostgresDatabasesCreateQueryParamsOutput{})
+	pulumi.RegisterOutputType(PostgresDatabasesCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(PostgresDatabasesDeleteQueryParamsOutput{})
+	pulumi.RegisterOutputType(PostgresDatabasesDeleteQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(PostgresDatabasesQueryCreateQueryParamsOutput{})
 	pulumi.RegisterOutputType(PostgresDatabasesQueryCreateQueryParamsPtrOutput{})
+	pulumi.RegisterOutputType(PostgresDatabasesQueryParamsOutput{})
+	pulumi.RegisterOutputType(PostgresDatabasesQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(PostgresDatabasesQueryQueryParamsOutput{})
 	pulumi.RegisterOutputType(PostgresDatabasesQueryQueryParamsPtrOutput{})
 	pulumi.RegisterOutputType(PostgresDeleteQueryParamsOutput{})

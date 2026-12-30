@@ -35,6 +35,10 @@ export const executeAppDeployToken: typeof import("./executeAppDeployToken").exe
 export const executeAppDeployTokenOutput: typeof import("./executeAppDeployToken").executeAppDeployTokenOutput = null as any;
 utilities.lazyLoad(exports, ["executeAppDeployToken","executeAppDeployTokenOutput"], () => require("./executeAppDeployToken"));
 
+export { ExecuteMachineArgs } from "./executeMachine";
+export const executeMachine: typeof import("./executeMachine").executeMachine = null as any;
+utilities.lazyLoad(exports, ["executeMachine"], () => require("./executeMachine"));
+
 export { ExecuteMachinesCordonArgs, ExecuteMachinesCordonResult, ExecuteMachinesCordonOutputArgs } from "./executeMachinesCordon";
 export const executeMachinesCordon: typeof import("./executeMachinesCordon").executeMachinesCordon = null as any;
 export const executeMachinesCordonOutput: typeof import("./executeMachinesCordon").executeMachinesCordonOutput = null as any;
@@ -79,20 +83,25 @@ export const executeSecretkeyVerify: typeof import("./executeSecretkeyVerify").e
 export const executeSecretkeyVerifyOutput: typeof import("./executeSecretkeyVerify").executeSecretkeyVerifyOutput = null as any;
 utilities.lazyLoad(exports, ["executeSecretkeyVerify","executeSecretkeyVerifyOutput"], () => require("./executeSecretkeyVerify"));
 
+export { ExecuteVolumesArgs, ExecuteVolumesResult, ExecuteVolumesOutputArgs } from "./executeVolumes";
+export const executeVolumes: typeof import("./executeVolumes").executeVolumes = null as any;
+export const executeVolumesOutput: typeof import("./executeVolumes").executeVolumesOutput = null as any;
+utilities.lazyLoad(exports, ["executeVolumes","executeVolumesOutput"], () => require("./executeVolumes"));
+
 export { GetAppArgs, GetAppResult, GetAppOutputArgs } from "./getApp";
 export const getApp: typeof import("./getApp").getApp = null as any;
 export const getAppOutput: typeof import("./getApp").getAppOutput = null as any;
 utilities.lazyLoad(exports, ["getApp","getAppOutput"], () => require("./getApp"));
 
-export { GetAppCertificateArgs, GetAppCertificateResult, GetAppCertificateOutputArgs } from "./getAppCertificate";
-export const getAppCertificate: typeof import("./getAppCertificate").getAppCertificate = null as any;
-export const getAppCertificateOutput: typeof import("./getAppCertificate").getAppCertificateOutput = null as any;
-utilities.lazyLoad(exports, ["getAppCertificate","getAppCertificateOutput"], () => require("./getAppCertificate"));
+export { GetAppCertificatesArgs, GetAppCertificatesResult, GetAppCertificatesOutputArgs } from "./getAppCertificates";
+export const getAppCertificates: typeof import("./getAppCertificates").getAppCertificates = null as any;
+export const getAppCertificatesOutput: typeof import("./getAppCertificates").getAppCertificatesOutput = null as any;
+utilities.lazyLoad(exports, ["getAppCertificates","getAppCertificatesOutput"], () => require("./getAppCertificates"));
 
-export { GetMachineArgs, GetMachineResult, GetMachineOutputArgs } from "./getMachine";
-export const getMachine: typeof import("./getMachine").getMachine = null as any;
-export const getMachineOutput: typeof import("./getMachine").getMachineOutput = null as any;
-utilities.lazyLoad(exports, ["getMachine","getMachineOutput"], () => require("./getMachine"));
+export { GetMachinesArgs, GetMachinesResult, GetMachinesOutputArgs } from "./getMachines";
+export const getMachines: typeof import("./getMachines").getMachines = null as any;
+export const getMachinesOutput: typeof import("./getMachines").getMachinesOutput = null as any;
+utilities.lazyLoad(exports, ["getMachines","getMachinesOutput"], () => require("./getMachines"));
 
 export { GetMachinesLeaseArgs, GetMachinesLeaseResult, GetMachinesLeaseOutputArgs } from "./getMachinesLease";
 export const getMachinesLease: typeof import("./getMachinesLease").getMachinesLease = null as any;
@@ -189,10 +198,10 @@ export const listVolumesSnapshots: typeof import("./listVolumesSnapshots").listV
 export const listVolumesSnapshotsOutput: typeof import("./listVolumesSnapshots").listVolumesSnapshotsOutput = null as any;
 utilities.lazyLoad(exports, ["listVolumesSnapshots","listVolumesSnapshotsOutput"], () => require("./listVolumesSnapshots"));
 
-export { MachineArgs } from "./machine";
-export type Machine = import("./machine").Machine;
-export const Machine: typeof import("./machine").Machine = null as any;
-utilities.lazyLoad(exports, ["Machine"], () => require("./machine"));
+export { MachinesArgs } from "./machines";
+export type Machines = import("./machines").Machines;
+export const Machines: typeof import("./machines").Machines = null as any;
+utilities.lazyLoad(exports, ["Machines"], () => require("./machines"));
 
 export { MachinesLeaseArgs } from "./machinesLease";
 export type MachinesLease = import("./machinesLease").MachinesLease;
@@ -264,11 +273,6 @@ export type Secrets = import("./secrets").Secrets;
 export const Secrets: typeof import("./secrets").Secrets = null as any;
 utilities.lazyLoad(exports, ["Secrets"], () => require("./secrets"));
 
-export { VolumeArgs } from "./volume";
-export type Volume = import("./volume").Volume;
-export const Volume: typeof import("./volume").Volume = null as any;
-utilities.lazyLoad(exports, ["Volume"], () => require("./volume"));
-
 export { VolumeSnapshotArgs } from "./volumeSnapshot";
 export type VolumeSnapshot = import("./volumeSnapshot").VolumeSnapshot;
 export const VolumeSnapshot: typeof import("./volumeSnapshot").VolumeSnapshot = null as any;
@@ -297,8 +301,8 @@ const _module = {
                 return new AppCertificatesCustom(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:AppIPAssignment":
                 return new AppIPAssignment(name, <any>undefined, { urn })
-            case "fly-machines:apps/v1:Machine":
-                return new Machine(name, <any>undefined, { urn })
+            case "fly-machines:apps/v1:Machines":
+                return new Machines(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:MachinesLease":
                 return new MachinesLease(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:MachinesMemoryLimit":
@@ -327,8 +331,6 @@ const _module = {
                 return new Secretkey(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:Secrets":
                 return new Secrets(name, <any>undefined, { urn })
-            case "fly-machines:apps/v1:Volume":
-                return new Volume(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:VolumeSnapshot":
                 return new VolumeSnapshot(name, <any>undefined, { urn })
             case "fly-machines:apps/v1:VolumesExtend":

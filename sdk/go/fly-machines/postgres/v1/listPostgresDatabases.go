@@ -29,7 +29,7 @@ type ListPostgresDatabasesArgs struct {
 }
 
 type ListPostgresDatabasesResult struct {
-	Data []PostgresDatabaseType `pulumi:"data"`
+	Data []PostgresDatabase `pulumi:"data"`
 }
 
 func ListPostgresDatabasesOutput(ctx *pulumi.Context, args ListPostgresDatabasesOutputArgs, opts ...pulumi.InvokeOption) ListPostgresDatabasesResultOutput {
@@ -62,8 +62,8 @@ func (o ListPostgresDatabasesResultOutput) ToListPostgresDatabasesResultOutputWi
 	return o
 }
 
-func (o ListPostgresDatabasesResultOutput) Data() PostgresDatabaseTypeArrayOutput {
-	return o.ApplyT(func(v ListPostgresDatabasesResult) []PostgresDatabaseType { return v.Data }).(PostgresDatabaseTypeArrayOutput)
+func (o ListPostgresDatabasesResultOutput) Data() PostgresDatabaseArrayOutput {
+	return o.ApplyT(func(v ListPostgresDatabasesResult) []PostgresDatabase { return v.Data }).(PostgresDatabaseArrayOutput)
 }
 
 func init() {

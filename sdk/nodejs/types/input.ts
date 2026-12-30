@@ -225,6 +225,63 @@ export namespace apps {
          * host that can run it. Uses `cpus`, `memory_mb`, `cpu_kind`, `host_dedication_id`, and
          * `required_host_features`.
          */
+        export interface Compute {
+            /**
+             * Kind of CPU: shared or performance. Performance CPUs must be enabled for the organization.
+             * Defaults to shared when `guest` is omitted
+             */
+            cpuKind?: string;
+            /**
+             * Number of CPUs: 1, 2, 4, 6, 8, 10, 12, 14, 16, 32, 64 or 128, up to 8 for shared and 16 for
+             * performance CPUs unless the organization's limit is higher. Defaults to 1 when `guest` is
+             * omitted
+             */
+            cpus?: number;
+            /**
+             * No longer supported. Requests that set it are rejected
+             */
+            gpuKind?: string;
+            /**
+             * No longer supported. Requests that set it are rejected
+             */
+            gpus?: number;
+            /**
+             * Place the Machine on hosts dedicated to the organization under this ID. Only available to
+             * organizations with dedicated hosts
+             */
+            hostDedicationId?: string;
+            /**
+             * Extra arguments appended to the guest kernel command line
+             */
+            kernelArgs?: string[];
+            /**
+             * Memory in MiB that the Machine's memory limit can later be raised to without a restart, using
+             * the memory endpoints. Must be at least memory_mb and at most the per-CPU maximum. The Machine
+             * starts with a limit of memory_mb
+             */
+            maxMemoryMb?: number;
+            /**
+             * Memory in MiB. Must be a multiple of 256 for shared and 1024 for performance CPUs, and
+             * between 256 and 2048 (shared) or 2048 and 8192 (performance) per CPU. Defaults to 256 when
+             * `guest` is omitted
+             */
+            memoryMb?: number;
+            /**
+             * Deprecated: use MachineConfig.Rootfs instead
+             */
+            persistRootfs?: enums.apps.v1.FlyMachineGuestPersistRootfs;
+            /**
+             * Host features the Machine's host must have, such as `storage-tier-1`. At most 16, each made
+             * of lowercase letters, digits and dashes. Each feature must be enabled for the organization
+             */
+            requiredHostFeatures?: string[];
+        }
+
+        /**
+         * Requirements of the Machine that will use the volume, so that the volume is placed on a
+         * host that can run it. Uses `cpus`, `memory_mb`, `cpu_kind`, `host_dedication_id`, and
+         * `required_host_features`.
+         */
         export interface ComputeArgs {
             /**
              * Kind of CPU: shared or performance. Performance CPUs must be enabled for the organization.
@@ -1303,7 +1360,7 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
-        export interface GetAppCertificateQueryParams {
+        export interface GetAppCertificatesQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -1313,7 +1370,7 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
-        export interface GetAppCertificateQueryParamsArgs {
+        export interface GetAppCertificatesQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -1338,42 +1395,6 @@ export namespace apps {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface GetMachineQueryParams {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: {[key: string]: string};
-            /**
-             * Include machine lease
-             */
-            includeLeases?: boolean;
-            /**
-             * 26-character Machine version ID; returns that version of the Machine instead of the current one
-             */
-            version?: string;
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface GetMachineQueryParamsArgs {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-            /**
-             * Include machine lease
-             */
-            includeLeases?: pulumi.Input<boolean | undefined>;
-            /**
-             * 26-character Machine version ID; returns that version of the Machine instead of the current one
-             */
-            version?: pulumi.Input<string | undefined>;
         }
 
         /**
@@ -1454,6 +1475,42 @@ export namespace apps {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GetMachinesQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Include machine lease
+             */
+            includeLeases?: boolean;
+            /**
+             * 26-character Machine version ID; returns that version of the Machine instead of the current one
+             */
+            version?: string;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface GetMachinesQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+            /**
+             * Include machine lease
+             */
+            includeLeases?: pulumi.Input<boolean | undefined>;
+            /**
+             * 26-character Machine version ID; returns that version of the Machine instead of the current one
+             */
+            version?: pulumi.Input<string | undefined>;
         }
 
         /**
@@ -2032,80 +2089,6 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
-        export interface MachineCreateQueryParamsArgs {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface MachineDeleteQueryParamsArgs {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-            /**
-             * Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-             */
-            force?: pulumi.Input<boolean | undefined>;
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface MachinePutQueryParamsArgs {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        }
-
-        /**
-         * Query params for each of the operations of the resource.
-         */
-        export interface MachineQueryParamsArgs {
-            /**
-             * Query params for the create operation.
-             */
-            create?: pulumi.Input<inputs.apps.v1.MachineCreateQueryParamsArgs | undefined>;
-            /**
-             * Query params for the delete operation.
-             */
-            delete?: pulumi.Input<inputs.apps.v1.MachineDeleteQueryParamsArgs | undefined>;
-            /**
-             * Query params for the put operation.
-             */
-            put?: pulumi.Input<inputs.apps.v1.MachinePutQueryParamsArgs | undefined>;
-            /**
-             * Query params for the read operation.
-             */
-            read?: pulumi.Input<inputs.apps.v1.MachineReadQueryParamsArgs | undefined>;
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface MachineReadQueryParamsArgs {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-            /**
-             * Include machine lease
-             */
-            includeLeases?: pulumi.Input<boolean | undefined>;
-            /**
-             * 26-character Machine version ID; returns that version of the Machine instead of the current one
-             */
-            version?: pulumi.Input<string | undefined>;
-        }
-
-        /**
-         * Query params for the API request.
-         */
         export interface MachinesCordonCreateQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -2141,6 +2124,30 @@ export namespace apps {
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.apps.v1.MachinesCordonCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface MachinesCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface MachinesDeleteQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+            /**
+             * Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+             */
+            force?: pulumi.Input<boolean | undefined>;
         }
 
         /**
@@ -2369,6 +2376,42 @@ export namespace apps {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface MachinesQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.apps.v1.MachinesCreateQueryParamsArgs | undefined>;
+            /**
+             * Query params for the delete operation.
+             */
+            delete?: pulumi.Input<inputs.apps.v1.MachinesDeleteQueryParamsArgs | undefined>;
+            /**
+             * Query params for the read operation.
+             */
+            read?: pulumi.Input<inputs.apps.v1.MachinesReadQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface MachinesReadQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+            /**
+             * Include machine lease
+             */
+            includeLeases?: pulumi.Input<boolean | undefined>;
+            /**
+             * 26-character Machine version ID; returns that version of the Machine instead of the current one
+             */
+            version?: pulumi.Input<string | undefined>;
         }
 
         /**
@@ -2936,68 +2979,6 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
-        export interface VolumeCreateQueryParamsArgs {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface VolumeDeleteQueryParamsArgs {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface VolumePutQueryParamsArgs {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        }
-
-        /**
-         * Query params for each of the operations of the resource.
-         */
-        export interface VolumeQueryParamsArgs {
-            /**
-             * Query params for the create operation.
-             */
-            create?: pulumi.Input<inputs.apps.v1.VolumeCreateQueryParamsArgs | undefined>;
-            /**
-             * Query params for the delete operation.
-             */
-            delete?: pulumi.Input<inputs.apps.v1.VolumeDeleteQueryParamsArgs | undefined>;
-            /**
-             * Query params for the put operation.
-             */
-            put?: pulumi.Input<inputs.apps.v1.VolumePutQueryParamsArgs | undefined>;
-            /**
-             * Query params for the read operation.
-             */
-            read?: pulumi.Input<inputs.apps.v1.VolumeReadQueryParamsArgs | undefined>;
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface VolumeReadQueryParamsArgs {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        }
-
-        /**
-         * Query params for the API request.
-         */
         export interface VolumeSnapshotCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -3013,6 +2994,26 @@ export namespace apps {
              * Query params for the create operation.
              */
             create?: pulumi.Input<inputs.apps.v1.VolumeSnapshotCreateQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface VolumesCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface VolumesCreateQueryParamsArgs {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         }
 
         /**
@@ -3047,6 +3048,26 @@ export namespace apps {
              * Query params for the put operation.
              */
             put?: pulumi.Input<inputs.apps.v1.VolumesExtendPutQueryParamsArgs | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface VolumesQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: inputs.apps.v1.VolumesCreateQueryParams;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface VolumesQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.apps.v1.VolumesCreateQueryParamsArgs | undefined>;
         }
 
     }
@@ -3742,7 +3763,7 @@ export namespace postgres {
         /**
          * Query params for the API request.
          */
-        export interface PostgresDatabaseCreateQueryParamsArgs {
+        export interface PostgresDatabasesCreateQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -3752,25 +3773,11 @@ export namespace postgres {
         /**
          * Query params for the API request.
          */
-        export interface PostgresDatabaseDeleteQueryParamsArgs {
+        export interface PostgresDatabasesDeleteQueryParamsArgs {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-        }
-
-        /**
-         * Query params for each of the operations of the resource.
-         */
-        export interface PostgresDatabaseQueryParamsArgs {
-            /**
-             * Query params for the create operation.
-             */
-            create?: pulumi.Input<inputs.postgres.v1.PostgresDatabaseCreateQueryParamsArgs | undefined>;
-            /**
-             * Query params for the delete operation.
-             */
-            delete?: pulumi.Input<inputs.postgres.v1.PostgresDatabaseDeleteQueryParamsArgs | undefined>;
         }
 
         /**
@@ -3781,6 +3788,20 @@ export namespace postgres {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface PostgresDatabasesQueryParamsArgs {
+            /**
+             * Query params for the create operation.
+             */
+            create?: pulumi.Input<inputs.postgres.v1.PostgresDatabasesCreateQueryParamsArgs | undefined>;
+            /**
+             * Query params for the delete operation.
+             */
+            delete?: pulumi.Input<inputs.postgres.v1.PostgresDatabasesDeleteQueryParamsArgs | undefined>;
         }
 
         /**

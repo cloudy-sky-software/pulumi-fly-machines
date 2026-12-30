@@ -2124,30 +2124,6 @@ export namespace apps {
             stopConfig?: outputs.apps.v1.FlyMachineConfigStopConfig;
         }
 
-        /**
-         * Query params for the API request.
-         */
-        export interface MachineCreateQueryParams {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: {[key: string]: string};
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface MachineDeleteQueryParams {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: {[key: string]: string};
-            /**
-             * Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-             */
-            force?: boolean;
-        }
-
         export interface MachineEvent {
             /**
              * Unique ID of the event (a ULID).
@@ -2342,56 +2318,6 @@ export namespace apps {
             owner?: string;
         }
 
-        /**
-         * Query params for the API request.
-         */
-        export interface MachinePutQueryParams {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: {[key: string]: string};
-        }
-
-        /**
-         * Query params for each of the operations of the resource.
-         */
-        export interface MachineQueryParams {
-            /**
-             * Query params for the create operation.
-             */
-            create?: outputs.apps.v1.MachineCreateQueryParams;
-            /**
-             * Query params for the delete operation.
-             */
-            delete?: outputs.apps.v1.MachineDeleteQueryParams;
-            /**
-             * Query params for the put operation.
-             */
-            put?: outputs.apps.v1.MachinePutQueryParams;
-            /**
-             * Query params for the read operation.
-             */
-            read?: outputs.apps.v1.MachineReadQueryParams;
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface MachineReadQueryParams {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: {[key: string]: string};
-            /**
-             * Include machine lease
-             */
-            includeLeases?: boolean;
-            /**
-             * 26-character Machine version ID; returns that version of the Machine instead of the current one
-             */
-            version?: string;
-        }
-
         export interface MachineVersion {
             /**
              * The configuration of that version, as provided by the create or update request.
@@ -2538,6 +2464,30 @@ export namespace apps {
         /**
          * Query params for the API request.
          */
+        export interface MachinesCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface MachinesDeleteQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+             */
+            force?: boolean;
+        }
+
+        /**
+         * Query params for the API request.
+         */
         export interface MachinesExecCreateQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
@@ -2573,6 +2523,51 @@ export namespace apps {
              * What to count: `connections` (default) or `requests`
              */
             type?: string;
+        }
+
+        /**
+         * The image the Machine runs, as resolved when it was last created or updated.
+         */
+        export interface MachinesImageRef {
+            /**
+             * Content digest of the image (`sha256:...`).
+             */
+            digest?: string;
+            /**
+             * The image's OCI labels.
+             */
+            labels?: {[key: string]: string};
+            /**
+             * Registry host of the image, such as `registry.fly.io`.
+             */
+            registry?: string;
+            /**
+             * Repository of the image within the registry, such as `library/nginx`.
+             */
+            repository?: string;
+            /**
+             * Tag the image was referenced by, if any.
+             */
+            tag?: string;
+        }
+
+        /**
+         * The lease currently held on the Machine. Only returned when `include_leases=true`
+         * was requested and a lease is held.
+         */
+        export interface MachinesLease {
+            /**
+             * Description given when the lease was acquired.
+             */
+            description?: string;
+            /**
+             * When the lease expires, in Unix seconds.
+             */
+            expiresAt?: number;
+            /**
+             * Email address of the user who acquired the lease.
+             */
+            owner?: string;
         }
 
         /**
@@ -2741,6 +2736,42 @@ export namespace apps {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface MachinesQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.apps.v1.MachinesCreateQueryParams;
+            /**
+             * Query params for the delete operation.
+             */
+            delete?: outputs.apps.v1.MachinesDeleteQueryParams;
+            /**
+             * Query params for the read operation.
+             */
+            read?: outputs.apps.v1.MachinesReadQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface MachinesReadQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
+            /**
+             * Include machine lease
+             */
+            includeLeases?: boolean;
+            /**
+             * 26-character Machine version ID; returns that version of the Machine instead of the current one
+             */
+            version?: string;
         }
 
         /**
@@ -3365,68 +3396,6 @@ export namespace apps {
             zone?: string;
         }
 
-        /**
-         * Query params for the API request.
-         */
-        export interface VolumeCreateQueryParams {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: {[key: string]: string};
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface VolumeDeleteQueryParams {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: {[key: string]: string};
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface VolumePutQueryParams {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: {[key: string]: string};
-        }
-
-        /**
-         * Query params for each of the operations of the resource.
-         */
-        export interface VolumeQueryParams {
-            /**
-             * Query params for the create operation.
-             */
-            create?: outputs.apps.v1.VolumeCreateQueryParams;
-            /**
-             * Query params for the delete operation.
-             */
-            delete?: outputs.apps.v1.VolumeDeleteQueryParams;
-            /**
-             * Query params for the put operation.
-             */
-            put?: outputs.apps.v1.VolumePutQueryParams;
-            /**
-             * Query params for the read operation.
-             */
-            read?: outputs.apps.v1.VolumeReadQueryParams;
-        }
-
-        /**
-         * Query params for the API request.
-         */
-        export interface VolumeReadQueryParams {
-            /**
-             * Additional query params to send with the request that are not defined in the API spec.
-             */
-            additionalParams?: {[key: string]: string};
-        }
-
         export interface VolumeSnapshot {
             /**
              * When the snapshot finished, in RFC 3339 format. The zero time
@@ -3478,6 +3447,16 @@ export namespace apps {
              * Query params for the create operation.
              */
             create?: outputs.apps.v1.VolumeSnapshotCreateQueryParams;
+        }
+
+        /**
+         * Query params for the API request.
+         */
+        export interface VolumesCreateQueryParams {
+            /**
+             * Additional query params to send with the request that are not defined in the API spec.
+             */
+            additionalParams?: {[key: string]: string};
         }
 
         /**
@@ -3630,6 +3609,16 @@ export namespace apps {
              * hosts.
              */
             zone?: string;
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface VolumesQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.apps.v1.VolumesCreateQueryParams;
         }
 
     }
@@ -4349,7 +4338,7 @@ export namespace postgres {
         /**
          * Query params for the API request.
          */
-        export interface PostgresDatabaseCreateQueryParams {
+        export interface PostgresDatabasesCreateQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
@@ -4359,25 +4348,11 @@ export namespace postgres {
         /**
          * Query params for the API request.
          */
-        export interface PostgresDatabaseDeleteQueryParams {
+        export interface PostgresDatabasesDeleteQueryParams {
             /**
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: {[key: string]: string};
-        }
-
-        /**
-         * Query params for each of the operations of the resource.
-         */
-        export interface PostgresDatabaseQueryParams {
-            /**
-             * Query params for the create operation.
-             */
-            create?: outputs.postgres.v1.PostgresDatabaseCreateQueryParams;
-            /**
-             * Query params for the delete operation.
-             */
-            delete?: outputs.postgres.v1.PostgresDatabaseDeleteQueryParams;
         }
 
         /**
@@ -4388,6 +4363,20 @@ export namespace postgres {
              * Additional query params to send with the request that are not defined in the API spec.
              */
             additionalParams?: {[key: string]: string};
+        }
+
+        /**
+         * Query params for each of the operations of the resource.
+         */
+        export interface PostgresDatabasesQueryParams {
+            /**
+             * Query params for the create operation.
+             */
+            create?: outputs.postgres.v1.PostgresDatabasesCreateQueryParams;
+            /**
+             * Query params for the delete operation.
+             */
+            delete?: outputs.postgres.v1.PostgresDatabasesDeleteQueryParams;
         }
 
         /**

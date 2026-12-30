@@ -75,10 +75,10 @@ export type PostgresBackup = import("./postgresBackup").PostgresBackup;
 export const PostgresBackup: typeof import("./postgresBackup").PostgresBackup = null as any;
 utilities.lazyLoad(exports, ["PostgresBackup"], () => require("./postgresBackup"));
 
-export { PostgresDatabaseArgs } from "./postgresDatabase";
-export type PostgresDatabase = import("./postgresDatabase").PostgresDatabase;
-export const PostgresDatabase: typeof import("./postgresDatabase").PostgresDatabase = null as any;
-utilities.lazyLoad(exports, ["PostgresDatabase"], () => require("./postgresDatabase"));
+export { PostgresDatabasesArgs } from "./postgresDatabases";
+export type PostgresDatabases = import("./postgresDatabases").PostgresDatabases;
+export const PostgresDatabases: typeof import("./postgresDatabases").PostgresDatabases = null as any;
+utilities.lazyLoad(exports, ["PostgresDatabases"], () => require("./postgresDatabases"));
 
 export { PostgresDatabasesQueryArgs } from "./postgresDatabasesQuery";
 export type PostgresDatabasesQuery = import("./postgresDatabasesQuery").PostgresDatabasesQuery;
@@ -129,8 +129,8 @@ const _module = {
                 return new PostgresAttachment(name, <any>undefined, { urn })
             case "fly-machines:postgres/v1:PostgresBackup":
                 return new PostgresBackup(name, <any>undefined, { urn })
-            case "fly-machines:postgres/v1:PostgresDatabase":
-                return new PostgresDatabase(name, <any>undefined, { urn })
+            case "fly-machines:postgres/v1:PostgresDatabases":
+                return new PostgresDatabases(name, <any>undefined, { urn })
             case "fly-machines:postgres/v1:PostgresDatabasesQuery":
                 return new PostgresDatabasesQuery(name, <any>undefined, { urn })
             case "fly-machines:postgres/v1:PostgresExtension":

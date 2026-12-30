@@ -4751,88 +4751,88 @@ func (o VolumeHostStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Cont
 
 // Kind of volume: `local` for regular volumes, or `cache` for volumes that hold
 // disposable data and support neither snapshots nor restores.
-type VolumeTypeEnum string
+type VolumeType string
 
 const (
-	VolumeTypeEnumLocal = VolumeTypeEnum("local")
-	VolumeTypeEnumCache = VolumeTypeEnum("cache")
+	VolumeTypeLocal = VolumeType("local")
+	VolumeTypeCache = VolumeType("cache")
 )
 
-type VolumeTypeEnumOutput struct{ *pulumi.OutputState }
+type VolumeTypeOutput struct{ *pulumi.OutputState }
 
-func (VolumeTypeEnumOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*VolumeTypeEnum)(nil)).Elem()
+func (VolumeTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeType)(nil)).Elem()
 }
 
-func (o VolumeTypeEnumOutput) ToVolumeTypeEnumOutput() VolumeTypeEnumOutput {
+func (o VolumeTypeOutput) ToVolumeTypeOutput() VolumeTypeOutput {
 	return o
 }
 
-func (o VolumeTypeEnumOutput) ToVolumeTypeEnumOutputWithContext(ctx context.Context) VolumeTypeEnumOutput {
+func (o VolumeTypeOutput) ToVolumeTypeOutputWithContext(ctx context.Context) VolumeTypeOutput {
 	return o
 }
 
-func (o VolumeTypeEnumOutput) ToVolumeTypeEnumPtrOutput() VolumeTypeEnumPtrOutput {
-	return o.ToVolumeTypeEnumPtrOutputWithContext(context.Background())
+func (o VolumeTypeOutput) ToVolumeTypePtrOutput() VolumeTypePtrOutput {
+	return o.ToVolumeTypePtrOutputWithContext(context.Background())
 }
 
-func (o VolumeTypeEnumOutput) ToVolumeTypeEnumPtrOutputWithContext(ctx context.Context) VolumeTypeEnumPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeTypeEnum) *VolumeTypeEnum {
+func (o VolumeTypeOutput) ToVolumeTypePtrOutputWithContext(ctx context.Context) VolumeTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeType) *VolumeType {
 		return &v
-	}).(VolumeTypeEnumPtrOutput)
+	}).(VolumeTypePtrOutput)
 }
 
-func (o VolumeTypeEnumOutput) ToStringOutput() pulumi.StringOutput {
+func (o VolumeTypeOutput) ToStringOutput() pulumi.StringOutput {
 	return o.ToStringOutputWithContext(context.Background())
 }
 
-func (o VolumeTypeEnumOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e VolumeTypeEnum) string {
+func (o VolumeTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VolumeType) string {
 		return string(e)
 	}).(pulumi.StringOutput)
 }
 
-func (o VolumeTypeEnumOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o VolumeTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o VolumeTypeEnumOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e VolumeTypeEnum) *string {
+func (o VolumeTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VolumeType) *string {
 		v := string(e)
 		return &v
 	}).(pulumi.StringPtrOutput)
 }
 
-type VolumeTypeEnumPtrOutput struct{ *pulumi.OutputState }
+type VolumeTypePtrOutput struct{ *pulumi.OutputState }
 
-func (VolumeTypeEnumPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**VolumeTypeEnum)(nil)).Elem()
+func (VolumeTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumeType)(nil)).Elem()
 }
 
-func (o VolumeTypeEnumPtrOutput) ToVolumeTypeEnumPtrOutput() VolumeTypeEnumPtrOutput {
+func (o VolumeTypePtrOutput) ToVolumeTypePtrOutput() VolumeTypePtrOutput {
 	return o
 }
 
-func (o VolumeTypeEnumPtrOutput) ToVolumeTypeEnumPtrOutputWithContext(ctx context.Context) VolumeTypeEnumPtrOutput {
+func (o VolumeTypePtrOutput) ToVolumeTypePtrOutputWithContext(ctx context.Context) VolumeTypePtrOutput {
 	return o
 }
 
-func (o VolumeTypeEnumPtrOutput) Elem() VolumeTypeEnumOutput {
-	return o.ApplyT(func(v *VolumeTypeEnum) VolumeTypeEnum {
+func (o VolumeTypePtrOutput) Elem() VolumeTypeOutput {
+	return o.ApplyT(func(v *VolumeType) VolumeType {
 		if v != nil {
 			return *v
 		}
-		var ret VolumeTypeEnum
+		var ret VolumeType
 		return ret
-	}).(VolumeTypeEnumOutput)
+	}).(VolumeTypeOutput)
 }
 
-func (o VolumeTypeEnumPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+func (o VolumeTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
 	return o.ToStringPtrOutputWithContext(context.Background())
 }
 
-func (o VolumeTypeEnumPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, e *VolumeTypeEnum) *string {
+func (o VolumeTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *VolumeType) *string {
 		if e == nil {
 			return nil
 		}
@@ -4952,6 +4952,6 @@ func init() {
 	pulumi.RegisterOutputType(TypePtrOutput{})
 	pulumi.RegisterOutputType(VolumeHostStatusOutput{})
 	pulumi.RegisterOutputType(VolumeHostStatusPtrOutput{})
-	pulumi.RegisterOutputType(VolumeTypeEnumOutput{})
-	pulumi.RegisterOutputType(VolumeTypeEnumPtrOutput{})
+	pulumi.RegisterOutputType(VolumeTypeOutput{})
+	pulumi.RegisterOutputType(VolumeTypePtrOutput{})
 }

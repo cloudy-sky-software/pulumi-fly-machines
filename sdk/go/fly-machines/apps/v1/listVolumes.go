@@ -29,7 +29,7 @@ type ListVolumesArgs struct {
 }
 
 type ListVolumesResult struct {
-	Items []VolumeType `pulumi:"items"`
+	Items []Volume `pulumi:"items"`
 }
 
 func ListVolumesOutput(ctx *pulumi.Context, args ListVolumesOutputArgs, opts ...pulumi.InvokeOption) ListVolumesResultOutput {
@@ -62,8 +62,8 @@ func (o ListVolumesResultOutput) ToListVolumesResultOutputWithContext(ctx contex
 	return o
 }
 
-func (o ListVolumesResultOutput) Items() VolumeTypeArrayOutput {
-	return o.ApplyT(func(v ListVolumesResult) []VolumeType { return v.Items }).(VolumeTypeArrayOutput)
+func (o ListVolumesResultOutput) Items() VolumeArrayOutput {
+	return o.ApplyT(func(v ListVolumesResult) []Volume { return v.Items }).(VolumeArrayOutput)
 }
 
 func init() {

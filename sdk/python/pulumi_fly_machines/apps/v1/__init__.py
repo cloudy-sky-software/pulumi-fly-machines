@@ -13,6 +13,7 @@ from .app_certificates_check import *
 from .app_certificates_custom import *
 from .app_ipassignment import *
 from .execute_app_deploy_token import *
+from .execute_machine import *
 from .execute_machines_cordon import *
 from .execute_machines_exec import *
 from .execute_machines_release_lease import *
@@ -22,9 +23,10 @@ from .execute_secretkey_encrypt import *
 from .execute_secretkey_generate import *
 from .execute_secretkey_sign import *
 from .execute_secretkey_verify import *
+from .execute_volumes import *
 from .get_app import *
-from .get_app_certificate import *
-from .get_machine import *
+from .get_app_certificates import *
+from .get_machines import *
 from .get_machines_lease import *
 from .get_machines_memory import *
 from .get_machines_metadata import *
@@ -44,7 +46,7 @@ from .list_secretkeys import *
 from .list_secrets import *
 from .list_volumes import *
 from .list_volumes_snapshots import *
-from .machine import *
+from .machines import *
 from .machines_lease import *
 from .machines_memory_limit import *
 from .machines_metadata import *
@@ -59,7 +61,6 @@ from .machines_uncordon import *
 from .secret import *
 from .secretkey import *
 from .secrets import *
-from .volume import *
 from .volume_snapshot import *
 from .volumes_extend import *
 from ._inputs import *

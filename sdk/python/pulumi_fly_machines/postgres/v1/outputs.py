@@ -33,10 +33,10 @@ __all__ = [
     'PostgresClusterSummary',
     'PostgresCreateQueryParams',
     'PostgresDatabase',
-    'PostgresDatabaseCreateQueryParams',
-    'PostgresDatabaseDeleteQueryParams',
-    'PostgresDatabaseQueryParams',
+    'PostgresDatabasesCreateQueryParams',
+    'PostgresDatabasesDeleteQueryParams',
     'PostgresDatabasesQueryCreateQueryParams',
+    'PostgresDatabasesQueryParams',
     'PostgresDatabasesQueryQueryParams',
     'PostgresDeleteQueryParams',
     'PostgresExtension',
@@ -1121,7 +1121,7 @@ class PostgresDatabase(dict):
 
 
 @pulumi.output_type
-class PostgresDatabaseCreateQueryParams(dict):
+class PostgresDatabasesCreateQueryParams(dict):
     """
     Query params for the API request.
     """
@@ -1132,14 +1132,14 @@ class PostgresDatabaseCreateQueryParams(dict):
             suggest = "additional_params"
 
         if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in PostgresDatabaseCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+            pulumi.log.warn(f"Key '{key}' not found in PostgresDatabasesCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
 
     def __getitem__(self, key: str) -> Any:
-        PostgresDatabaseCreateQueryParams.__key_warning(key)
+        PostgresDatabasesCreateQueryParams.__key_warning(key)
         return super().__getitem__(key)
 
     def get(self, key: str, default = None) -> Any:
-        PostgresDatabaseCreateQueryParams.__key_warning(key)
+        PostgresDatabasesCreateQueryParams.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
@@ -1162,7 +1162,7 @@ class PostgresDatabaseCreateQueryParams(dict):
 
 
 @pulumi.output_type
-class PostgresDatabaseDeleteQueryParams(dict):
+class PostgresDatabasesDeleteQueryParams(dict):
     """
     Query params for the API request.
     """
@@ -1173,14 +1173,14 @@ class PostgresDatabaseDeleteQueryParams(dict):
             suggest = "additional_params"
 
         if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in PostgresDatabaseDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
+            pulumi.log.warn(f"Key '{key}' not found in PostgresDatabasesDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
 
     def __getitem__(self, key: str) -> Any:
-        PostgresDatabaseDeleteQueryParams.__key_warning(key)
+        PostgresDatabasesDeleteQueryParams.__key_warning(key)
         return super().__getitem__(key)
 
     def get(self, key: str, default = None) -> Any:
-        PostgresDatabaseDeleteQueryParams.__key_warning(key)
+        PostgresDatabasesDeleteQueryParams.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
@@ -1200,42 +1200,6 @@ class PostgresDatabaseDeleteQueryParams(dict):
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
-
-
-@pulumi.output_type
-class PostgresDatabaseQueryParams(dict):
-    """
-    Query params for each of the operations of the resource.
-    """
-    def __init__(__self__, *,
-                 create: Optional['outputs.PostgresDatabaseCreateQueryParams'] = None,
-                 delete: Optional['outputs.PostgresDatabaseDeleteQueryParams'] = None):
-        """
-        Query params for each of the operations of the resource.
-
-        :param 'PostgresDatabaseCreateQueryParams' create: Query params for the create operation.
-        :param 'PostgresDatabaseDeleteQueryParams' delete: Query params for the delete operation.
-        """
-        if create is not None:
-            pulumi.set(__self__, "create", create)
-        if delete is not None:
-            pulumi.set(__self__, "delete", delete)
-
-    @_builtins.property
-    @pulumi.getter
-    def create(self) -> Optional['outputs.PostgresDatabaseCreateQueryParams']:
-        """
-        Query params for the create operation.
-        """
-        return pulumi.get(self, "create")
-
-    @_builtins.property
-    @pulumi.getter
-    def delete(self) -> Optional['outputs.PostgresDatabaseDeleteQueryParams']:
-        """
-        Query params for the delete operation.
-        """
-        return pulumi.get(self, "delete")
 
 
 @pulumi.output_type
@@ -1277,6 +1241,42 @@ class PostgresDatabasesQueryCreateQueryParams(dict):
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class PostgresDatabasesQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.PostgresDatabasesCreateQueryParams'] = None,
+                 delete: Optional['outputs.PostgresDatabasesDeleteQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'PostgresDatabasesCreateQueryParams' create: Query params for the create operation.
+        :param 'PostgresDatabasesDeleteQueryParams' delete: Query params for the delete operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.PostgresDatabasesCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional['outputs.PostgresDatabasesDeleteQueryParams']:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
 
 
 @pulumi.output_type

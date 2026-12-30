@@ -50,14 +50,14 @@ __all__ = [
     'PostgresBackupQueryParamsArgsDict',
     'PostgresCreateQueryParamsArgs',
     'PostgresCreateQueryParamsArgsDict',
-    'PostgresDatabaseCreateQueryParamsArgs',
-    'PostgresDatabaseCreateQueryParamsArgsDict',
-    'PostgresDatabaseDeleteQueryParamsArgs',
-    'PostgresDatabaseDeleteQueryParamsArgsDict',
-    'PostgresDatabaseQueryParamsArgs',
-    'PostgresDatabaseQueryParamsArgsDict',
+    'PostgresDatabasesCreateQueryParamsArgs',
+    'PostgresDatabasesCreateQueryParamsArgsDict',
+    'PostgresDatabasesDeleteQueryParamsArgs',
+    'PostgresDatabasesDeleteQueryParamsArgsDict',
     'PostgresDatabasesQueryCreateQueryParamsArgs',
     'PostgresDatabasesQueryCreateQueryParamsArgsDict',
+    'PostgresDatabasesQueryParamsArgs',
+    'PostgresDatabasesQueryParamsArgsDict',
     'PostgresDatabasesQueryQueryParamsArgs',
     'PostgresDatabasesQueryQueryParamsArgsDict',
     'PostgresDeleteQueryParamsArgs',
@@ -799,7 +799,7 @@ class PostgresCreateQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class PostgresDatabaseCreateQueryParamsArgsDict(TypedDict):
+class PostgresDatabasesCreateQueryParamsArgsDict(TypedDict):
     """
     Query params for the API request.
     """
@@ -809,7 +809,7 @@ class PostgresDatabaseCreateQueryParamsArgsDict(TypedDict):
     """
 
 @pulumi.input_type
-class PostgresDatabaseCreateQueryParamsArgs:
+class PostgresDatabasesCreateQueryParamsArgs:
     def __init__(__self__, *,
                  additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
@@ -833,7 +833,7 @@ class PostgresDatabaseCreateQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class PostgresDatabaseDeleteQueryParamsArgsDict(TypedDict):
+class PostgresDatabasesDeleteQueryParamsArgsDict(TypedDict):
     """
     Query params for the API request.
     """
@@ -843,7 +843,7 @@ class PostgresDatabaseDeleteQueryParamsArgsDict(TypedDict):
     """
 
 @pulumi.input_type
-class PostgresDatabaseDeleteQueryParamsArgs:
+class PostgresDatabasesDeleteQueryParamsArgs:
     def __init__(__self__, *,
                  additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
@@ -865,60 +865,6 @@ class PostgresDatabaseDeleteQueryParamsArgs:
     @additional_params.setter
     def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
-
-
-class PostgresDatabaseQueryParamsArgsDict(TypedDict):
-    """
-    Query params for each of the operations of the resource.
-    """
-    create: NotRequired[pulumi.Input[Optional['PostgresDatabaseCreateQueryParamsArgsDict']]]
-    """
-    Query params for the create operation.
-    """
-    delete: NotRequired[pulumi.Input[Optional['PostgresDatabaseDeleteQueryParamsArgsDict']]]
-    """
-    Query params for the delete operation.
-    """
-
-@pulumi.input_type
-class PostgresDatabaseQueryParamsArgs:
-    def __init__(__self__, *,
-                 create: pulumi.Input[Optional['PostgresDatabaseCreateQueryParamsArgs']] = None,
-                 delete: pulumi.Input[Optional['PostgresDatabaseDeleteQueryParamsArgs']] = None):
-        """
-        Query params for each of the operations of the resource.
-
-        :param pulumi.Input['PostgresDatabaseCreateQueryParamsArgs'] create: Query params for the create operation.
-        :param pulumi.Input['PostgresDatabaseDeleteQueryParamsArgs'] delete: Query params for the delete operation.
-        """
-        if create is not None:
-            pulumi.set(__self__, "create", create)
-        if delete is not None:
-            pulumi.set(__self__, "delete", delete)
-
-    @_builtins.property
-    @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['PostgresDatabaseCreateQueryParamsArgs']]:
-        """
-        Query params for the create operation.
-        """
-        return pulumi.get(self, "create")
-
-    @create.setter
-    def create(self, value: pulumi.Input[Optional['PostgresDatabaseCreateQueryParamsArgs']]):
-        pulumi.set(self, "create", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def delete(self) -> pulumi.Input[Optional['PostgresDatabaseDeleteQueryParamsArgs']]:
-        """
-        Query params for the delete operation.
-        """
-        return pulumi.get(self, "delete")
-
-    @delete.setter
-    def delete(self, value: pulumi.Input[Optional['PostgresDatabaseDeleteQueryParamsArgs']]):
-        pulumi.set(self, "delete", value)
 
 
 class PostgresDatabasesQueryCreateQueryParamsArgsDict(TypedDict):
@@ -953,6 +899,60 @@ class PostgresDatabasesQueryCreateQueryParamsArgs:
     @additional_params.setter
     def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
+
+
+class PostgresDatabasesQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['PostgresDatabasesCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    delete: NotRequired[pulumi.Input[Optional['PostgresDatabasesDeleteQueryParamsArgsDict']]]
+    """
+    Query params for the delete operation.
+    """
+
+@pulumi.input_type
+class PostgresDatabasesQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['PostgresDatabasesCreateQueryParamsArgs']] = None,
+                 delete: pulumi.Input[Optional['PostgresDatabasesDeleteQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['PostgresDatabasesCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['PostgresDatabasesDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['PostgresDatabasesCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['PostgresDatabasesCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional['PostgresDatabasesDeleteQueryParamsArgs']]:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional['PostgresDatabasesDeleteQueryParamsArgs']]):
+        pulumi.set(self, "delete", value)
 
 
 class PostgresDatabasesQueryQueryParamsArgsDict(TypedDict):

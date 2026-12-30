@@ -43,7 +43,7 @@ _utilities.register(
    "fly-machines:apps/v1:AppCertificatesCheck": "AppCertificatesCheck",
    "fly-machines:apps/v1:AppCertificatesCustom": "AppCertificatesCustom",
    "fly-machines:apps/v1:AppIPAssignment": "AppIPAssignment",
-   "fly-machines:apps/v1:Machine": "Machine",
+   "fly-machines:apps/v1:Machines": "Machines",
    "fly-machines:apps/v1:MachinesLease": "MachinesLease",
    "fly-machines:apps/v1:MachinesMemoryLimit": "MachinesMemoryLimit",
    "fly-machines:apps/v1:MachinesMetadata": "MachinesMetadata",
@@ -58,7 +58,6 @@ _utilities.register(
    "fly-machines:apps/v1:Secret": "Secret",
    "fly-machines:apps/v1:Secretkey": "Secretkey",
    "fly-machines:apps/v1:Secrets": "Secrets",
-   "fly-machines:apps/v1:Volume": "Volume",
    "fly-machines:apps/v1:VolumeSnapshot": "VolumeSnapshot",
    "fly-machines:apps/v1:VolumesExtend": "VolumesExtend"
   }
@@ -71,7 +70,7 @@ _utilities.register(
    "fly-machines:postgres/v1:Postgres": "Postgres",
    "fly-machines:postgres/v1:PostgresAttachment": "PostgresAttachment",
    "fly-machines:postgres/v1:PostgresBackup": "PostgresBackup",
-   "fly-machines:postgres/v1:PostgresDatabase": "PostgresDatabase",
+   "fly-machines:postgres/v1:PostgresDatabases": "PostgresDatabases",
    "fly-machines:postgres/v1:PostgresDatabasesQuery": "PostgresDatabasesQuery",
    "fly-machines:postgres/v1:PostgresExtension": "PostgresExtension",
    "fly-machines:postgres/v1:PostgresFork": "PostgresFork",

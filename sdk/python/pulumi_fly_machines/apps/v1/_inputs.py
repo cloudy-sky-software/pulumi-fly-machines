@@ -50,8 +50,8 @@ __all__ = [
     'AppQueryParamsArgsDict',
     'AppReadQueryParamsArgs',
     'AppReadQueryParamsArgsDict',
-    'ComputeArgs',
-    'ComputeArgsDict',
+    'Compute',
+    'ComputeDict',
     'ConfigArgs',
     'ConfigArgsDict',
     'FlyContainerConfigArgs',
@@ -124,12 +124,10 @@ __all__ = [
     'FlyReplayCacheArgsDict',
     'FlyStaticArgs',
     'FlyStaticArgsDict',
-    'GetAppCertificateQueryParams',
-    'GetAppCertificateQueryParamsDict',
+    'GetAppCertificatesQueryParams',
+    'GetAppCertificatesQueryParamsDict',
     'GetAppQueryParams',
     'GetAppQueryParamsDict',
-    'GetMachineQueryParams',
-    'GetMachineQueryParamsDict',
     'GetMachinesLeaseQueryParams',
     'GetMachinesLeaseQueryParamsDict',
     'GetMachinesMemoryQueryParams',
@@ -138,6 +136,8 @@ __all__ = [
     'GetMachinesMetadataKeyQueryParamsDict',
     'GetMachinesMetadataQueryParams',
     'GetMachinesMetadataQueryParamsDict',
+    'GetMachinesQueryParams',
+    'GetMachinesQueryParamsDict',
     'GetMachinesWaitQueryParams',
     'GetMachinesWaitQueryParamsDict',
     'GetSecretQueryParams',
@@ -170,20 +170,14 @@ __all__ = [
     'ListVolumesQueryParamsDict',
     'ListVolumesSnapshotsQueryParams',
     'ListVolumesSnapshotsQueryParamsDict',
-    'MachineCreateQueryParamsArgs',
-    'MachineCreateQueryParamsArgsDict',
-    'MachineDeleteQueryParamsArgs',
-    'MachineDeleteQueryParamsArgsDict',
-    'MachinePutQueryParamsArgs',
-    'MachinePutQueryParamsArgsDict',
-    'MachineQueryParamsArgs',
-    'MachineQueryParamsArgsDict',
-    'MachineReadQueryParamsArgs',
-    'MachineReadQueryParamsArgsDict',
     'MachinesCordonCreateQueryParams',
     'MachinesCordonCreateQueryParamsDict',
     'MachinesCordonQueryParams',
     'MachinesCordonQueryParamsDict',
+    'MachinesCreateQueryParamsArgs',
+    'MachinesCreateQueryParamsArgsDict',
+    'MachinesDeleteQueryParamsArgs',
+    'MachinesDeleteQueryParamsArgsDict',
     'MachinesExecCreateQueryParams',
     'MachinesExecCreateQueryParamsDict',
     'MachinesExecQueryParams',
@@ -218,6 +212,10 @@ __all__ = [
     'MachinesMetadataReadQueryParamsArgsDict',
     'MachinesMetadataUpdateQueryParamsArgs',
     'MachinesMetadataUpdateQueryParamsArgsDict',
+    'MachinesQueryParamsArgs',
+    'MachinesQueryParamsArgsDict',
+    'MachinesReadQueryParamsArgs',
+    'MachinesReadQueryParamsArgsDict',
     'MachinesReclaimMemoryCreateQueryParamsArgs',
     'MachinesReclaimMemoryCreateQueryParamsArgsDict',
     'MachinesReclaimMemoryQueryParamsArgs',
@@ -292,26 +290,20 @@ __all__ = [
     'SecretsQueryParamsArgsDict',
     'SecretsUpdateQueryParamsArgs',
     'SecretsUpdateQueryParamsArgsDict',
-    'VolumeCreateQueryParamsArgs',
-    'VolumeCreateQueryParamsArgsDict',
-    'VolumeDeleteQueryParamsArgs',
-    'VolumeDeleteQueryParamsArgsDict',
-    'VolumePutQueryParamsArgs',
-    'VolumePutQueryParamsArgsDict',
-    'VolumeQueryParamsArgs',
-    'VolumeQueryParamsArgsDict',
-    'VolumeReadQueryParamsArgs',
-    'VolumeReadQueryParamsArgsDict',
     'VolumeSnapshotCreateQueryParamsArgs',
     'VolumeSnapshotCreateQueryParamsArgsDict',
     'VolumeSnapshotQueryParamsArgs',
     'VolumeSnapshotQueryParamsArgsDict',
+    'VolumesCreateQueryParams',
+    'VolumesCreateQueryParamsDict',
     'VolumesExtendCreateQueryParamsArgs',
     'VolumesExtendCreateQueryParamsArgsDict',
     'VolumesExtendPutQueryParamsArgs',
     'VolumesExtendPutQueryParamsArgsDict',
     'VolumesExtendQueryParamsArgs',
     'VolumesExtendQueryParamsArgsDict',
+    'VolumesQueryParams',
+    'VolumesQueryParamsDict',
 ]
 
 class AppCertificatesAcmeCreateQueryParamsArgsDict(TypedDict):
@@ -992,7 +984,7 @@ class AppReadQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class ComputeArgsDict(TypedDict):
+class ComputeDict(TypedDict):
     """
     Requirements of the Machine that will use the volume, so that the volume is placed on a
     host that can run it. Uses `cpus`, `memory_mb`, `cpu_kind`, `host_dedication_id`, and
@@ -1049,7 +1041,7 @@ class ComputeArgsDict(TypedDict):
     """
 
 @pulumi.input_type
-class ComputeArgs:
+class Compute:
     def __init__(__self__, *,
                  cpu_kind: pulumi.Input[Optional[_builtins.str]] = None,
                  cpus: pulumi.Input[Optional[_builtins.int]] = None,
@@ -5763,7 +5755,7 @@ class FlyStaticArgs:
         pulumi.set(self, "tigris_bucket", value)
 
 
-class GetAppCertificateQueryParamsDict(TypedDict):
+class GetAppCertificatesQueryParamsDict(TypedDict):
     """
     Query params for the API request.
     """
@@ -5773,7 +5765,7 @@ class GetAppCertificateQueryParamsDict(TypedDict):
     """
 
 @pulumi.input_type
-class GetAppCertificateQueryParams:
+class GetAppCertificatesQueryParams:
     def __init__(__self__, *,
                  additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
@@ -5829,80 +5821,6 @@ class GetAppQueryParams:
     @additional_params.setter
     def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
-
-
-class GetMachineQueryParamsDict(TypedDict):
-    """
-    Query params for the API request.
-    """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Additional query params to send with the request that are not defined in the API spec.
-    """
-    include_leases: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Include machine lease
-    """
-    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    26-character Machine version ID; returns that version of the Machine instead of the current one
-    """
-
-@pulumi.input_type
-class GetMachineQueryParams:
-    def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 include_leases: pulumi.Input[Optional[_builtins.bool]] = None,
-                 version: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        Query params for the API request.
-
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param pulumi.Input[_builtins.bool] include_leases: Include machine lease
-        :param pulumi.Input[_builtins.str] version: 26-character Machine version ID; returns that version of the Machine instead of the current one
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-        if include_leases is not None:
-            pulumi.set(__self__, "include_leases", include_leases)
-        if version is not None:
-            pulumi.set(__self__, "version", version)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "additional_params", value)
-
-    @_builtins.property
-    @pulumi.getter(name="includeLeases")
-    def include_leases(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Include machine lease
-        """
-        return pulumi.get(self, "include_leases")
-
-    @include_leases.setter
-    def include_leases(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "include_leases", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        26-character Machine version ID; returns that version of the Machine instead of the current one
-        """
-        return pulumi.get(self, "version")
-
-    @version.setter
-    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "version", value)
 
 
 class GetMachinesLeaseQueryParamsDict(TypedDict):
@@ -6039,6 +5957,80 @@ class GetMachinesMetadataQueryParams:
     @additional_params.setter
     def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
+
+
+class GetMachinesQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    include_leases: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Include machine lease
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    26-character Machine version ID; returns that version of the Machine instead of the current one
+    """
+
+@pulumi.input_type
+class GetMachinesQueryParams:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 include_leases: pulumi.Input[Optional[_builtins.bool]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] include_leases: Include machine lease
+        :param pulumi.Input[_builtins.str] version: 26-character Machine version ID; returns that version of the Machine instead of the current one
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if include_leases is not None:
+            pulumi.set(__self__, "include_leases", include_leases)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter(name="includeLeases")
+    def include_leases(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Include machine lease
+        """
+        return pulumi.get(self, "include_leases")
+
+    @include_leases.setter
+    def include_leases(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "include_leases", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        26-character Machine version ID; returns that version of the Machine instead of the current one
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
 
 
 class GetMachinesWaitQueryParamsDict(TypedDict):
@@ -7231,296 +7223,6 @@ class ListVolumesSnapshotsQueryParams:
         pulumi.set(self, "additional_params", value)
 
 
-class MachineCreateQueryParamsArgsDict(TypedDict):
-    """
-    Query params for the API request.
-    """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Additional query params to send with the request that are not defined in the API spec.
-    """
-
-@pulumi.input_type
-class MachineCreateQueryParamsArgs:
-    def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
-        """
-        Query params for the API request.
-
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "additional_params", value)
-
-
-class MachineDeleteQueryParamsArgsDict(TypedDict):
-    """
-    Query params for the API request.
-    """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Additional query params to send with the request that are not defined in the API spec.
-    """
-    force: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-    """
-
-@pulumi.input_type
-class MachineDeleteQueryParamsArgs:
-    def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 force: pulumi.Input[Optional[_builtins.bool]] = None):
-        """
-        Query params for the API request.
-
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param pulumi.Input[_builtins.bool] force: Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-        if force is not None:
-            pulumi.set(__self__, "force", force)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "additional_params", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-        """
-        return pulumi.get(self, "force")
-
-    @force.setter
-    def force(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "force", value)
-
-
-class MachinePutQueryParamsArgsDict(TypedDict):
-    """
-    Query params for the API request.
-    """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Additional query params to send with the request that are not defined in the API spec.
-    """
-
-@pulumi.input_type
-class MachinePutQueryParamsArgs:
-    def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
-        """
-        Query params for the API request.
-
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "additional_params", value)
-
-
-class MachineQueryParamsArgsDict(TypedDict):
-    """
-    Query params for each of the operations of the resource.
-    """
-    create: NotRequired[pulumi.Input[Optional['MachineCreateQueryParamsArgsDict']]]
-    """
-    Query params for the create operation.
-    """
-    delete: NotRequired[pulumi.Input[Optional['MachineDeleteQueryParamsArgsDict']]]
-    """
-    Query params for the delete operation.
-    """
-    put: NotRequired[pulumi.Input[Optional['MachinePutQueryParamsArgsDict']]]
-    """
-    Query params for the put operation.
-    """
-    read: NotRequired[pulumi.Input[Optional['MachineReadQueryParamsArgsDict']]]
-    """
-    Query params for the read operation.
-    """
-
-@pulumi.input_type
-class MachineQueryParamsArgs:
-    def __init__(__self__, *,
-                 create: pulumi.Input[Optional['MachineCreateQueryParamsArgs']] = None,
-                 delete: pulumi.Input[Optional['MachineDeleteQueryParamsArgs']] = None,
-                 put: pulumi.Input[Optional['MachinePutQueryParamsArgs']] = None,
-                 read: pulumi.Input[Optional['MachineReadQueryParamsArgs']] = None):
-        """
-        Query params for each of the operations of the resource.
-
-        :param pulumi.Input['MachineCreateQueryParamsArgs'] create: Query params for the create operation.
-        :param pulumi.Input['MachineDeleteQueryParamsArgs'] delete: Query params for the delete operation.
-        :param pulumi.Input['MachinePutQueryParamsArgs'] put: Query params for the put operation.
-        :param pulumi.Input['MachineReadQueryParamsArgs'] read: Query params for the read operation.
-        """
-        if create is not None:
-            pulumi.set(__self__, "create", create)
-        if delete is not None:
-            pulumi.set(__self__, "delete", delete)
-        if put is not None:
-            pulumi.set(__self__, "put", put)
-        if read is not None:
-            pulumi.set(__self__, "read", read)
-
-    @_builtins.property
-    @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['MachineCreateQueryParamsArgs']]:
-        """
-        Query params for the create operation.
-        """
-        return pulumi.get(self, "create")
-
-    @create.setter
-    def create(self, value: pulumi.Input[Optional['MachineCreateQueryParamsArgs']]):
-        pulumi.set(self, "create", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def delete(self) -> pulumi.Input[Optional['MachineDeleteQueryParamsArgs']]:
-        """
-        Query params for the delete operation.
-        """
-        return pulumi.get(self, "delete")
-
-    @delete.setter
-    def delete(self, value: pulumi.Input[Optional['MachineDeleteQueryParamsArgs']]):
-        pulumi.set(self, "delete", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def put(self) -> pulumi.Input[Optional['MachinePutQueryParamsArgs']]:
-        """
-        Query params for the put operation.
-        """
-        return pulumi.get(self, "put")
-
-    @put.setter
-    def put(self, value: pulumi.Input[Optional['MachinePutQueryParamsArgs']]):
-        pulumi.set(self, "put", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def read(self) -> pulumi.Input[Optional['MachineReadQueryParamsArgs']]:
-        """
-        Query params for the read operation.
-        """
-        return pulumi.get(self, "read")
-
-    @read.setter
-    def read(self, value: pulumi.Input[Optional['MachineReadQueryParamsArgs']]):
-        pulumi.set(self, "read", value)
-
-
-class MachineReadQueryParamsArgsDict(TypedDict):
-    """
-    Query params for the API request.
-    """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Additional query params to send with the request that are not defined in the API spec.
-    """
-    include_leases: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
-    """
-    Include machine lease
-    """
-    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    26-character Machine version ID; returns that version of the Machine instead of the current one
-    """
-
-@pulumi.input_type
-class MachineReadQueryParamsArgs:
-    def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 include_leases: pulumi.Input[Optional[_builtins.bool]] = None,
-                 version: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        Query params for the API request.
-
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param pulumi.Input[_builtins.bool] include_leases: Include machine lease
-        :param pulumi.Input[_builtins.str] version: 26-character Machine version ID; returns that version of the Machine instead of the current one
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-        if include_leases is not None:
-            pulumi.set(__self__, "include_leases", include_leases)
-        if version is not None:
-            pulumi.set(__self__, "version", version)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "additional_params", value)
-
-    @_builtins.property
-    @pulumi.getter(name="includeLeases")
-    def include_leases(self) -> pulumi.Input[Optional[_builtins.bool]]:
-        """
-        Include machine lease
-        """
-        return pulumi.get(self, "include_leases")
-
-    @include_leases.setter
-    def include_leases(self, value: pulumi.Input[Optional[_builtins.bool]]):
-        pulumi.set(self, "include_leases", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        26-character Machine version ID; returns that version of the Machine instead of the current one
-        """
-        return pulumi.get(self, "version")
-
-    @version.setter
-    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "version", value)
-
-
 class MachinesCordonCreateQueryParamsDict(TypedDict):
     """
     Query params for the API request.
@@ -7587,6 +7289,94 @@ class MachinesCordonQueryParams:
     @create.setter
     def create(self, value: pulumi.Input[Optional['MachinesCordonCreateQueryParams']]):
         pulumi.set(self, "create", value)
+
+
+class MachinesCreateQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class MachinesCreateQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+
+class MachinesDeleteQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    force: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+    """
+
+@pulumi.input_type
+class MachinesDeleteQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 force: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] force: Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if force is not None:
+            pulumi.set(__self__, "force", force)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+        """
+        return pulumi.get(self, "force")
+
+    @force.setter
+    def force(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "force", value)
 
 
 class MachinesExecCreateQueryParamsDict(TypedDict):
@@ -8351,6 +8141,154 @@ class MachinesMetadataUpdateQueryParamsArgs:
     @additional_params.setter
     def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "additional_params", value)
+
+
+class MachinesQueryParamsArgsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['MachinesCreateQueryParamsArgsDict']]]
+    """
+    Query params for the create operation.
+    """
+    delete: NotRequired[pulumi.Input[Optional['MachinesDeleteQueryParamsArgsDict']]]
+    """
+    Query params for the delete operation.
+    """
+    read: NotRequired[pulumi.Input[Optional['MachinesReadQueryParamsArgsDict']]]
+    """
+    Query params for the read operation.
+    """
+
+@pulumi.input_type
+class MachinesQueryParamsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['MachinesCreateQueryParamsArgs']] = None,
+                 delete: pulumi.Input[Optional['MachinesDeleteQueryParamsArgs']] = None,
+                 read: pulumi.Input[Optional['MachinesReadQueryParamsArgs']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['MachinesCreateQueryParamsArgs'] create: Query params for the create operation.
+        :param pulumi.Input['MachinesDeleteQueryParamsArgs'] delete: Query params for the delete operation.
+        :param pulumi.Input['MachinesReadQueryParamsArgs'] read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['MachinesCreateQueryParamsArgs']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['MachinesCreateQueryParamsArgs']]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional['MachinesDeleteQueryParamsArgs']]:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional['MachinesDeleteQueryParamsArgs']]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional['MachinesReadQueryParamsArgs']]:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional['MachinesReadQueryParamsArgs']]):
+        pulumi.set(self, "read", value)
+
+
+class MachinesReadQueryParamsArgsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+    include_leases: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Include machine lease
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    26-character Machine version ID; returns that version of the Machine instead of the current one
+    """
+
+@pulumi.input_type
+class MachinesReadQueryParamsArgs:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 include_leases: pulumi.Input[Optional[_builtins.bool]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param pulumi.Input[_builtins.bool] include_leases: Include machine lease
+        :param pulumi.Input[_builtins.str] version: 26-character Machine version ID; returns that version of the Machine instead of the current one
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if include_leases is not None:
+            pulumi.set(__self__, "include_leases", include_leases)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
+
+    @_builtins.property
+    @pulumi.getter(name="includeLeases")
+    def include_leases(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Include machine lease
+        """
+        return pulumi.get(self, "include_leases")
+
+    @include_leases.setter
+    def include_leases(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "include_leases", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        26-character Machine version ID; returns that version of the Machine instead of the current one
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
 
 
 class MachinesReclaimMemoryCreateQueryParamsArgsDict(TypedDict):
@@ -9891,236 +9829,6 @@ class SecretsUpdateQueryParamsArgs:
         pulumi.set(self, "additional_params", value)
 
 
-class VolumeCreateQueryParamsArgsDict(TypedDict):
-    """
-    Query params for the API request.
-    """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Additional query params to send with the request that are not defined in the API spec.
-    """
-
-@pulumi.input_type
-class VolumeCreateQueryParamsArgs:
-    def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
-        """
-        Query params for the API request.
-
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "additional_params", value)
-
-
-class VolumeDeleteQueryParamsArgsDict(TypedDict):
-    """
-    Query params for the API request.
-    """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Additional query params to send with the request that are not defined in the API spec.
-    """
-
-@pulumi.input_type
-class VolumeDeleteQueryParamsArgs:
-    def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
-        """
-        Query params for the API request.
-
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "additional_params", value)
-
-
-class VolumePutQueryParamsArgsDict(TypedDict):
-    """
-    Query params for the API request.
-    """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Additional query params to send with the request that are not defined in the API spec.
-    """
-
-@pulumi.input_type
-class VolumePutQueryParamsArgs:
-    def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
-        """
-        Query params for the API request.
-
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "additional_params", value)
-
-
-class VolumeQueryParamsArgsDict(TypedDict):
-    """
-    Query params for each of the operations of the resource.
-    """
-    create: NotRequired[pulumi.Input[Optional['VolumeCreateQueryParamsArgsDict']]]
-    """
-    Query params for the create operation.
-    """
-    delete: NotRequired[pulumi.Input[Optional['VolumeDeleteQueryParamsArgsDict']]]
-    """
-    Query params for the delete operation.
-    """
-    put: NotRequired[pulumi.Input[Optional['VolumePutQueryParamsArgsDict']]]
-    """
-    Query params for the put operation.
-    """
-    read: NotRequired[pulumi.Input[Optional['VolumeReadQueryParamsArgsDict']]]
-    """
-    Query params for the read operation.
-    """
-
-@pulumi.input_type
-class VolumeQueryParamsArgs:
-    def __init__(__self__, *,
-                 create: pulumi.Input[Optional['VolumeCreateQueryParamsArgs']] = None,
-                 delete: pulumi.Input[Optional['VolumeDeleteQueryParamsArgs']] = None,
-                 put: pulumi.Input[Optional['VolumePutQueryParamsArgs']] = None,
-                 read: pulumi.Input[Optional['VolumeReadQueryParamsArgs']] = None):
-        """
-        Query params for each of the operations of the resource.
-
-        :param pulumi.Input['VolumeCreateQueryParamsArgs'] create: Query params for the create operation.
-        :param pulumi.Input['VolumeDeleteQueryParamsArgs'] delete: Query params for the delete operation.
-        :param pulumi.Input['VolumePutQueryParamsArgs'] put: Query params for the put operation.
-        :param pulumi.Input['VolumeReadQueryParamsArgs'] read: Query params for the read operation.
-        """
-        if create is not None:
-            pulumi.set(__self__, "create", create)
-        if delete is not None:
-            pulumi.set(__self__, "delete", delete)
-        if put is not None:
-            pulumi.set(__self__, "put", put)
-        if read is not None:
-            pulumi.set(__self__, "read", read)
-
-    @_builtins.property
-    @pulumi.getter
-    def create(self) -> pulumi.Input[Optional['VolumeCreateQueryParamsArgs']]:
-        """
-        Query params for the create operation.
-        """
-        return pulumi.get(self, "create")
-
-    @create.setter
-    def create(self, value: pulumi.Input[Optional['VolumeCreateQueryParamsArgs']]):
-        pulumi.set(self, "create", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def delete(self) -> pulumi.Input[Optional['VolumeDeleteQueryParamsArgs']]:
-        """
-        Query params for the delete operation.
-        """
-        return pulumi.get(self, "delete")
-
-    @delete.setter
-    def delete(self, value: pulumi.Input[Optional['VolumeDeleteQueryParamsArgs']]):
-        pulumi.set(self, "delete", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def put(self) -> pulumi.Input[Optional['VolumePutQueryParamsArgs']]:
-        """
-        Query params for the put operation.
-        """
-        return pulumi.get(self, "put")
-
-    @put.setter
-    def put(self, value: pulumi.Input[Optional['VolumePutQueryParamsArgs']]):
-        pulumi.set(self, "put", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def read(self) -> pulumi.Input[Optional['VolumeReadQueryParamsArgs']]:
-        """
-        Query params for the read operation.
-        """
-        return pulumi.get(self, "read")
-
-    @read.setter
-    def read(self, value: pulumi.Input[Optional['VolumeReadQueryParamsArgs']]):
-        pulumi.set(self, "read", value)
-
-
-class VolumeReadQueryParamsArgsDict(TypedDict):
-    """
-    Query params for the API request.
-    """
-    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    Additional query params to send with the request that are not defined in the API spec.
-    """
-
-@pulumi.input_type
-class VolumeReadQueryParamsArgs:
-    def __init__(__self__, *,
-                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
-        """
-        Query params for the API request.
-
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @additional_params.setter
-    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "additional_params", value)
-
-
 class VolumeSnapshotCreateQueryParamsArgsDict(TypedDict):
     """
     Query params for the API request.
@@ -10187,6 +9895,40 @@ class VolumeSnapshotQueryParamsArgs:
     @create.setter
     def create(self, value: pulumi.Input[Optional['VolumeSnapshotCreateQueryParamsArgs']]):
         pulumi.set(self, "create", value)
+
+
+class VolumesCreateQueryParamsDict(TypedDict):
+    """
+    Query params for the API request.
+    """
+    additional_params: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Additional query params to send with the request that are not defined in the API spec.
+    """
+
+@pulumi.input_type
+class VolumesCreateQueryParams:
+    def __init__(__self__, *,
+                 additional_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+        """
+        Query params for the API request.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @additional_params.setter
+    def additional_params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_params", value)
 
 
 class VolumesExtendCreateQueryParamsArgsDict(TypedDict):
@@ -10309,5 +10051,39 @@ class VolumesExtendQueryParamsArgs:
     @put.setter
     def put(self, value: pulumi.Input[Optional['VolumesExtendPutQueryParamsArgs']]):
         pulumi.set(self, "put", value)
+
+
+class VolumesQueryParamsDict(TypedDict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    create: NotRequired[pulumi.Input[Optional['VolumesCreateQueryParamsDict']]]
+    """
+    Query params for the create operation.
+    """
+
+@pulumi.input_type
+class VolumesQueryParams:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional['VolumesCreateQueryParams']] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param pulumi.Input['VolumesCreateQueryParams'] create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional['VolumesCreateQueryParams']]:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional['VolumesCreateQueryParams']]):
+        pulumi.set(self, "create", value)
 
 

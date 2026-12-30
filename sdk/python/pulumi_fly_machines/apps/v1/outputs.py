@@ -95,22 +95,21 @@ __all__ = [
     'ListenSocket',
     'Machine',
     'MachineConfig',
-    'MachineCreateQueryParams',
-    'MachineDeleteQueryParams',
     'MachineEvent',
     'MachineImageRef',
     'MachineIncompleteConfig',
     'MachineLease',
-    'MachinePutQueryParams',
-    'MachineQueryParams',
-    'MachineReadQueryParams',
     'MachineVersion',
     'MachineVersionUserConfig',
     'MachinesCordonCreateQueryParams',
     'MachinesCordonQueryParams',
+    'MachinesCreateQueryParams',
+    'MachinesDeleteQueryParams',
     'MachinesExecCreateQueryParams',
     'MachinesExecQueryParams',
     'MachinesFlyMachineServiceConcurrency',
+    'MachinesImageRef',
+    'MachinesLease',
     'MachinesLeaseCreateQueryParams',
     'MachinesLeaseQueryParams',
     'MachinesLeaseReadQueryParams',
@@ -125,6 +124,8 @@ __all__ = [
     'MachinesMetadataQueryParams',
     'MachinesMetadataReadQueryParams',
     'MachinesMetadataUpdateQueryParams',
+    'MachinesQueryParams',
+    'MachinesReadQueryParams',
     'MachinesReclaimMemoryCreateQueryParams',
     'MachinesReclaimMemoryQueryParams',
     'MachinesRestartCreateQueryParams',
@@ -166,18 +167,15 @@ __all__ = [
     'SecretsUpdateQueryParams',
     'Validation',
     'Volume',
-    'VolumeCreateQueryParams',
-    'VolumeDeleteQueryParams',
-    'VolumePutQueryParams',
-    'VolumeQueryParams',
-    'VolumeReadQueryParams',
     'VolumeSnapshot',
     'VolumeSnapshotCreateQueryParams',
     'VolumeSnapshotQueryParams',
+    'VolumesCreateQueryParams',
     'VolumesExtendCreateQueryParams',
     'VolumesExtendPutQueryParams',
     'VolumesExtendQueryParams',
     'VolumesExtendVolume',
+    'VolumesQueryParams',
 ]
 
 @pulumi.output_type
@@ -1628,37 +1626,6 @@ class Compute(dict):
     host that can run it. Uses `cpus`, `memory_mb`, `cpu_kind`, `host_dedication_id`, and
     `required_host_features`.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "cpuKind":
-            suggest = "cpu_kind"
-        elif key == "gpuKind":
-            suggest = "gpu_kind"
-        elif key == "hostDedicationId":
-            suggest = "host_dedication_id"
-        elif key == "kernelArgs":
-            suggest = "kernel_args"
-        elif key == "maxMemoryMb":
-            suggest = "max_memory_mb"
-        elif key == "memoryMb":
-            suggest = "memory_mb"
-        elif key == "persistRootfs":
-            suggest = "persist_rootfs"
-        elif key == "requiredHostFeatures":
-            suggest = "required_host_features"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in Compute. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        Compute.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        Compute.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  cpu_kind: Optional[_builtins.str] = None,
                  cpus: Optional[_builtins.int] = None,
@@ -6933,100 +6900,6 @@ class MachineConfig(dict):
 
 
 @pulumi.output_type
-class MachineCreateQueryParams(dict):
-    """
-    Query params for the API request.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MachineCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MachineCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MachineCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
-        """
-        Query params for the API request.
-
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-
-@pulumi.output_type
-class MachineDeleteQueryParams(dict):
-    """
-    Query params for the API request.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MachineDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MachineDeleteQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MachineDeleteQueryParams.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 force: Optional[_builtins.bool] = None):
-        """
-        Query params for the API request.
-
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool force: Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-        if force is not None:
-            pulumi.set(__self__, "force", force)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @_builtins.property
-    @pulumi.getter
-    def force(self) -> Optional[_builtins.bool]:
-        """
-        Kill the Machine first if it's not stopped, suspended, failed, pending or archived
-        """
-        return pulumi.get(self, "force")
-
-
-@pulumi.output_type
 class MachineEvent(dict):
     def __init__(__self__, *,
                  id: Optional[_builtins.str] = None,
@@ -7523,23 +7396,6 @@ class MachineLease(dict):
     The lease currently held on the Machine. Only returned when `include_leases=true`
     was requested and a lease is held.
     """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "expiresAt":
-            suggest = "expires_at"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MachineLease. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MachineLease.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MachineLease.__key_warning(key)
-        return super().get(key, default)
-
     def __init__(__self__, *,
                  description: Optional[_builtins.str] = None,
                  expires_at: Optional[_builtins.int] = None,
@@ -7582,174 +7438,6 @@ class MachineLease(dict):
         Email address of the user who acquired the lease.
         """
         return pulumi.get(self, "owner")
-
-
-@pulumi.output_type
-class MachinePutQueryParams(dict):
-    """
-    Query params for the API request.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MachinePutQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MachinePutQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MachinePutQueryParams.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
-        """
-        Query params for the API request.
-
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-
-@pulumi.output_type
-class MachineQueryParams(dict):
-    """
-    Query params for each of the operations of the resource.
-    """
-    def __init__(__self__, *,
-                 create: Optional['outputs.MachineCreateQueryParams'] = None,
-                 delete: Optional['outputs.MachineDeleteQueryParams'] = None,
-                 put: Optional['outputs.MachinePutQueryParams'] = None,
-                 read: Optional['outputs.MachineReadQueryParams'] = None):
-        """
-        Query params for each of the operations of the resource.
-
-        :param 'MachineCreateQueryParams' create: Query params for the create operation.
-        :param 'MachineDeleteQueryParams' delete: Query params for the delete operation.
-        :param 'MachinePutQueryParams' put: Query params for the put operation.
-        :param 'MachineReadQueryParams' read: Query params for the read operation.
-        """
-        if create is not None:
-            pulumi.set(__self__, "create", create)
-        if delete is not None:
-            pulumi.set(__self__, "delete", delete)
-        if put is not None:
-            pulumi.set(__self__, "put", put)
-        if read is not None:
-            pulumi.set(__self__, "read", read)
-
-    @_builtins.property
-    @pulumi.getter
-    def create(self) -> Optional['outputs.MachineCreateQueryParams']:
-        """
-        Query params for the create operation.
-        """
-        return pulumi.get(self, "create")
-
-    @_builtins.property
-    @pulumi.getter
-    def delete(self) -> Optional['outputs.MachineDeleteQueryParams']:
-        """
-        Query params for the delete operation.
-        """
-        return pulumi.get(self, "delete")
-
-    @_builtins.property
-    @pulumi.getter
-    def put(self) -> Optional['outputs.MachinePutQueryParams']:
-        """
-        Query params for the put operation.
-        """
-        return pulumi.get(self, "put")
-
-    @_builtins.property
-    @pulumi.getter
-    def read(self) -> Optional['outputs.MachineReadQueryParams']:
-        """
-        Query params for the read operation.
-        """
-        return pulumi.get(self, "read")
-
-
-@pulumi.output_type
-class MachineReadQueryParams(dict):
-    """
-    Query params for the API request.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-        elif key == "includeLeases":
-            suggest = "include_leases"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in MachineReadQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        MachineReadQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        MachineReadQueryParams.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
-                 include_leases: Optional[_builtins.bool] = None,
-                 version: Optional[_builtins.str] = None):
-        """
-        Query params for the API request.
-
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        :param _builtins.bool include_leases: Include machine lease
-        :param _builtins.str version: 26-character Machine version ID; returns that version of the Machine instead of the current one
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-        if include_leases is not None:
-            pulumi.set(__self__, "include_leases", include_leases)
-        if version is not None:
-            pulumi.set(__self__, "version", version)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-    @_builtins.property
-    @pulumi.getter(name="includeLeases")
-    def include_leases(self) -> Optional[_builtins.bool]:
-        """
-        Include machine lease
-        """
-        return pulumi.get(self, "include_leases")
-
-    @_builtins.property
-    @pulumi.getter
-    def version(self) -> Optional[_builtins.str]:
-        """
-        26-character Machine version ID; returns that version of the Machine instead of the current one
-        """
-        return pulumi.get(self, "version")
 
 
 @pulumi.output_type
@@ -8152,6 +7840,100 @@ class MachinesCordonQueryParams(dict):
 
 
 @pulumi.output_type
+class MachinesCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MachinesCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MachinesCreateQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MachinesCreateQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class MachinesDeleteQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MachinesDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MachinesDeleteQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MachinesDeleteQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 force: Optional[_builtins.bool] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.bool force: Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if force is not None:
+            pulumi.set(__self__, "force", force)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @_builtins.property
+    @pulumi.getter
+    def force(self) -> Optional[_builtins.bool]:
+        """
+        Kill the Machine first if it's not stopped, suspended, failed, pending or archived
+        """
+        return pulumi.get(self, "force")
+
+
+@pulumi.output_type
 class MachinesExecCreateQueryParams(dict):
     """
     Query params for the API request.
@@ -8268,6 +8050,145 @@ class MachinesFlyMachineServiceConcurrency(dict):
         What to count: `connections` (default) or `requests`
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class MachinesImageRef(dict):
+    """
+    The image the Machine runs, as resolved when it was last created or updated.
+    """
+    def __init__(__self__, *,
+                 digest: Optional[_builtins.str] = None,
+                 labels: Optional[Mapping[str, _builtins.str]] = None,
+                 registry: Optional[_builtins.str] = None,
+                 repository: Optional[_builtins.str] = None,
+                 tag: Optional[_builtins.str] = None):
+        """
+        The image the Machine runs, as resolved when it was last created or updated.
+
+        :param _builtins.str digest: Content digest of the image (`sha256:...`).
+        :param Mapping[str, _builtins.str] labels: The image's OCI labels.
+        :param _builtins.str registry: Registry host of the image, such as `registry.fly.io`.
+        :param _builtins.str repository: Repository of the image within the registry, such as `library/nginx`.
+        :param _builtins.str tag: Tag the image was referenced by, if any.
+        """
+        if digest is not None:
+            pulumi.set(__self__, "digest", digest)
+        if labels is not None:
+            pulumi.set(__self__, "labels", labels)
+        if registry is not None:
+            pulumi.set(__self__, "registry", registry)
+        if repository is not None:
+            pulumi.set(__self__, "repository", repository)
+        if tag is not None:
+            pulumi.set(__self__, "tag", tag)
+
+    @_builtins.property
+    @pulumi.getter
+    def digest(self) -> Optional[_builtins.str]:
+        """
+        Content digest of the image (`sha256:...`).
+        """
+        return pulumi.get(self, "digest")
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        The image's OCI labels.
+        """
+        return pulumi.get(self, "labels")
+
+    @_builtins.property
+    @pulumi.getter
+    def registry(self) -> Optional[_builtins.str]:
+        """
+        Registry host of the image, such as `registry.fly.io`.
+        """
+        return pulumi.get(self, "registry")
+
+    @_builtins.property
+    @pulumi.getter
+    def repository(self) -> Optional[_builtins.str]:
+        """
+        Repository of the image within the registry, such as `library/nginx`.
+        """
+        return pulumi.get(self, "repository")
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> Optional[_builtins.str]:
+        """
+        Tag the image was referenced by, if any.
+        """
+        return pulumi.get(self, "tag")
+
+
+@pulumi.output_type
+class MachinesLease(dict):
+    """
+    The lease currently held on the Machine. Only returned when `include_leases=true`
+    was requested and a lease is held.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "expiresAt":
+            suggest = "expires_at"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MachinesLease. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MachinesLease.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MachinesLease.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 description: Optional[_builtins.str] = None,
+                 expires_at: Optional[_builtins.int] = None,
+                 owner: Optional[_builtins.str] = None):
+        """
+        The lease currently held on the Machine. Only returned when `include_leases=true`
+        was requested and a lease is held.
+
+        :param _builtins.str description: Description given when the lease was acquired.
+        :param _builtins.int expires_at: When the lease expires, in Unix seconds.
+        :param _builtins.str owner: Email address of the user who acquired the lease.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if expires_at is not None:
+            pulumi.set(__self__, "expires_at", expires_at)
+        if owner is not None:
+            pulumi.set(__self__, "owner", owner)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Description given when the lease was acquired.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> Optional[_builtins.int]:
+        """
+        When the lease expires, in Unix seconds.
+        """
+        return pulumi.get(self, "expires_at")
+
+    @_builtins.property
+    @pulumi.getter
+    def owner(self) -> Optional[_builtins.str]:
+        """
+        Email address of the user who acquired the lease.
+        """
+        return pulumi.get(self, "owner")
 
 
 @pulumi.output_type
@@ -8858,6 +8779,121 @@ class MachinesMetadataUpdateQueryParams(dict):
         Additional query params to send with the request that are not defined in the API spec.
         """
         return pulumi.get(self, "additional_params")
+
+
+@pulumi.output_type
+class MachinesQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.MachinesCreateQueryParams'] = None,
+                 delete: Optional['outputs.MachinesDeleteQueryParams'] = None,
+                 read: Optional['outputs.MachinesReadQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'MachinesCreateQueryParams' create: Query params for the create operation.
+        :param 'MachinesDeleteQueryParams' delete: Query params for the delete operation.
+        :param 'MachinesReadQueryParams' read: Query params for the read operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.MachinesCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional['outputs.MachinesDeleteQueryParams']:
+        """
+        Query params for the delete operation.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional['outputs.MachinesReadQueryParams']:
+        """
+        Query params for the read operation.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
+class MachinesReadQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "additionalParams":
+            suggest = "additional_params"
+        elif key == "includeLeases":
+            suggest = "include_leases"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MachinesReadQueryParams. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MachinesReadQueryParams.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MachinesReadQueryParams.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None,
+                 include_leases: Optional[_builtins.bool] = None,
+                 version: Optional[_builtins.str] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        :param _builtins.bool include_leases: Include machine lease
+        :param _builtins.str version: 26-character Machine version ID; returns that version of the Machine instead of the current one
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+        if include_leases is not None:
+            pulumi.set(__self__, "include_leases", include_leases)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
+
+    @_builtins.property
+    @pulumi.getter(name="includeLeases")
+    def include_leases(self) -> Optional[_builtins.bool]:
+        """
+        Include machine lease
+        """
+        return pulumi.get(self, "include_leases")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> Optional[_builtins.str]:
+        """
+        26-character Machine version ID; returns that version of the Machine instead of the current one
+        """
+        return pulumi.get(self, "version")
 
 
 @pulumi.output_type
@@ -10760,230 +10796,6 @@ class Volume(dict):
 
 
 @pulumi.output_type
-class VolumeCreateQueryParams(dict):
-    """
-    Query params for the API request.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in VolumeCreateQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        VolumeCreateQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        VolumeCreateQueryParams.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
-        """
-        Query params for the API request.
-
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-
-@pulumi.output_type
-class VolumeDeleteQueryParams(dict):
-    """
-    Query params for the API request.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in VolumeDeleteQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        VolumeDeleteQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        VolumeDeleteQueryParams.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
-        """
-        Query params for the API request.
-
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-
-@pulumi.output_type
-class VolumePutQueryParams(dict):
-    """
-    Query params for the API request.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in VolumePutQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        VolumePutQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        VolumePutQueryParams.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
-        """
-        Query params for the API request.
-
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-
-@pulumi.output_type
-class VolumeQueryParams(dict):
-    """
-    Query params for each of the operations of the resource.
-    """
-    def __init__(__self__, *,
-                 create: Optional['outputs.VolumeCreateQueryParams'] = None,
-                 delete: Optional['outputs.VolumeDeleteQueryParams'] = None,
-                 put: Optional['outputs.VolumePutQueryParams'] = None,
-                 read: Optional['outputs.VolumeReadQueryParams'] = None):
-        """
-        Query params for each of the operations of the resource.
-
-        :param 'VolumeCreateQueryParams' create: Query params for the create operation.
-        :param 'VolumeDeleteQueryParams' delete: Query params for the delete operation.
-        :param 'VolumePutQueryParams' put: Query params for the put operation.
-        :param 'VolumeReadQueryParams' read: Query params for the read operation.
-        """
-        if create is not None:
-            pulumi.set(__self__, "create", create)
-        if delete is not None:
-            pulumi.set(__self__, "delete", delete)
-        if put is not None:
-            pulumi.set(__self__, "put", put)
-        if read is not None:
-            pulumi.set(__self__, "read", read)
-
-    @_builtins.property
-    @pulumi.getter
-    def create(self) -> Optional['outputs.VolumeCreateQueryParams']:
-        """
-        Query params for the create operation.
-        """
-        return pulumi.get(self, "create")
-
-    @_builtins.property
-    @pulumi.getter
-    def delete(self) -> Optional['outputs.VolumeDeleteQueryParams']:
-        """
-        Query params for the delete operation.
-        """
-        return pulumi.get(self, "delete")
-
-    @_builtins.property
-    @pulumi.getter
-    def put(self) -> Optional['outputs.VolumePutQueryParams']:
-        """
-        Query params for the put operation.
-        """
-        return pulumi.get(self, "put")
-
-    @_builtins.property
-    @pulumi.getter
-    def read(self) -> Optional['outputs.VolumeReadQueryParams']:
-        """
-        Query params for the read operation.
-        """
-        return pulumi.get(self, "read")
-
-
-@pulumi.output_type
-class VolumeReadQueryParams(dict):
-    """
-    Query params for the API request.
-    """
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "additionalParams":
-            suggest = "additional_params"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in VolumeReadQueryParams. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        VolumeReadQueryParams.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        VolumeReadQueryParams.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
-        """
-        Query params for the API request.
-
-        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
-        """
-        if additional_params is not None:
-            pulumi.set(__self__, "additional_params", additional_params)
-
-    @_builtins.property
-    @pulumi.getter(name="additionalParams")
-    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
-        """
-        Additional query params to send with the request that are not defined in the API spec.
-        """
-        return pulumi.get(self, "additional_params")
-
-
-@pulumi.output_type
 class VolumeSnapshot(dict):
     def __init__(__self__, *,
                  created_at: Optional[_builtins.str] = None,
@@ -11141,6 +10953,30 @@ class VolumeSnapshotQueryParams(dict):
         Query params for the create operation.
         """
         return pulumi.get(self, "create")
+
+
+@pulumi.output_type
+class VolumesCreateQueryParams(dict):
+    """
+    Query params for the API request.
+    """
+    def __init__(__self__, *,
+                 additional_params: Optional[Mapping[str, _builtins.str]] = None):
+        """
+        Query params for the API request.
+
+        :param Mapping[str, _builtins.str] additional_params: Additional query params to send with the request that are not defined in the API spec.
+        """
+        if additional_params is not None:
+            pulumi.set(__self__, "additional_params", additional_params)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalParams")
+    def additional_params(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Additional query params to send with the request that are not defined in the API spec.
+        """
+        return pulumi.get(self, "additional_params")
 
 
 @pulumi.output_type
@@ -11636,5 +11472,29 @@ class VolumesExtendVolume(dict):
         hosts.
         """
         return pulumi.get(self, "zone")
+
+
+@pulumi.output_type
+class VolumesQueryParams(dict):
+    """
+    Query params for each of the operations of the resource.
+    """
+    def __init__(__self__, *,
+                 create: Optional['outputs.VolumesCreateQueryParams'] = None):
+        """
+        Query params for each of the operations of the resource.
+
+        :param 'VolumesCreateQueryParams' create: Query params for the create operation.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional['outputs.VolumesCreateQueryParams']:
+        """
+        Query params for the create operation.
+        """
+        return pulumi.get(self, "create")
 
 

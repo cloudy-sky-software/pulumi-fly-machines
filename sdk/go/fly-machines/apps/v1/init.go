@@ -31,8 +31,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AppCertificatesCustom{}
 	case "fly-machines:apps/v1:AppIPAssignment":
 		r = &AppIPAssignment{}
-	case "fly-machines:apps/v1:Machine":
-		r = &Machine{}
+	case "fly-machines:apps/v1:Machines":
+		r = &Machines{}
 	case "fly-machines:apps/v1:MachinesLease":
 		r = &MachinesLease{}
 	case "fly-machines:apps/v1:MachinesMemoryLimit":
@@ -61,8 +61,6 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Secretkey{}
 	case "fly-machines:apps/v1:Secrets":
 		r = &Secrets{}
-	case "fly-machines:apps/v1:Volume":
-		r = &Volume{}
 	case "fly-machines:apps/v1:VolumeSnapshot":
 		r = &VolumeSnapshot{}
 	case "fly-machines:apps/v1:VolumesExtend":
