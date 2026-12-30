@@ -137,6 +137,12 @@ paths:
       summary: Destroy App
       description: |
         Delete an app by its name.
+
+        App deletions share a limit of 100 per minute across an organization. On a
+        429 from this limit, pause deletions across workers for that organization
+        for the number of seconds in `Retry-After`. Without the header, the reset
+        time is unknown. Before submitting another delete, check that the name
+        still identifies the intended app.
       operationId: Apps_delete
       parameters:
         - name: app_name
@@ -149,6 +155,17 @@ paths:
         "202":
           description: Accepted
           content: {}
+        "429":
+          description: Organization app deletion limit reached
+          headers:
+            Retry-After:
+              description: Seconds until the next deletion window, when available
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /v1/apps/{app_name}/certificates:
     get:
       tags:
