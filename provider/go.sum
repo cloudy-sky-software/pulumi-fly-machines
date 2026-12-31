@@ -100,6 +100,8 @@ github.com/cloudy-sky-software/pulschema v0.0.0-20261229192358-4939ba8d68c6 h1:0
 github.com/cloudy-sky-software/pulschema v0.0.0-20261229192358-4939ba8d68c6/go.mod h1:0gLNjLmuMPR8QVHfFYEsn4mE0X7SB9NUqzbi0aPajWs=
 github.com/cloudy-sky-software/pulschema v0.0.0-20261230151930-e74fd2580d71 h1:4P1mkojH+VSHg56S1Mr6DRpNn8WwIgqnfNV8YeiEm58=
 github.com/cloudy-sky-software/pulschema v0.0.0-20261230151930-e74fd2580d71/go.mod h1:IsG/1t4Ui8EbAXHkApb9/d5FnEYD7VGAVMQIFsolf2I=
+github.com/cloudy-sky-software/pulschema v0.0.0-20261230210533-bf266a0196a7 h1:bRIhSxgIYUoUEcwSizrbr4s0JzTz3n8Hs7np4myI01w=
+github.com/cloudy-sky-software/pulschema v0.0.0-20261230210533-bf266a0196a7/go.mod h1:IsG/1t4Ui8EbAXHkApb9/d5FnEYD7VGAVMQIFsolf2I=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261221162510-c5ea5124ce99 h1:gXgxk5O7G5jr1lLttuMUzCKE3H4NoLOnJBOKoq2xMVY=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261221162510-c5ea5124ce99/go.mod h1:1pG9X2em2egljUBk4sxgVwKqLt9rN6iwpDGzp4+/ZAQ=
 github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261222155840-8c4f88a23f36 h1:9QltEg24nUNqKROA1XW8npaDcl5w6rh/1qPhnqsdxs8=

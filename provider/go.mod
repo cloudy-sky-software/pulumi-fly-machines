@@ -3,7 +3,7 @@ module github.com/cloudy-sky-software/pulumi-fly-machines/provider
 go 1.27
 
 require (
-	github.com/cloudy-sky-software/pulschema v0.0.0-20261230151930-e74fd2580d71
+	github.com/cloudy-sky-software/pulschema v0.0.0-20261230210533-bf266a0196a7
 	github.com/cloudy-sky-software/pulumi-provider-framework v0.0.0-20261230002000-28644f5057e7
 	github.com/getkin/kin-openapi v0.154.0
 	github.com/google/uuid v1.6.0
