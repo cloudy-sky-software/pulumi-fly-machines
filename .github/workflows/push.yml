@@ -107,6 +107,7 @@ jobs:
           fi
 
   deploy-reports-to-gh-pages:
+    needs: assert-clean-tree
     concurrency:
       group: gh-pages
       cancel-in-progress: false
